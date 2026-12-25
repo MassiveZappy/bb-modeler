@@ -169,3 +169,18 @@ export/import and geometry checks.
 All release checksums passed. All twelve DSL targets tokenized without
 truncation at 934–1,510 input tokens. The manifest SHA-256 is
 `c31668408940c71db1c7077992841ebb43c0a7343f4bef157e1898f956c02934`.
+
+## Leo rigging v5
+
+Leo froze sixteen approved examples at
+`~/.local/share/bbgen/m2-smoke-2026-12-25/releases/rigging-v5`.
+The fifth review adds Dock Lifter, Survey Scope, Tide Crab and Dusk Moth.
+The project owner verified the lift, two-axis scope, nested pincer and paired
+wing motions in Blockbench. The dataset now contains eight articulated objects
+and eight creature rigs. Codex authored or adapted the source DSL for all
+sixteen fixtures, and the deterministic exporter produced the projects.
+
+All release checksums passed. All sixteen DSL targets tokenized at
+934–1,510 input tokens. The drawbridge and marsh heron remain held out.
+The manifest SHA-256 is
+`27aa3516b6f8af4508d1d2c47d13bf808a29f28881c59b720b849ac92ad5ec68`.

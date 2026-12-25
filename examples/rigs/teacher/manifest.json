@@ -1,0 +1,226 @@
+{
+  "scenes": [
+    {
+      "name": "orrery",
+      "family": "teacher_rig_orrery",
+      "task_kind": "articulated_object",
+      "prompt": "Build a compact brass tabletop orrery with a fixed pedestal. An off-axis planet rides a rotating horizontal arm. A visibly asymmetric moon orbits independently on a child joint at the planet. Use cuboids.",
+      "camera": [
+        1.5,
+        1,
+        1.3
+      ],
+      "joints": {
+        "orbit_arm": {
+          "axis": "Y",
+          "rest": 0,
+          "pose": 45
+        },
+        "moon_orbit": {
+          "axis": "Y",
+          "rest": 0,
+          "pose": -50
+        }
+      },
+      "moves": {
+        "orbit_arm": [
+          "arm",
+          "planet",
+          "moon"
+        ],
+        "moon_orbit": [
+          "moon"
+        ]
+      },
+      "parents": {
+        "moon_orbit": "orbit_arm",
+        "moon": "moon_orbit",
+        "planet": "orbit_arm",
+        "arm": "orbit_arm"
+      },
+      "fixed": [
+        "pedestal"
+      ],
+      "review_check": "The arm carries the planet and moon. The moon orbit swings the moon around the planet while the arm, planet and pedestal stay fixed.",
+      "generation_guidance": "A pivot changes the center of rotation but does not move child coordinates. Use one shared frame without translations. Set the orbit arm and hub centers at pedestal-top height Y=4.6, with the hub on the pedestal axle, the planet on the arm end, and moon boom visibly connected to the planet and moon. Name the pedestal axle spindle, the rotor center hub, and the moon boom moonarm.",
+      "contacts": [
+        [
+          "spindle",
+          "hub"
+        ],
+        [
+          "arm",
+          "planet"
+        ],
+        [
+          "planet",
+          "moonarm"
+        ],
+        [
+          "moonarm",
+          "moon"
+        ]
+      ]
+    },
+    {
+      "name": "sliding_shutter",
+      "family": "teacher_rig_sliding_shutter",
+      "task_kind": "articulated_object",
+      "prompt": "Build a freestanding wooden service-window frame with an open aperture, a shutter panel and a handle. The shutter opens horizontally along its rails. Leave the aperture empty behind the moving panel so opening is visible. Keep the frame fixed.",
+      "camera": [
+        1.2,
+        0.65,
+        1.8
+      ],
+      "joints": {
+        "shutter_slide": {
+          "channel": "translation",
+          "axis": "X",
+          "rest": 0,
+          "pose": 2
+        }
+      },
+      "moves": {
+        "shutter_slide": [
+          "panel",
+          "handle"
+        ]
+      },
+      "parents": {
+        "panel": "shutter_slide",
+        "handle": "shutter_slide"
+      },
+      "fixed": [
+        "sill"
+      ],
+      "review_check": "Move the shutter group two grid units right. The handle follows the panel and the frame stays still. Check that the panel exposes the opening and stays on its rail."
+    },
+    {
+      "name": "sand_gecko",
+      "family": "teacher_rig_sand_gecko",
+      "task_kind": "creature_rig",
+      "prompt": "Build an original tan gecko with a low body, head, tail, and four legs. Rig the right foreleg with a shoulder and a nested elbow that carries the lower leg and foot. The torso and other three legs stay still when the right foreleg bends.",
+      "camera": [
+        1.5,
+        0.8,
+        1.4
+      ],
+      "joints": {
+        "shoulder_r": {
+          "axis": "Y",
+          "rest": 0,
+          "pose": 24
+        },
+        "elbow_r": {
+          "axis": "Y",
+          "rest": 0,
+          "pose": -35
+        }
+      },
+      "moves": {
+        "shoulder_r": [
+          "upper_leg_r",
+          "lower_leg_r",
+          "foot_r"
+        ],
+        "elbow_r": [
+          "lower_leg_r",
+          "foot_r"
+        ]
+      },
+      "parents": {
+        "elbow_r": "shoulder_r",
+        "upper_leg_r": "shoulder_r",
+        "lower_leg_r": "elbow_r",
+        "foot_r": "elbow_r"
+      },
+      "fixed": [
+        "torso",
+        "front_leg_l",
+        "hind_leg_l",
+        "hind_leg_r"
+      ],
+      "review_check": "The shoulder carries the entire right foreleg. The elbow affects only the lower leg and foot. Check attachments and all four leg silhouettes.",
+      "generation_guidance": "Use +Z for the head and -Z for the tail. All four legs must visibly meet the torso, including the fixed legs. Give all limbs positive ground clearance, and place the shoulder and elbow pivots in the overlapping joint geometry. The required fixed IDs must be individual cuboids. Name the main torso cuboid torso, put the front right shoulder near the right torso edge, and use broad upper legs that extend inward to contact the torso.",
+      "contacts": [
+        [
+          "torso",
+          "front_leg_l"
+        ],
+        [
+          "torso",
+          "hind_leg_l"
+        ],
+        [
+          "torso",
+          "hind_leg_r"
+        ],
+        [
+          "torso",
+          "upper_leg_r"
+        ],
+        [
+          "upper_leg_r",
+          "lower_leg_r"
+        ],
+        [
+          "lower_leg_r",
+          "foot_r"
+        ]
+      ]
+    },
+    {
+      "name": "sunfish",
+      "family": "teacher_rig_sunfish",
+      "task_kind": "creature_rig",
+      "prompt": "Build a stylized disk-bodied sunfish with separate left and right pectoral fins, fixed dorsal and lower fins, and a short tail. Use thin cuboids for visible two-sided fins. Each pectoral fin can turn independently at its root.",
+      "camera": [
+        1.7,
+        0.6,
+        1.2
+      ],
+      "joints": {
+        "left_root": {
+          "axis": "Y",
+          "rest": 0,
+          "pose": 30
+        },
+        "right_root": {
+          "axis": "Y",
+          "rest": 0,
+          "pose": -28
+        }
+      },
+      "moves": {
+        "left_root": [
+          "left_fin"
+        ],
+        "right_root": [
+          "right_fin"
+        ]
+      },
+      "parents": {
+        "left_fin": "left_root",
+        "right_fin": "right_root"
+      },
+      "fixed": [
+        "body",
+        "dorsal_fin",
+        "lower_fin",
+        "tail"
+      ],
+      "review_check": "Pose each pectoral fin separately. The other fins and body stay still. Check that the moving fins remain attached on both sides.",
+      "generation_guidance": "The exact DSL lines must start 'cuboid left_fin' and 'cuboid right_fin'. No planes or duplicate IDs. Name the root scene group assembly and use exactly one cuboid named body. Attach each pectoral fin on the corresponding side of the body with its hinge near the contact edge.",
+      "contacts": [
+        [
+          "body",
+          "left_fin"
+        ],
+        [
+          "body",
+          "right_fin"
+        ]
+      ]
+    }
+  ]
+}

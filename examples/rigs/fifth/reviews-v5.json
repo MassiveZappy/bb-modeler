@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "source_commit": "73b71ba",
+  "fixture_manifest_sha256": "6eda79f4cfdb7277d2b06d89785a7e4ffa5fb544a7503d10e873b793b8900bdc",
+  "reviews": [
+    {
+      "asset_id": "dock_lifter",
+      "category": "mechanical_vehicles",
+      "prompt": "Build a dock forklift with a vertical sliding carriage carrying both forks. Keep both mast rails and the vehicle fixed, and allow the forks and carriage to move up together.",
+      "source_sha256": "c2cd5ea702914d479027c099c3a96e8b716139057b65e0e2b7916517984847bc",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "All requested rig motions behaved as expected.",
+      "reviewed_joints": [
+        "lift"
+      ],
+      "authorship": "Codex-authored DSL fixture"
+    },
+    {
+      "asset_id": "survey_scope",
+      "category": "props_tools",
+      "prompt": "Build a tripod survey scope with a yaw swivel and a nested pitch joint. The lens, tube and eyepiece must move together on the pitch joint; the tripod remains fixed.",
+      "source_sha256": "277311126d3004962329fd373b6a6dea4e00b86f94d6f20be8390fa682559e97",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "All requested rig motions behaved as expected.",
+      "reviewed_joints": [
+        "swivel",
+        "scope"
+      ],
+      "authorship": "Codex-authored DSL fixture"
+    },
+    {
+      "asset_id": "tide_crab",
+      "category": "creatures",
+      "prompt": "Build a tide crab with a swinging claw arm and a nested pincer that opens independently. The arm must carry the whole claw, while the finger hinge moves only the moving pincer.",
+      "source_sha256": "7fae2117f8b4beb3981932b456f72a98dbbe21c0d4c7169ea53f2caef6bb13cd",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "All requested rig motions behaved as expected.",
+      "reviewed_joints": [
+        "claw_arm",
+        "finger_hinge"
+      ],
+      "authorship": "Codex-authored DSL fixture"
+    },
+    {
+      "asset_id": "dusk_moth",
+      "category": "creatures",
+      "prompt": "Build a six-legged dusk moth with two independently hinged wings. Each wing group must carry its forewing, hindwing and spot. Keep the body fixed.",
+      "source_sha256": "f3249d298b1d548384c81eb9fb7a916da9da92b9a4bc3b578a8f1d41306c3abb",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "All requested rig motions behaved as expected.",
+      "reviewed_joints": [
+        "wing_l",
+        "wing_r"
+      ],
+      "authorship": "Codex-authored DSL fixture"
+    }
+  ]
+}
