@@ -1,0 +1,25 @@
+{
+  "scenes": [
+    {
+      "name": "field_radio",
+      "family": "seed_field_radio",
+      "task_kind": "articulated_object",
+      "camera": [1, 0.45, 2],
+      "joints": {
+        "tuning_knob": {"axis": "Z", "rest": 0, "pose": 90}
+      }
+    },
+    {
+      "name": "pine_pangolin",
+      "family": "seed_pine_pangolin",
+      "task_kind": "creature_rig",
+      "camera": [-1.8, 0.85, -0.55],
+      "joints": {
+        "neck_joint": {"axis": "Y", "rest": 0, "pose": 20},
+        "tail": {"axis": "Y", "rest": -30, "pose": 0},
+        "tail_mid_joint": {"axis": "Y", "rest": 0, "pose": 35},
+        "tail_tip_joint": {"axis": "Y", "rest": 0, "pose": 25}
+      }
+    }
+  ]
+}

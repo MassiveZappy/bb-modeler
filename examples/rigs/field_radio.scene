@@ -1,0 +1,22 @@
+scene 0.1
+material case #395A51
+material edge #223839
+material light #E9C87A
+material orange #E6874D
+material screen #103B3A
+group assembly
+cuboid shell material=case center=0,2,0 size=7,4,3 parent=assembly
+cuboid rubber_left material=edge center=-3.4,2,0 size=0.5,4.2,3.2 parent=assembly
+cuboid rubber_right material=edge center=3.4,2,0 size=0.5,4.2,3.2 parent=assembly
+cuboid inset material=screen center=-1.3,2.8,1.55 size=3.5,1.1,0.18 parent=assembly
+plane display material=light center=-1.3,2.8,1.65 size=3,0.72 parent=assembly
+group tuning_knob pivot=2.2,3.05,1.73 parent=assembly
+cuboid dial_a material=orange center=2.2,3.05,1.73 size=0.8,0.8,0.4 parent=tuning_knob
+cuboid tuning_marker material=light center=2.2,3.30,1.95 size=0.11,0.21,0.05 parent=tuning_knob
+cuboid dial_b material=orange center=2.2,1.93,1.73 size=0.68,0.68,0.4 parent=assembly
+cuboid vent_a material=edge center=-2.4,1.15,1.65 size=0.35,1.15,0.35 rotation_deg=0,0,12 pivot=-2.4,1.15,1.65 parent=assembly
+cuboid vent_b material=edge center=-1.65,1.15,1.65 size=0.35,1.15,0.35 parent=assembly
+cuboid vent_c material=edge center=-0.9,1.15,1.65 size=0.35,1.15,0.35 rotation_deg=0,0,348 pivot=-0.9,1.15,1.65 parent=assembly
+group antenna pivot=-2.5,4,0 rotation_deg=0,0,28 parent=assembly
+cuboid rod material=edge center=-2.5,5.7,0 size=0.28,3.4,0.28 parent=antenna
+cuboid antenna_tip material=orange center=-2.5,7.35,0 size=0.5,0.5,0.5 parent=antenna
