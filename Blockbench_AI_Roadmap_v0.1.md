@@ -119,7 +119,7 @@ Each checklist item below is intended to be a separate bounded coding-agent task
 
 **Stage:** S1 • **Applications:** A1–A4, A9 • **Planning estimate:** 1–2 development weeks
 
-- [ ] **M1.01 — Parser and typed IR implementation (A1).** Parse v0.1 into source-located typed objects, validate grammar and return machine-readable diagnostics. **Done:** golden valid/invalid parser tests pass. **Depends:** M0.05. **Run:** DEV/LNX CPU.
+- [x] **M1.01 — Parser and typed IR implementation (A1).** Parse v0.1 into source-located typed objects, validate grammar and return machine-readable diagnostics. **Done:** golden valid/invalid parser tests pass. **Depends:** M0.05. **Run:** DEV/LNX CPU. **Verified:** Golden parser and CLI-independent diagnostic tests passed on DEV and LNX.
 - [ ] **M1.02 — Geometry and hierarchy compiler (A1).** Implement cuboids, planes, transformations, pivots, nesting, repetition and mirroring (if included in selected grammar); canonical IDs and deterministic transforms. **Done:** numeric transform and symmetry tests plus repeatable output hashes. **Depends:** M1.01. **Run:** DEV/LNX CPU.
 - [ ] **M1.03 — Materials and basic pixel textures (A1).** Implement palette declarations, solid colors/basic patterns and deterministic UV/atlas conventions; pixel-aligned sampling. **Done:** exact-pixel and UV fixtures, textures exported as PNG. **Depends:** M1.02. **Run:** DEV/LNX CPU.
 - [ ] **M1.04 — Blockbench exporter (A2).** Compile IR to .bbmodel, groups, pivots, faces, UVs and referenced/embedded textures for a chosen supported project format. **Done:** manually open representative exported files in Blockbench on DEV and record model/texture correctness; automated schema/fixture tests. **Depends:** M1.02–03. **Run:** DEV/LNX CPU.
