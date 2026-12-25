@@ -1,0 +1,36 @@
+{
+  "scenes": [
+    {
+      "name": "dock_lifter",
+      "family": "seed_dock_lifter",
+      "task_kind": "articulated_object",
+      "camera": [1.4, 0.55, 1.8],
+      "joints": {"lift": {"channel": "translation", "axis": "Y", "rest": 0.7, "pose": 2.7}},
+      "review_check": "With the Move tool, raise the lift group by two grid units. The carriage and both forks should rise together along the mast while the truck stays fixed."
+    },
+    {
+      "name": "survey_scope",
+      "family": "seed_survey_scope",
+      "task_kind": "articulated_object",
+      "camera": [1.45, 0.62, 1.25],
+      "joints": {"swivel": {"axis": "Y", "rest": 0, "pose": 30}, "scope": {"axis": "X", "rest": -10, "pose": -27}},
+      "review_check": "The scope swings on the swivel, and the child tilts independently. The lens and eyepiece follow the tube, and the mast and legs stay fixed."
+    },
+    {
+      "name": "tide_crab",
+      "family": "rig_tide_crab",
+      "task_kind": "creature_rig",
+      "camera": [-1.15, 0.95, 1.65],
+      "joints": {"claw_arm": {"axis": "Y", "rest": 0, "pose": -20}, "finger_hinge": {"axis": "Y", "rest": 0, "pose": 35}},
+      "review_check": "The claw arm carries both pincers; the finger hinge opens only the moving pincer. Check the attachment at the palm and the stationary shell."
+    },
+    {
+      "name": "dusk_moth",
+      "family": "rig_dusk_moth",
+      "task_kind": "creature_rig",
+      "camera": [1.15, 1.4, 1.6],
+      "joints": {"wing_l": {"axis": "Z", "rest": 0, "pose": -40}, "wing_r": {"axis": "Z", "rest": 0, "pose": 26}},
+      "review_check": "Each wing lifts independently. Its forewing, hindwing, and spot move together, and the body stays fixed."
+    }
+  ]
+}

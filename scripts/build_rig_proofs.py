@@ -1,4 +1,4 @@
-"""Validate, round-trip and render the two editable rig proofs."""
+"""Validate, round-trip and render editable rig proofs."""
 
 import argparse
 import json
@@ -23,14 +23,19 @@ def pose_scene(scene, joints, state):
     for name, joint in joints.items():
         node = nodes[name]
         axis = "XYZ".index(joint["axis"])
-        if (
-            not isinstance(node, Group)
-            or node.rotation_deg[axis] != joint["rest"] % 360
+        channel = joint.get("channel", "rotation_deg")
+        if channel not in {"rotation_deg", "translation"} or not isinstance(
+            node, Group
         ):
+            raise ValueError(f"Invalid pose channel or group for {name}.")
+        values = list(getattr(node, channel))
+        rest, desired = joint["rest"], joint[state]
+        if channel == "rotation_deg":
+            rest, desired = rest % 360, desired % 360
+        if not isclose(values[axis], rest, abs_tol=1e-9):
             raise ValueError(f"Invalid rest joint {name}.")
-        rotation = list(node.rotation_deg)
-        rotation[axis] = joint[state] % 360
-        replacements[name] = replace(node, rotation_deg=tuple(rotation))
+        values[axis] = desired
+        replacements[name] = replace(node, **{channel: tuple(values)})
     return replace(
         scene, nodes=tuple(replacements.get(node.id, node) for node in scene.nodes)
     )

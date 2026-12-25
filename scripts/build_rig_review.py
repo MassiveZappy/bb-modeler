@@ -14,11 +14,15 @@ def review_sheet(entries):
         stem = escape(entry["name"], quote=True)
         title = escape(entry["name"].replace("_", " ").title())
         checks = escape(entry["review_check"])
-        angles = "".join(
-            f"<li><code>{escape(name)}</code> {escape(joint['axis'])} "
-            f"{joint['rest']:g}° → {joint['pose']:g}°</li>"
-            for name, joint in entry["joints"].items()
-        )
+        controls = []
+        for name, joint in entry["joints"].items():
+            axis = escape(joint["axis"])
+            if joint.get("channel") == "translation":
+                delta = joint["pose"] - joint["rest"]
+                action = f"Move {axis} by {delta:+g} grid units from rest"
+            else:
+                action = f"Rotate {axis} from {joint['rest']:g}° to {joint['pose']:g}°"
+            controls.append(f"<li><code>{escape(name)}</code> · {action}</li>")
         figures = "".join(
             f'<figure><img src="{stem}-{state}.png" alt="{title}, {state}">'
             f'<figcaption><a href="{stem}-{state}.bbmodel">{label} Blockbench project</a>'
@@ -26,7 +30,7 @@ def review_sheet(entries):
             for state, label in (("rest", "Rest"), ("pose", "Posed reference"))
         )
         cards.append(
-            f"<section><h2>{title}</h2><p>{checks}</p><ul>{angles}</ul>"
+            f"<section><h2>{title}</h2><p>{checks}</p><ul>{''.join(controls)}</ul>"
             f'<div class="views">{figures}</div></section>'
         )
     return (
@@ -44,7 +48,7 @@ a {color: #154d78;} figcaption {padding: 8px 0;}
 </style></head><body>
 <h1>Blockbench rig review</h1>
 <p>Open each rest project in Edit mode. Select the named groups in the Outliner
-and enter the new local rotation angles. Compare the result with the posed
+and apply the listed rotations or moves. Compare the result with the posed
 reference. Report pass or fail by asset and name any joint that detaches,
 clips, or carries the wrong part.</p>
 """

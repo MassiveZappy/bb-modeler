@@ -87,3 +87,12 @@ def test_frog_front_legs_stay_fixed_when_the_hind_legs_pose():
         assert (
             rest[f"toe_{side}"].world_corners() != posed[f"toe_{side}"].world_corners()
         )
+
+
+def test_lifter_raises_the_carriage_and_forks_without_moving_the_mast():
+    rest, posed = load("dock_lifter", ROOT / "fifth")
+    for part in ("carriage", "tine_a", "tine_b"):
+        x, y, z = center(rest[part])
+        assert center(posed[part]) == pytest.approx((x, y + 2, z))
+    for part in ("mast_a", "mast_b", "chassis", "wheel_a"):
+        assert rest[part].world_corners() == posed[part].world_corners()

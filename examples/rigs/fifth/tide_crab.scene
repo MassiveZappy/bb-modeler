@@ -1,0 +1,26 @@
+scene 0.1
+material red #A55143
+material coral #D37D54
+material eye #29313E
+material cream #DFC49F
+group assembly
+cuboid carapace material=red center=0,1.21,0 size=3.7,1.3,2.8 parent=assembly
+cuboid underbody material=cream center=0,0.63,0.12 size=3.25,0.65,2.54 parent=assembly
+cuboid eye_l material=eye center=-0.86,1.94,1.07 size=0.28,0.48,0.3 parent=assembly
+cuboid eye_r material=eye center=0.86,1.94,1.07 size=0.28,0.48,0.3 parent=assembly
+cuboid leg_lf material=coral center=-2.12,0.45,0.42 size=1.54,0.82,0.38 parent=assembly
+cuboid leg_lr material=coral center=-2.12,0.45,-0.73 size=1.54,0.82,0.38 parent=assembly
+cuboid leg_rf material=coral center=2.12,0.45,0.42 size=1.54,0.82,0.38 parent=assembly
+cuboid leg_rr material=coral center=2.12,0.45,-0.73 size=1.54,0.82,0.38 parent=assembly
+group claw_arm pivot=-1.64,1.13,0.78 parent=assembly
+cuboid arm material=red center=-2.03,1.13,1.06 size=1.19,0.57,0.73 parent=claw_arm
+cuboid palm material=coral center=-2.51,1.15,1.64 size=0.92,0.63,0.82 parent=claw_arm
+cuboid fixed_pincer material=red center=-2.82,1.16,2.24 size=0.29,0.49,0.9 parent=claw_arm
+group finger_hinge pivot=-2.21,1.15,1.91 parent=claw_arm
+cuboid moving_pincer material=red center=-2.23,1.15,2.27 size=0.32,0.45,0.87 parent=finger_hinge
+cuboid other_arm material=red center=2.01,1.03,1.05 size=1.11,0.5,0.68 parent=assembly
+cuboid other_claw material=coral center=2.38,1.05,1.62 size=0.81,0.52,1.15 parent=assembly
+cuboid leg_l_1 material=coral center=-2.1,0.43,-1.12 size=1.47,0.78,0.31 parent=assembly
+cuboid leg_l_2 material=coral center=-2.1,0.43,-0.14 size=1.47,0.78,0.31 parent=assembly
+cuboid leg_r_1 material=coral center=2.1,0.43,-1.12 size=1.47,0.78,0.31 parent=assembly
+cuboid leg_r_2 material=coral center=2.1,0.43,-0.14 size=1.47,0.78,0.31 parent=assembly
