@@ -1,0 +1,19 @@
+[project]
+name = "bbgen-cli"
+version = "0.1.0"
+description = "Command line scene pipeline for Blockbench AI"
+requires-python = ">=3.12,<3.13"
+dependencies = ["bbgen-blockbench-bridge", "bbgen-compiler", "bbgen-renderer", "bbgen-validator"]
+
+[project.scripts]
+bbgen = "bbgen_cli:main"
+
+[tool.uv.sources]
+bbgen-blockbench-bridge = { workspace = true }
+bbgen-compiler = { workspace = true }
+bbgen-renderer = { workspace = true }
+bbgen-validator = { workspace = true }
+
+[build-system]
+requires = ["uv_build==0.14.0"]
+build-backend = "uv_build"

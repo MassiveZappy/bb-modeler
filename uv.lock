@@ -6,6 +6,7 @@ requires-python = "==3.12.*"
 members = [
     "bbgen",
     "bbgen-blockbench-bridge",
+    "bbgen-cli",
     "bbgen-compiler",
     "bbgen-renderer",
     "bbgen-validator",
@@ -17,6 +18,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "bbgen-blockbench-bridge" },
+    { name = "bbgen-cli" },
     { name = "bbgen-compiler" },
     { name = "bbgen-renderer" },
     { name = "bbgen-validator" },
@@ -31,6 +33,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "bbgen-blockbench-bridge", editable = "packages/blockbench_bridge" },
+    { name = "bbgen-cli", editable = "packages/cli" },
     { name = "bbgen-compiler", editable = "packages/compiler" },
     { name = "bbgen-renderer", editable = "packages/renderer" },
     { name = "bbgen-validator", editable = "packages/validator" },
@@ -52,6 +55,25 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "bbgen-compiler", editable = "packages/compiler" }]
+
+[[package]]
+name = "bbgen-cli"
+version = "0.1.0"
+source = { editable = "packages/cli" }
+dependencies = [
+    { name = "bbgen-blockbench-bridge" },
+    { name = "bbgen-compiler" },
+    { name = "bbgen-renderer" },
+    { name = "bbgen-validator" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "bbgen-blockbench-bridge", editable = "packages/blockbench_bridge" },
+    { name = "bbgen-compiler", editable = "packages/compiler" },
+    { name = "bbgen-renderer", editable = "packages/renderer" },
+    { name = "bbgen-validator", editable = "packages/validator" },
+]
 
 [[package]]
 name = "bbgen-compiler"
