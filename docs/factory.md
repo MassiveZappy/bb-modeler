@@ -108,3 +108,18 @@ Only Save decision submits the form. Acceptance requires six rubric
 scores. Rejection and repair require a reason. The saved review records
 the reviewer, scores, decision, timestamp, and asset revision. An older
 form cannot replace a newer review.
+
+## Pilot calibration
+
+Summarize the exact compilation batch after human review.
+
+```sh
+uv run --locked python scripts/summarize_pilot.py \
+  --assets .local/factory/assets --compiled-batch .local/compile-results.json
+```
+
+The report counts pending, accepted, rejected, and repair-requested
+versions by category. Acceptance uses reviewed decisions as the
+denominator and stays unset until the first review. It retains rubric
+score counts and comments for calibration. Keep raw feedback reports in
+the local state directory.
