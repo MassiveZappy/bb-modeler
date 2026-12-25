@@ -38,3 +38,41 @@ Use the same preview camera and framing for comparable inputs.
 `export_manifest(split, category=...)` returns the latest indexed
 version for each asset with provenance, artifact digests, and fingerprints
 in stable ID order. Release curation and freezing happen after review.
+
+## Frozen training releases
+
+On LNX, run the release builder with the asset store, the frozen
+benchmark validation manifest, and the shared system prompt.
+
+```sh
+uv run --locked python -m bbgen_dataset.release \
+  --assets /path/to/state/assets --output /path/to/releases/v1 \
+  --benchmark benchmarks/text_to_dsl/v0.1/manifest.json \
+  --system-prompt benchmarks/text_to_dsl/v0.1/system.txt
+```
+
+The builder requires a saved human approval and excludes known benchmark
+families and matching prompt text. It removes exact scene and preview
+duplicates plus near-preview matches. Higher total human rubric scores
+take priority, with asset ID as the tie breaker. The output includes
+chat-format training rows, a provenance manifest, previews, a split and
+deduplication audit, and SHA-256 checksums. The builder refuses to
+overwrite an existing release. Run `sha256sum -c SHA256SUMS` inside the
+release directory to verify it.
+
+### Leo v1
+
+The pilot approved 11 asset versions. Five were excluded as near-preview
+duplicates. The train-only release retained six examples from four
+families, with two furniture, two structures, one prop, and one
+mechanical asset. No creatures survived human review. All 20 benchmark
+cases remained excluded from training, and their manifest checksum was
+recorded. The release provides a fixture for training integration. A
+quality training run requires a larger reviewed and deduplicated release.
+
+The private Leo release is
+`~/.local/share/bbgen/m2-smoke-2026-12-25/releases/v1`.
+All release checksums passed. The manifest SHA-256 is
+`62bf41e309dc15bcdc37e831cc4bef0acfd1410476ef9b3604aa387a0b2b7c6f`.
+Fifteen authored seeds, three per category, were staged for human review
+to broaden the next release.
