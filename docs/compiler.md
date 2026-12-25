@@ -65,3 +65,18 @@ can therefore use different local centers, translations, and material
 IDs while preserving the editable scene. Unsupported data, including
 arbitrary meshes and nonuniform textures, raises
 `BlockbenchImportError`.
+
+## Scene validation
+
+Use `bbgen_validator.validate_source(source)` for a machine-readable
+report that combines parser and scene checks. For an already parsed scene,
+`validate_scene(scene, atlas=atlas)` also checks UV assignments. Call
+`report.to_dict()` for separate error and warning arrays. Errors include
+invalid source dimensions, transforms, references and hierarchy, world
+bounds outside the configured limit, and missing or out-of-bounds UVs.
+
+Warnings flag high primitive counts and possible overlap or floating
+cuboids using world axis-aligned bounds. These checks are conservative
+for rotated shapes. The default ground is Y=0. Use `ValidationPolicy`
+to allow specified floating IDs or overlap pairs. Disconnected parts
+and overlaps remain valid scenes.

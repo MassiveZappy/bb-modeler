@@ -8,6 +8,7 @@ members = [
     "bbgen-blockbench-bridge",
     "bbgen-compiler",
     "bbgen-renderer",
+    "bbgen-validator",
 ]
 
 [[package]]
@@ -18,6 +19,7 @@ dependencies = [
     { name = "bbgen-blockbench-bridge" },
     { name = "bbgen-compiler" },
     { name = "bbgen-renderer" },
+    { name = "bbgen-validator" },
 ]
 
 [package.dev-dependencies]
@@ -31,6 +33,7 @@ requires-dist = [
     { name = "bbgen-blockbench-bridge", editable = "packages/blockbench_bridge" },
     { name = "bbgen-compiler", editable = "packages/compiler" },
     { name = "bbgen-renderer", editable = "packages/renderer" },
+    { name = "bbgen-validator", editable = "packages/validator" },
 ]
 
 [package.metadata.requires-dev]
@@ -88,6 +91,17 @@ requires-dist = [
     { name = "pillow", specifier = ">=12,<13" },
 ]
 provides-extras = ["gpu"]
+
+[[package]]
+name = "bbgen-validator"
+version = "0.1.0"
+source = { editable = "packages/validator" }
+dependencies = [
+    { name = "bbgen-compiler" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "bbgen-compiler", editable = "packages/compiler" }]
 
 [[package]]
 name = "colorama"
