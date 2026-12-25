@@ -35,3 +35,18 @@ text-to-DSL request with 38 output tokens. The returned scene passed
 structural validation. Vision capability remains unverified. The
 project owner confirmed the teacher terms permit synthetic dataset
 creation and student training. The service exposes a model alias.
+
+## Reproducible candidate plans
+
+`PromptPlanner(repo).batch(count, seed, mode=...)` balances the five core
+categories to within one candidate per batch. It uses fixed template
+families and seeded complexity, dimension, and palette selections.
+Related procedural and teacher candidates share a family. Each plan
+records provenance, prompt revision, and the approved seed example
+selected within its category. Retrieval reads the curated seed manifest
+and DSL specification. Benchmark prompts and examples are excluded.
+
+Use `mode="procedural"` to produce DSL directly from the five parametric
+families, or `mode="teacher"` for a prompt that requests the corresponding
+design. Keep the seed and revision with the candidate ID for reproducible
+regeneration.
