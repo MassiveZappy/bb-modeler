@@ -5,6 +5,7 @@ description = "Compiler package for Blockbench AI"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "lark>=1.3,<2",
+    "pillow>=12,<13",
 ]
 
 [build-system]
