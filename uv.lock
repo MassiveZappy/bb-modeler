@@ -115,6 +115,20 @@ requires-dist = [
 name = "bbgen-factory"
 version = "0.1.0"
 source = { editable = "packages/data_factory" }
+dependencies = [
+    { name = "bbgen-blockbench-bridge" },
+    { name = "bbgen-compiler" },
+    { name = "bbgen-dataset" },
+    { name = "bbgen-validator" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "bbgen-blockbench-bridge", editable = "packages/blockbench_bridge" },
+    { name = "bbgen-compiler", editable = "packages/compiler" },
+    { name = "bbgen-dataset", editable = "packages/dataset_manager" },
+    { name = "bbgen-validator", editable = "packages/validator" },
+]
 
 [[package]]
 name = "bbgen-renderer"

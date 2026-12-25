@@ -223,7 +223,7 @@ class JobQueue:
                 (state, self._retry_at(now, row["attempts"]), row["id"]),
             )
 
-    def _claim(self, worker, resource, gpu_fd):
+    def _claim(self, worker, resource, gpu_fd, kind):
         with self._connection() as connection:
             connection.execute("BEGIN IMMEDIATE")
             now = self._clock()
@@ -232,9 +232,10 @@ class JobQueue:
                 """
                 SELECT id FROM jobs
                 WHERE resource = ? AND state = 'pending' AND available_at <= ?
+                  AND (? IS NULL OR kind = ?)
                 ORDER BY available_at, created_at, id LIMIT 1
                 """,
-                (resource, now),
+                (resource, now, kind, kind),
             ).fetchone()
             if row is None:
                 return None
@@ -249,7 +250,9 @@ class JobQueue:
             ).fetchone()
             return JobLease(_as_job(claimed), token, self.database, gpu_fd)
 
-    def claim(self, worker: str, *, resource: str = "cpu") -> JobLease | None:
+    def claim(
+        self, worker: str, *, resource: str = "cpu", kind: str | None = None
+    ) -> JobLease | None:
         if not worker or len(worker) > 160 or resource not in RESOURCES:
             raise ValueError("Invalid worker identifier or resource.")
         gpu_fd = None
@@ -261,7 +264,7 @@ class JobQueue:
                     fcntl.flock(gpu_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 except BlockingIOError:
                     return None
-            lease = self._claim(worker, resource, gpu_fd)
+            lease = self._claim(worker, resource, gpu_fd, kind)
             return lease
         finally:
             if gpu_fd is not None and lease is None:

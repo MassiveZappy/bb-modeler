@@ -50,3 +50,22 @@ Use `mode="procedural"` to produce DSL directly from the five parametric
 families, or `mode="teacher"` for a prompt that requests the corresponding
 design. Keep the seed and revision with the candidate ID for reproducible
 regeneration.
+
+## Compile and repair
+
+Run a bounded batch on LNX with a stable seed and an isolated state root.
+Set the teacher environment variables first for teacher mode.
+
+```sh
+uv run --locked python -m bbgen_factory --state .local/factory \
+  --mode teacher --seed 42 --count 20
+```
+
+Each plan has an idempotent queue key. The worker stores its prompt and run
+versions before generation. It preserves every response and its
+diagnostics and can make up to two repair requests. Transport retries
+reuse previously stored completions. Successful jobs store the DSL,
+canonical IR, editable project, atlas, and validation report. Failed
+candidates keep their attempts with the terminal diagnostics. The batch
+reports token counts and request time, with dollar cost left unset when
+the service supplies none.
