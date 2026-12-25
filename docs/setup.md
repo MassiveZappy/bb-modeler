@@ -29,3 +29,6 @@ setup and check commands reject a stale lock.
 where future tools can store local data. Keep local config copies in
 `configs/*.local.toml`, generated files under `.local/`, and credentials in
 environment variables or an ignored local secret file.
+
+For SSH access, Git-based updates, and the LNX resource probe, see the
+[LNX deployment guide](lnx-deployment.md).

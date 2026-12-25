@@ -1,0 +1,49 @@
+{
+  "captured_at_utc": "2026-12-25T05:42:24+00:00",
+  "os": "Ubuntu 26.04.1 LTS",
+  "kernel": "7.0.0-44-generic",
+  "architecture": "x86_64",
+  "python": "3.14.4",
+  "disk": {
+    "path": ".",
+    "total_bytes": 922784448512,
+    "used_bytes": 313623998464,
+    "available_bytes": 562210201600
+  },
+  "cuda": {
+    "nvidia_driver": {
+      "driver_version": "595.84",
+      "supported_cuda_version": "13.2",
+      "gpus": [
+        {
+          "name": "NVIDIA GeForce RTX 3060",
+          "framebuffer_memory": {
+            "total": "12288 MiB",
+            "used": "13 MiB",
+            "reserved": "377 MiB",
+            "free": "11899 MiB"
+          }
+        }
+      ]
+    },
+    "toolkit": {
+      "status": "nvcc not on PATH"
+    }
+  },
+  "headless_egl": {
+    "devices": [
+      {
+        "renderer": "NVIDIA GeForce RTX 3060/PCIe/SSE2"
+      },
+      {
+        "error": "eglInitialize failed"
+      },
+      {
+        "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)"
+      }
+    ],
+    "mesa_software_surfaceless": {
+      "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)"
+    }
+  }
+}
