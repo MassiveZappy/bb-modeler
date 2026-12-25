@@ -84,3 +84,27 @@ metadata, and publishes one complete pending-review version only after
 all files are ready. CPU rendering can proceed while a GPU lease is held.
 Choose the GPU backend only with the optional EGL dependencies installed.
 Optional teacher vision critique remains disabled until verified.
+
+## Human review dashboard
+
+Start the loopback service from the LNX checkout. Point it at the
+candidate asset store created by the factory worker.
+
+```sh
+uv run --locked python -m bbgen_reviewer --assets .local/factory/assets --port 8788
+```
+
+From DEV, forward the dashboard port before opening
+[the local review queue](http://127.0.0.1:8788).
+
+```sh
+ssh -N -L 127.0.0.1:8788:127.0.0.1:8788 lemmon@100.91.234.112
+```
+
+Filter by category and status, inspect the six previews or download the
+editable project, and use the comparison selector for a side-by-side
+view. A, R, and E select accept, reject, and request repair respectively.
+Only Save decision submits the form. Acceptance requires six rubric
+scores. Rejection and repair require a reason. The saved review records
+the reviewer, scores, decision, timestamp, and asset revision. An older
+form cannot replace a newer review.

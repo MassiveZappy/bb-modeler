@@ -186,6 +186,32 @@ class AssetStore:
         with self._connection() as connection:
             return self._get(connection, asset_id, version)
 
+    def list_current(
+        self,
+        *,
+        state: AssetState | None = None,
+        category: str | None = None,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> list[AssetRecord]:
+        if not 1 <= limit <= 100 or offset < 0:
+            raise ValueError("Invalid asset listing limit or offset.")
+        with self._connection() as connection:
+            rows = connection.execute(
+                """
+                SELECT a.record FROM asset_records AS a
+                WHERE NOT EXISTS (
+                    SELECT 1 FROM asset_records AS newer
+                    WHERE newer.asset_id = a.asset_id AND newer.version > a.version
+                )
+                  AND (? IS NULL OR json_extract(a.record, '$.state') = ?)
+                  AND (? IS NULL OR json_extract(a.record, '$.category') = ?)
+                ORDER BY a.asset_id LIMIT ? OFFSET ?
+                """,
+                (state, state, category, category, limit, offset),
+            )
+            return [AssetRecord.deserialize(row[0]) for row in rows]
+
     def create(
         self,
         *,

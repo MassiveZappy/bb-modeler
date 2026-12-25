@@ -11,6 +11,7 @@ members = [
     "bbgen-dataset",
     "bbgen-factory",
     "bbgen-renderer",
+    "bbgen-reviewer",
     "bbgen-validator",
 ]
 
@@ -25,6 +26,7 @@ dependencies = [
     { name = "bbgen-dataset" },
     { name = "bbgen-factory" },
     { name = "bbgen-renderer" },
+    { name = "bbgen-reviewer" },
     { name = "bbgen-validator" },
 ]
 
@@ -42,6 +44,7 @@ requires-dist = [
     { name = "bbgen-dataset", editable = "packages/dataset_manager" },
     { name = "bbgen-factory", editable = "packages/data_factory" },
     { name = "bbgen-renderer", editable = "packages/renderer" },
+    { name = "bbgen-reviewer", editable = "packages/reviewer" },
     { name = "bbgen-validator", editable = "packages/validator" },
 ]
 
@@ -157,6 +160,17 @@ requires-dist = [
     { name = "pillow", specifier = ">=12,<13" },
 ]
 provides-extras = ["gpu"]
+
+[[package]]
+name = "bbgen-reviewer"
+version = "0.1.0"
+source = { editable = "packages/reviewer" }
+dependencies = [
+    { name = "bbgen-dataset" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "bbgen-dataset", editable = "packages/dataset_manager" }]
 
 [[package]]
 name = "bbgen-validator"
