@@ -1,0 +1,29 @@
+scene 0.1
+material stone #DFC9A3
+material plinth #A6896D
+material slate #45586D
+material arm #B65F43
+material canvas #D8A052
+material door #77554C
+group assembly
+cuboid plinth material=plinth center=0,0.45,0 size=5.8,0.9,5.7 parent=assembly
+cuboid tower material=stone center=0,3.45,0 size=4.7,5.2,4.6 parent=assembly
+cuboid neck material=stone center=0,6.18,0 size=4.15,0.55,4.12 parent=assembly
+cuboid roof_base material=slate center=0,6.72,0 size=5.2,0.6,5.17 parent=assembly
+cuboid roof_mid material=slate center=0,7.21,0 size=4.1,0.48,4.0 parent=assembly
+cuboid roof_cap material=slate center=0,7.58,0 size=2.95,0.3,2.9 parent=assembly
+cuboid entry material=door center=0,1.93,2.37 size=1.32,2.07,0.24 parent=assembly
+group rotor pivot=0,5.15,2.56 rotation_deg=0,0,18 parent=assembly
+cuboid hub material=plinth center=0,5.15,2.58 size=1.05,1.05,0.84 parent=rotor
+group sail_top parent=rotor pivot=0,5.15,2.56
+cuboid boom_top material=arm center=0,7.25,2.67 size=0.26,4.1,0.28 parent=sail_top
+cuboid canvas_top material=canvas center=0.46,7.95,2.68 size=0.82,2.6,0.32 parent=sail_top
+group sail_right parent=rotor pivot=0,5.15,2.56 rotation_deg=0,0,90
+cuboid boom_right material=arm center=0,7.25,2.67 size=0.26,4.1,0.28 parent=sail_right
+cuboid canvas_right material=canvas center=0.46,7.95,2.68 size=0.82,2.6,0.32 parent=sail_right
+group sail_bottom parent=rotor pivot=0,5.15,2.56 rotation_deg=0,0,180
+cuboid boom_bottom material=arm center=0,7.25,2.67 size=0.26,4.1,0.28 parent=sail_bottom
+cuboid canvas_bottom material=canvas center=0.46,7.95,2.68 size=0.82,2.6,0.32 parent=sail_bottom
+group sail_left parent=rotor pivot=0,5.15,2.56 rotation_deg=0,0,270
+cuboid boom_left material=arm center=0,7.25,2.67 size=0.26,4.1,0.28 parent=sail_left
+cuboid canvas_left material=canvas center=0.46,7.95,2.68 size=0.82,2.6,0.32 parent=sail_left

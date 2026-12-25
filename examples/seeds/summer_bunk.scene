@@ -1,0 +1,26 @@
+scene 0.1
+material pine #B48459
+material rail #705146
+material navy #375879
+material rust #B8543D
+material mint #8DD0B9
+group assembly
+cuboid post_a material=pine center=-3.6,4,2.1 size=0.65,8,0.65 parent=assembly
+cuboid post_b material=pine center=3.6,4,2.1 size=0.65,8,0.65 parent=assembly
+cuboid post_c material=pine center=-3.6,4,-2.1 size=0.65,8,0.65 parent=assembly
+cuboid post_d material=pine center=3.6,4,-2.1 size=0.65,8,0.65 parent=assembly
+cuboid lower_deck material=pine center=0,1.45,0 size=7.4,0.55,4.45 parent=assembly
+cuboid lower_cover material=navy center=0,2.13,0 size=7,0.85,4.1 parent=assembly
+cuboid lower_pillow material=mint center=-2.46,2.75,0 size=1.45,0.42,3.6 parent=assembly
+cuboid upper_deck material=pine center=0,5.55,0 size=7.4,0.55,4.45 parent=assembly
+cuboid upper_cover material=rust center=0,6.22,0 size=7,0.85,4.1 parent=assembly
+cuboid upper_pillow material=mint center=-2.46,6.84,0 size=1.45,0.42,3.6 parent=assembly
+cuboid upper_guard material=rail center=0,7.37,-2.1 size=7.2,0.42,0.44 parent=assembly
+cuboid upper_front material=rail center=-1,7.37,2.1 size=5.1,0.42,0.44 parent=assembly
+group ladder parent=assembly
+cuboid string_a material=pine center=2.1,2.8,2.5 size=0.38,5.6,0.42 parent=ladder
+cuboid string_b material=pine center=3.2,2.8,2.5 size=0.38,5.6,0.42 parent=ladder
+cuboid rung_a material=rail center=2.65,1.1,2.55 size=1.1,0.25,0.32 parent=ladder
+cuboid rung_b material=rail center=2.65,2.35,2.55 size=1.1,0.25,0.32 parent=ladder
+cuboid rung_c material=rail center=2.65,3.6,2.55 size=1.1,0.25,0.32 parent=ladder
+cuboid rung_d material=rail center=2.65,4.85,2.55 size=1.1,0.25,0.32 parent=ladder

@@ -1,0 +1,16 @@
+scene 0.1
+material steel #55647A
+material face #B8C4C9
+material wood #AD6C46
+material teal #228D83
+material dark #2A3646
+group assembly
+cuboid head material=steel center=0,1,0 size=7,2,2.5 parent=assembly
+cuboid strike material=face center=-3.65,1,0 size=0.6,2,2.5 parent=assembly
+cuboid rear material=face center=3.35,1,0 size=0.6,1.05,1.8 parent=assembly
+cuboid collar material=dark center=0,2.15,0 size=1.8,0.3,1.7 parent=assembly
+cuboid handle material=wood center=0,5,0 size=1.15,5.5,1.05 parent=assembly
+cuboid grip material=teal center=0,7.2,0 size=1.45,2.4,1.35 parent=assembly
+cuboid band_low material=dark center=0,6.15,0 size=1.5,0.25,1.4 parent=assembly
+cuboid band_high material=dark center=0,8.2,0 size=1.5,0.25,1.4 parent=assembly
+cuboid end material=wood center=0,8.55,0 size=1.2,0.45,1.1 parent=assembly

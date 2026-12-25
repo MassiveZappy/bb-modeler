@@ -1,0 +1,18 @@
+scene 0.1
+material red #A84946
+material leather #DA9A65
+material dark #552E36
+material bolt #D6BB89
+group assembly
+cuboid apron material=red center=0,3.56,0 size=4.3,0.68,3.8 parent=assembly
+cuboid top material=leather center=0,4.13,0 size=4.6,0.52,4.1 parent=assembly
+cuboid corner_a material=bolt center=-1.94,4.42,1.7 size=0.24,0.08,0.23 parent=assembly
+cuboid corner_b material=bolt center=1.94,4.42,1.7 size=0.24,0.08,0.23 parent=assembly
+cuboid left_leg_a material=red center=-1.63,1.92,1.1 size=0.58,3.15,0.58 pivot=-1.63,1.92,1.1 rotation_deg=15,0,338 parent=assembly
+cuboid left_leg_b material=red center=-1.63,1.92,-1.1 size=0.58,3.15,0.58 pivot=-1.63,1.92,-1.1 rotation_deg=345,0,338 parent=assembly
+cuboid right_leg_a material=red center=1.63,1.92,1.1 size=0.58,3.15,0.58 pivot=1.63,1.92,1.1 rotation_deg=15,0,22 parent=assembly
+cuboid right_leg_b material=red center=1.63,1.92,-1.1 size=0.58,3.15,0.58 pivot=1.63,1.92,-1.1 rotation_deg=345,0,22 parent=assembly
+cuboid skate_a material=dark center=-2.18,0.23,0 size=0.65,0.46,4.65 parent=assembly
+cuboid skate_b material=dark center=2.18,0.23,0 size=0.65,0.46,4.65 parent=assembly
+cuboid tip_a material=dark center=-2.18,0.42,2.45 size=0.65,0.44,0.9 pivot=-2.18,0.42,2.45 rotation_deg=338,0,0 parent=assembly
+cuboid tip_b material=dark center=2.18,0.42,2.45 size=0.65,0.44,0.9 pivot=2.18,0.42,2.45 rotation_deg=338,0,0 parent=assembly

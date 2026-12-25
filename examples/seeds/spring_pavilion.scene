@@ -1,0 +1,20 @@
+scene 0.1
+material stone #888C82
+material dark #616D6C
+material water #69B4B0
+material roof #C3765A
+material beam #824B43
+group assembly
+cuboid basin material=dark center=0,0.43,0 size=7.2,0.86,7.6 parent=assembly
+cuboid waterbed material=water center=0,0.97,0 size=5.8,0.28,6.2 parent=assembly
+cuboid lip_a material=stone center=0,1.05,3.43 size=7.15,0.65,0.65 parent=assembly
+cuboid lip_b material=stone center=0,1.05,-3.43 size=7.15,0.65,0.65 parent=assembly
+cuboid lip_c material=stone center=-3.23,1.05,0 size=0.65,0.65,6.23 parent=assembly
+cuboid lip_d material=stone center=3.23,1.05,0 size=0.65,0.65,6.23 parent=assembly
+cuboid step_low material=stone center=0,0.45,4.4 size=3.18,0.9,1.35 parent=assembly
+cuboid step_high material=stone center=0,0.75,4.1 size=2.52,0.45,1.05 parent=assembly
+cuboid pillar_l material=beam center=-2.5,3.35,-2.56 size=0.65,4.1,0.64 parent=assembly
+cuboid pillar_r material=beam center=2.5,3.35,-2.56 size=0.65,4.1,0.64 parent=assembly
+cuboid header material=beam center=0,5.25,-2.56 size=6.36,0.49,0.62 parent=assembly
+cuboid canopy material=roof center=0,5.72,-1.95 size=7.35,0.48,4.49 pivot=0,5.72,-1.95 rotation_deg=350,0,0 parent=assembly
+cuboid fascia material=roof center=0,5.56,0.25 size=7.37,0.52,0.3 parent=assembly

@@ -1,0 +1,21 @@
+scene 0.1
+material stone #819392
+material deck #B88763
+material red #994B43
+material shade #6D4140
+group assembly
+cuboid footing_a material=stone center=0,0.56,-5.05 size=4.65,1.12,1.7 parent=assembly
+cuboid footing_b material=stone center=0,0.56,5.05 size=4.65,1.12,1.7 parent=assembly
+cuboid deck_core material=deck center=0,1.74,0 size=4.2,0.42,5.4 parent=assembly
+cuboid ramp_a material=deck center=0,1.41,3.86 size=4.2,0.42,2.75 pivot=0,1.41,3.86 rotation_deg=15,0,0 parent=assembly
+cuboid ramp_b material=deck center=0,1.41,-3.86 size=4.2,0.42,2.75 pivot=0,1.41,-3.86 rotation_deg=345,0,0 parent=assembly
+cuboid post_fl material=red center=-1.95,1.95,4.98 size=0.46,2.3,0.46 parent=assembly
+cuboid post_fr material=red center=1.95,1.95,4.98 size=0.46,2.3,0.46 parent=assembly
+cuboid post_bl material=red center=-1.95,1.95,-4.98 size=0.46,2.3,0.46 parent=assembly
+cuboid post_br material=red center=1.95,1.95,-4.98 size=0.46,2.3,0.46 parent=assembly
+cuboid middle_a material=red center=-1.95,2.57,0 size=0.46,1.5,0.44 parent=assembly
+cuboid middle_b material=red center=1.95,2.57,0 size=0.46,1.5,0.44 parent=assembly
+cuboid handrail_a material=shade center=-1.95,3.12,0 size=0.4,0.34,10.36 parent=assembly
+cuboid handrail_b material=shade center=1.95,3.12,0 size=0.4,0.34,10.36 parent=assembly
+cuboid crossbeam_a material=shade center=0,1.39,2.45 size=4.55,0.68,0.7 parent=assembly
+cuboid crossbeam_b material=shade center=0,1.39,-2.45 size=4.55,0.68,0.7 parent=assembly

@@ -1,0 +1,316 @@
+{
+  "version": "0.1",
+  "split": "benchmark_validation",
+  "selection": "authored, four cases per category",
+  "cases": [
+    {
+      "id": "case_000001",
+      "family": "family_000001",
+      "category": "props_tools",
+      "tier": "simple",
+      "prompt": "Build a jade watering can with a dark open handle and a spout pointing diagonally upward to the right.",
+      "required_features": [
+        "jade body",
+        "visible handle opening",
+        "rightward rising spout"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000002",
+      "family": "family_000002",
+      "category": "props_tools",
+      "tier": "multi-part",
+      "prompt": "Build a chef's scale with a pearl weigh tray, black base, narrow front pointer and a red calibration knob.",
+      "required_features": [
+        "pearl tray",
+        "black base",
+        "front pointer",
+        "red knob"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000003",
+      "family": "family_000003",
+      "category": "props_tools",
+      "tier": "hierarchical",
+      "prompt": "Make a gold-handled folding ruler with three segments. Attach each child segment to the previous segment through a hinged group and show the ruler partly folded.",
+      "required_features": [
+        "three ruler segments",
+        "nested hinged groups",
+        "partly folded pose"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000004",
+      "family": "family_000004",
+      "category": "props_tools",
+      "tier": "multi-part",
+      "prompt": "Build a red toolbox clamp with a U-shaped jaw assembly, a white clamp pad and a steel screw crossing the opening.",
+      "required_features": [
+        "U-shaped opening",
+        "white pad",
+        "visible screw",
+        "red jaw"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000005",
+      "family": "family_000005",
+      "category": "furniture",
+      "tier": "simple",
+      "prompt": "Build a mustard footrest with a white cushion and three outward-angled legs.",
+      "required_features": [
+        "three angled legs",
+        "white cushion",
+        "mustard body"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000006",
+      "family": "family_000006",
+      "category": "furniture",
+      "tier": "multi-part",
+      "prompt": "Build a freestanding coat rack with a four-foot square base arrangement and six short hooks spread over two heights.",
+      "required_features": [
+        "four base feet",
+        "six hooks",
+        "hooks at two heights"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000007",
+      "family": "family_000007",
+      "category": "furniture",
+      "tier": "hierarchical",
+      "prompt": "Build a fold-down bedside tray with its base fixed to a narrow vertical wall plate. The usable tray surface is open and horizontal under a hinge group.",
+      "required_features": [
+        "vertical wall plate",
+        "horizontal tray",
+        "tray rotates independently about its hinge"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000008",
+      "family": "family_000008",
+      "category": "furniture",
+      "tier": "multi-part",
+      "prompt": "Make a compact music stand with a teal pedestal, pale inclined reading board, and a ledge wide enough to hold a score.",
+      "required_features": [
+        "teal pedestal",
+        "inclined pale board",
+        "ledge along board lower edge"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000009",
+      "family": "family_000009",
+      "category": "mechanical_vehicles",
+      "tier": "simple",
+      "prompt": "Create a green beach buggy with wide blocky tires and an open orange passenger frame.",
+      "required_features": [
+        "green body",
+        "wide tires",
+        "open orange passenger frame"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000010",
+      "family": "family_000010",
+      "category": "mechanical_vehicles",
+      "tier": "multi-part",
+      "prompt": "Build a tracked digger with an off-center cabin, articulated arm and a squared scoop pointed slightly downward.",
+      "required_features": [
+        "two tracks",
+        "off-center cabin",
+        "separable arm sections and scoop",
+        "downward scoop"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000011",
+      "family": "family_000011",
+      "category": "mechanical_vehicles",
+      "tier": "hierarchical",
+      "prompt": "Build a small maroon rail inspection trolley with two axle assemblies and a two-segment folding work lamp.",
+      "required_features": [
+        "two distinct axle groups",
+        "maroon chassis",
+        "two hinged lamp segments"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000012",
+      "family": "family_000012",
+      "category": "mechanical_vehicles",
+      "tier": "multi-part",
+      "prompt": "Build a blue desktop bottle-filling machine. Show two upright bottles beneath separate nozzles and a short visible conveyor.",
+      "required_features": [
+        "blue machine",
+        "two upright bottles",
+        "one nozzle per bottle",
+        "conveyor"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000013",
+      "family": "family_000013",
+      "category": "structures",
+      "tier": "simple",
+      "prompt": "Build a freestanding cream news kiosk with an open street-facing service window and a yellow striped-looking canopy made from separate colored cuboids.",
+      "required_features": [
+        "open +Z service window",
+        "cream wall",
+        "alternating canopy colors"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000014",
+      "family": "family_000014",
+      "category": "structures",
+      "tier": "multi-part",
+      "prompt": "Build a compact gray limestone springhouse with a recessed aqueduct opening, steps on one side, and a stepped roof.",
+      "required_features": [
+        "recessed water opening",
+        "one-sided steps",
+        "stepped roof"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000015",
+      "family": "family_000015",
+      "category": "structures",
+      "tier": "hierarchical",
+      "prompt": "Build a narrow two-post road barrier. The arm and three orange stripes must share a group with the pivot at the left post and the arm raised 35 degrees from horizontal.",
+      "required_features": [
+        "two posts",
+        "grouped arm and three orange stripes",
+        "left pivot",
+        "35-degree upward tilt"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000016",
+      "family": "family_000016",
+      "category": "structures",
+      "tier": "multi-part",
+      "prompt": "Build a small open-sided bus shelter with a pale sloped roof, a blue sign plane facing +Z, and space beneath the roof for two standing figures.",
+      "required_features": [
+        "open sides",
+        "pale sloped roof",
+        "blue +Z sign plane",
+        "clear shelter interior"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000017",
+      "family": "family_000017",
+      "category": "creatures",
+      "tier": "simple",
+      "prompt": "Build a tiny ivory sand crab with two raised orange claws, low square shell and dark eye stalks.",
+      "required_features": [
+        "two raised orange claws",
+        "ivory shell",
+        "dark eye stalks"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000018",
+      "family": "family_000018",
+      "category": "creatures",
+      "tier": "multi-part",
+      "prompt": "Build a gray luna moth with large lilac wing planes. Spread both wings from the body and place a dark mark near each wing tip.",
+      "required_features": [
+        "gray body",
+        "two lilac wing planes",
+        "near-tip marks",
+        "spread silhouette"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000019",
+      "family": "family_000019",
+      "category": "creatures",
+      "tier": "hierarchical",
+      "prompt": "Build a small jade chameleon with a stepped curled tail and separate groups for the head and front legs. Point the head 25 degrees toward its left.",
+      "required_features": [
+        "jade body",
+        "curled segmented tail",
+        "head and front legs grouped separately",
+        "25-degree head turn"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    },
+    {
+      "id": "case_000020",
+      "family": "family_000020",
+      "category": "creatures",
+      "tier": "multi-part",
+      "prompt": "Build a cinnamon fox sitting upright. Keep the ears tall, attach a pale-tipped tail visibly to one side, and use separate colored cheek blocks.",
+      "required_features": [
+        "seated silhouette",
+        "tall ears",
+        "attached pale-tipped off-center tail",
+        "colored cheek blocks"
+      ],
+      "acceptable_variants": "Any dimensions and arrangement that preserve the listed constraints and recognizable silhouette.",
+      "scoring_notes": "Review the stated placement, hierarchy and orientation in the editable scene and standard views.",
+      "provenance": "Original prompt authored for this benchmark"
+    }
+  ]
+}

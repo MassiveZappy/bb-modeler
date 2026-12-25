@@ -1,0 +1,21 @@
+scene 0.1
+material wood #765141
+material cream #D7C6A5
+material green #53846D
+material russet #B85E47
+material honey #CA9A4E
+material lid #443D38
+group assembly
+cuboid back material=cream center=0,3,-1.45 size=6.2,6,0.35 parent=assembly
+cuboid right material=wood center=3,3,0 size=0.45,6,3.2 parent=assembly
+cuboid left material=wood center=-3,3,0 size=0.45,6,3.2 parent=assembly
+cuboid lower material=wood center=0,0.35,0 size=6,0.7,3.2 parent=assembly
+cuboid middle material=wood center=0,2.7,0 size=6,0.4,3.2 parent=assembly
+cuboid cap material=wood center=0,5.75,0 size=6,0.5,3.2 parent=assembly
+cuboid front_rail material=wood center=0,0.92,1.5 size=5.8,0.3,0.3 parent=assembly
+cuboid jar_red material=russet center=-1.8,1.48,0.3 size=1,1.55,1.03 parent=assembly
+cuboid lid_red material=lid center=-1.8,2.3,0.3 size=1.12,0.24,1.13 parent=assembly
+cuboid jar_amber material=honey center=0.1,1.43,0.4 size=1.28,1.4,1.05 parent=assembly
+cuboid lid_amber material=lid center=0.1,2.21,0.4 size=1.35,0.22,1.11 parent=assembly
+cuboid jar_green material=green center=1.45,3.76,0.3 size=1.45,1.68,1.39 parent=assembly
+cuboid lid_green material=lid center=1.45,4.69,0.3 size=1.52,0.23,1.44 parent=assembly

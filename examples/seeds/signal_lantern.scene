@@ -1,0 +1,19 @@
+scene 0.1
+material copper #B66B47
+material amber #FFCB79
+material blue #24465D
+material dark #203447
+group assembly
+cuboid foot material=dark center=0,0.5,0 size=7,1,6 parent=assembly
+cuboid lower_cap material=blue center=0,1.25,0 size=6.4,0.5,5.4 parent=assembly
+cuboid lamp material=amber center=0,3.5,0 size=4.4,4,3.4 parent=assembly
+cuboid upper_cap material=blue center=0,5.75,0 size=6.4,0.5,5.4 parent=assembly
+cuboid crown material=copper center=0,6.4,0 size=5.6,0.8,4.6 parent=assembly
+cuboid post_fl material=copper center=-2.6,3.5,2.1 size=0.8,4,0.8 parent=assembly
+cuboid post_fr material=copper center=2.6,3.5,2.1 size=0.8,4,0.8 parent=assembly
+cuboid post_bl material=copper center=-2.6,3.5,-2.1 size=0.8,4,0.8 parent=assembly
+cuboid post_br material=copper center=2.6,3.5,-2.1 size=0.8,4,0.8 parent=assembly
+group handle pivot=0,6.8,0 rotation_deg=325,0,0 parent=assembly
+cuboid grip_l material=copper center=-1.9,7.6,0 size=0.6,1.6,0.6 parent=handle
+cuboid grip_r material=copper center=1.9,7.6,0 size=0.6,1.6,0.6 parent=handle
+cuboid grip_top material=copper center=0,8.2,0 size=3.8,0.6,0.6 parent=handle

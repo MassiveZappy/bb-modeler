@@ -1,0 +1,19 @@
+scene 0.1
+material teal #2E6872
+material peach #D49168
+material aged #AF7257
+material dark #29444E
+group assembly
+cuboid foot_left material=dark center=-3.45,0.3,0 size=0.95,0.6,3.3 parent=assembly
+cuboid foot_right material=dark center=3.45,0.3,0 size=0.95,0.6,3.3 parent=assembly
+cuboid stand_left material=teal center=-3.45,1.55,0 size=0.6,2,0.85 parent=assembly
+cuboid stand_right material=teal center=3.45,1.55,0 size=0.6,2,0.85 parent=assembly
+cuboid seat_rail material=teal center=0,2.55,0 size=7.55,0.35,2.8 parent=assembly
+cuboid slat_a material=peach center=0,2.85,1.08 size=8,0.36,0.74 parent=assembly
+cuboid slat_b material=aged center=0,2.85,0.06 size=8,0.36,0.74 parent=assembly
+cuboid slat_c material=peach center=0,2.85,-0.96 size=8,0.36,0.74 parent=assembly
+group recline pivot=0,2.5,-1.25 rotation_deg=348,0,0 parent=assembly
+cuboid back_left material=teal center=-3.45,3.95,-1.25 size=0.48,3.2,0.55 parent=recline
+cuboid back_right material=teal center=3.45,3.95,-1.25 size=0.48,3.2,0.55 parent=recline
+cuboid back_slat_a material=aged center=0,4.14,-0.97 size=8,0.68,0.35 parent=recline
+cuboid back_slat_b material=peach center=0,5.15,-0.97 size=8,0.68,0.35 parent=recline

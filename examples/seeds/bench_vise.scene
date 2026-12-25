@@ -1,0 +1,22 @@
+scene 0.1
+material iron #762F37
+material red #AD4948
+material steel #A9B8B7
+material black #27373D
+material brass #C39457
+group assembly
+cuboid base material=iron center=0,0.45,0 size=6,0.9,5 parent=assembly
+cuboid turntable material=red center=0,1.1,0 size=4.8,0.5,4 parent=assembly
+cuboid fixed_body material=red center=-1.6,2.1,0 size=2.4,1.5,3.2 parent=assembly
+cuboid fixed_jaw material=iron center=-1.2,3.3,0 size=1.4,1.3,3.7 parent=assembly
+cuboid fixed_pad material=steel center=-0.43,3.42,0 size=0.18,0.82,3.5 parent=assembly
+group slide parent=assembly
+cuboid moving_body material=red center=1.9,2,0 size=1.3,1.2,3.1 parent=slide
+cuboid moving_jaw material=iron center=1.35,3.25,0 size=1.35,1.3,3.7 parent=slide
+cuboid moving_pad material=steel center=0.62,3.42,0 size=0.18,0.82,3.5 parent=slide
+cuboid rod_front material=steel center=0.15,1.9,1 size=2.5,0.38,0.38 parent=assembly
+cuboid rod_back material=steel center=0.15,1.9,-1 size=2.5,0.38,0.38 parent=assembly
+cuboid screw material=black center=2.75,1.95,0 size=1.9,0.55,0.55 parent=assembly
+cuboid handle material=steel center=3.64,1.95,0 size=0.24,0.24,3.0 parent=assembly
+cuboid knob_front material=brass center=3.64,1.95,1.5 size=0.45,0.45,0.45 parent=assembly
+cuboid knob_back material=brass center=3.64,1.95,-1.5 size=0.45,0.45,0.45 parent=assembly

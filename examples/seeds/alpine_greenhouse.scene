@@ -1,0 +1,23 @@
+scene 0.1
+material wood #795E4B
+material frame #3A6763
+material window #6DB6A2
+material roof #528B83
+material copper #C18D60
+group assembly
+cuboid slab material=wood center=0,0.38,0 size=7.4,0.76,8.4 parent=assembly
+cuboid room material=window center=0,2.26,0 size=6.55,3.02,7.7 parent=assembly
+cuboid corner_a material=frame center=-3.3,2.26,3.85 size=0.43,3.02,0.42 parent=assembly
+cuboid corner_b material=frame center=3.3,2.26,3.85 size=0.43,3.02,0.42 parent=assembly
+cuboid corner_c material=frame center=-3.3,2.26,-3.85 size=0.43,3.02,0.42 parent=assembly
+cuboid corner_d material=frame center=3.3,2.26,-3.85 size=0.43,3.02,0.42 parent=assembly
+cuboid front_sill material=frame center=0,1.11,3.91 size=6.65,0.29,0.22 parent=assembly
+cuboid front_beam material=frame center=0,3.77,3.91 size=6.65,0.26,0.23 parent=assembly
+cuboid bar_a material=frame center=-1.92,2.31,3.91 size=0.2,2.73,0.23 parent=assembly
+cuboid bar_b material=frame center=1.92,2.31,3.91 size=0.2,2.73,0.23 parent=assembly
+cuboid door_frame material=wood center=0,1.97,3.99 size=1.55,2.43,0.24 parent=assembly
+plane door_glass material=window center=0,2.24,4.12 size=1.23,1.55 parent=assembly
+cuboid handle material=copper center=0.49,1.74,4.19 size=0.2,0.3,0.2 parent=assembly
+cuboid roof_a material=roof center=-1.74,4.58,0 size=4.05,0.34,8.72 pivot=-1.74,4.58,0 rotation_deg=0,0,24 parent=assembly
+cuboid roof_b material=roof center=1.74,4.58,0 size=4.05,0.34,8.72 pivot=1.74,4.58,0 rotation_deg=0,0,336 parent=assembly
+cuboid ridge material=frame center=0,5.44,0 size=0.45,0.36,8.85 parent=assembly

@@ -1,0 +1,10 @@
+{
+  "version": "0.1",
+  "split": "smoke",
+  "cases": [
+    {
+      "id": "smoke_platform",
+      "prompt": "Make a plum solid cuboid base with size 4 by 1 by 3 and its bottom on Y=0. Center a small ivory cube on top. Put both shapes in one group."
+    }
+  ]
+}

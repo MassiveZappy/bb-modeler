@@ -1,0 +1,20 @@
+scene 0.1
+material green #619656
+material moss #38644D
+material cream #E1C998
+material gold #CCA251
+material pupil #263634
+group assembly
+cuboid torso material=moss center=0,1.15,-0.65 size=3.6,1.82,3.75 parent=assembly
+cuboid head material=green center=0,1.67,1.02 size=3.95,1.52,2.38 parent=assembly
+cuboid throat material=cream center=0,1.08,2.22 size=3.35,0.57,0.45 parent=assembly
+cuboid eyelid_l material=green center=-1.3,2.5,1.28 size=1.18,1.05,1.15 parent=assembly
+cuboid eyelid_r material=green center=1.3,2.5,1.28 size=1.18,1.05,1.15 parent=assembly
+cuboid iris_l material=gold center=-1.3,2.52,1.93 size=0.78,0.69,0.22 parent=assembly
+cuboid iris_r material=gold center=1.3,2.52,1.93 size=0.78,0.69,0.22 parent=assembly
+cuboid pupil_l material=pupil center=-1.3,2.54,2.06 size=0.25,0.52,0.12 parent=assembly
+cuboid pupil_r material=pupil center=1.3,2.54,2.06 size=0.25,0.52,0.12 parent=assembly
+cuboid thigh_l material=green center=-2,0.87,-0.68 size=1.22,1.25,2.51 pivot=-2,0.87,-0.68 rotation_deg=0,28,0 parent=assembly
+cuboid thigh_r material=green center=2,0.87,-0.68 size=1.22,1.25,2.51 pivot=2,0.87,-0.68 rotation_deg=0,332,0 parent=assembly
+cuboid toe_l material=moss center=-1.28,0.25,2.07 size=0.83,0.45,1.5 parent=assembly
+cuboid toe_r material=moss center=1.28,0.25,2.07 size=0.83,0.45,1.5 parent=assembly

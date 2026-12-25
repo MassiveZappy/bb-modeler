@@ -1,0 +1,18 @@
+scene 0.1
+material dark #384950
+material teal #437E79
+material soft #69AE9B
+material iron #7B9190
+material red #B44B43
+group assembly
+cuboid foundation material=dark center=0,0.44,0 size=8,0.88,4.8 parent=assembly
+cuboid housing material=teal center=-1.9,1.92,0 size=3.4,2.12,3.45 parent=assembly
+cuboid ribs material=soft center=-1.95,3.04,0 size=2.94,0.45,3.05 parent=assembly
+cuboid impeller material=soft center=1.25,1.94,0 size=2.9,2.16,3.6 parent=assembly
+cuboid pipe_vertical material=iron center=2.15,3.42,-1.1 size=1.03,3.05,1.03 parent=assembly
+cuboid pipe_top material=iron center=3.14,4.84,-1.1 size=2.6,1.0,1.03 parent=assembly
+cuboid coupling material=dark center=4.46,4.84,-1.1 size=0.48,1.29,1.29 parent=assembly
+group valve pivot=1.2,2.1,2.1 rotation_deg=0,0,18 parent=assembly
+cuboid spindle material=dark center=1.2,2.1,1.95 size=0.4,0.4,0.72 parent=valve
+cuboid handle_h material=red center=1.2,2.1,2.44 size=1.65,0.3,0.36 parent=valve
+cuboid handle_v material=red center=1.2,2.1,2.44 size=0.31,1.65,0.36 parent=valve

@@ -1,0 +1,20 @@
+scene 0.1
+material oak #9C5F3C
+material light #C88F58
+material olive #698B58
+material seam #45654B
+group assembly
+cuboid frame material=oak center=0,2.1,0 size=6,1,5.4 parent=assembly
+cuboid cushion material=olive center=0,2.85,0.2 size=4.8,0.65,4.8 parent=assembly
+cuboid welt material=seam center=0,2.64,2.61 size=4.65,0.17,0.18 parent=assembly
+cuboid leg_fl material=oak center=-2.55,0.85,2.1 size=0.75,1.7,0.75 parent=assembly
+cuboid leg_fr material=oak center=2.55,0.85,2.1 size=0.75,1.7,0.75 parent=assembly
+cuboid leg_bl material=oak center=-2.55,0.85,-2.1 size=0.75,1.7,0.75 parent=assembly
+cuboid leg_br material=oak center=2.55,0.85,-2.1 size=0.75,1.7,0.75 parent=assembly
+cuboid arm_a material=light center=-2.72,4.32,0.1 size=0.7,0.45,5.5 parent=assembly
+cuboid arm_b material=light center=2.72,4.32,0.1 size=0.7,0.45,5.5 parent=assembly
+cuboid upright_a material=oak center=-2.72,3.35,1.85 size=0.46,1.75,0.52 parent=assembly
+cuboid upright_b material=oak center=2.72,3.35,1.85 size=0.46,1.75,0.52 parent=assembly
+group back pivot=0,2.5,-2.3 rotation_deg=346,0,0 parent=assembly
+cuboid back_frame material=oak center=0,4.3,-2.4 size=5.8,4.6,0.65 parent=back
+cuboid back_pad material=olive center=0,4.4,-1.98 size=4.75,3.75,0.42 parent=back

@@ -1,0 +1,17 @@
+scene 0.1
+material ochre #C78E47
+material yellow #EBC17C
+material cobalt #35597D
+material lens #72C7BB
+material dark #24384D
+group assembly
+group scope translation=0,6,0 pivot=0,0,0 rotation_deg=350,0,0 parent=assembly
+cuboid body material=ochre center=0,0,0 size=1.7,1.7,5 parent=scope
+cuboid front_ring material=yellow center=0,0,2.7 size=2.1,2.1,0.6 parent=scope
+plane front_lens material=lens center=0,0,3.02 size=1.5,1.5 parent=scope
+cuboid eyepiece material=dark center=0,0,-2.9 size=1.04,1.04,0.8 parent=scope
+cuboid joint material=dark center=0,5.48,0 size=1.05,0.66,1.05 parent=assembly
+cuboid mast material=cobalt center=0,4.15,0 size=0.62,2.1,0.62 parent=assembly
+cuboid leg_a material=cobalt center=-1.25,1.85,0 size=0.55,4.2,0.55 pivot=-1.25,1.85,0 rotation_deg=0,0,328 parent=assembly
+cuboid leg_b material=cobalt center=1.25,1.85,0 size=0.55,4.2,0.55 pivot=1.25,1.85,0 rotation_deg=0,0,32 parent=assembly
+cuboid leg_c material=cobalt center=0,1.85,1.1 size=0.55,4.2,0.55 pivot=0,1.85,1.1 rotation_deg=332,0,0 parent=assembly

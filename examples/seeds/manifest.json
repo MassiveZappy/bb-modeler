@@ -1,0 +1,295 @@
+{
+  "version": "0.1",
+  "seeds": [
+    {
+      "id": "signal_lantern",
+      "family": "seed_signal_lantern",
+      "category": "props_tools",
+      "prompt": "Build a squat copper signal lantern with pale amber glazing, blue enamel caps, four corner posts, and a square folding handle.",
+      "source": "signal_lantern.scene",
+      "preview": "previews/signal_lantern.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "forge_hammer",
+      "family": "seed_forge_hammer",
+      "category": "props_tools",
+      "prompt": "Build a forge hammer resting upright on its steel head, with a tapered wood handle, turquoise grip bands, and a contrasting wedge-shaped striking assembly made from cuboids.",
+      "source": "forge_hammer.scene",
+      "preview": "previews/forge_hammer.png",
+      "provenance": "Original scene authored for this repository",
+      "preview_direction": [
+        -1,
+        0.55,
+        1.4
+      ]
+    },
+    {
+      "id": "field_radio",
+      "family": "seed_field_radio",
+      "category": "props_tools",
+      "prompt": "Model a compact forest radio with a recessed warm display, amber dials, a fanned speaker grille, and a hinged antenna.",
+      "source": "field_radio.scene",
+      "preview": "previews/field_radio.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "tea_kettle",
+      "family": "seed_tea_kettle",
+      "category": "props_tools",
+      "prompt": "Model a small mint enamel kettle with stepped shoulders, a cream lid, a bent dark handle, and an angled brass spout.",
+      "source": "tea_kettle.scene",
+      "preview": "previews/tea_kettle.png",
+      "provenance": "Original scene authored for this repository",
+      "preview_direction": [
+        -1,
+        0.55,
+        1.4
+      ]
+    },
+    {
+      "id": "bench_vise",
+      "family": "seed_bench_vise",
+      "category": "props_tools",
+      "prompt": "Build a cast red bench vise with contrasting steel jaw pads, twin guide rods and a horizontal silver screw handle.",
+      "source": "bench_vise.scene",
+      "preview": "previews/bench_vise.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "survey_scope",
+      "family": "seed_survey_scope",
+      "category": "props_tools",
+      "prompt": "Build a ochre survey scope with tiered square optics atop an adjustable cobalt tripod. The optical barrel points upward along the front.",
+      "source": "survey_scope.scene",
+      "preview": "previews/survey_scope.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "reading_chair",
+      "family": "seed_reading_chair",
+      "category": "furniture",
+      "prompt": "Build a broad reading chair with warm oak arms, olive cushions and a tall backward-leaning backrest.",
+      "source": "reading_chair.scene",
+      "preview": "previews/reading_chair.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "summer_bunk",
+      "family": "seed_summer_bunk",
+      "category": "furniture",
+      "prompt": "Build a two-level pine bunk with navy and rust quilts, mint pillows, safety rails, and a front ladder.",
+      "source": "summer_bunk.scene",
+      "preview": "previews/summer_bunk.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "letter_desk",
+      "family": "seed_letter_desk",
+      "category": "furniture",
+      "prompt": "Build a compact blue-painted writing desk with brass feet, an oak top, and a single partly open drawer with a loop pull.",
+      "source": "letter_desk.scene",
+      "preview": "previews/letter_desk.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "spice_shelf",
+      "family": "seed_spice_shelf",
+      "category": "furniture",
+      "prompt": "Build a shallow wall-mounted spice shelf with dark wood rails, cream backing, and three different lidded square jars.",
+      "source": "spice_shelf.scene",
+      "preview": "previews/spice_shelf.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "rocker_stool",
+      "family": "seed_rocker_stool",
+      "category": "furniture",
+      "prompt": "Build a small red workshop stool with a leather top, splayed legs and dark segmented rocking skids.",
+      "source": "rocker_stool.scene",
+      "preview": "previews/rocker_stool.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "platform_bench",
+      "family": "seed_platform_bench",
+      "category": "furniture",
+      "prompt": "Build an open-slatted train-platform bench with teal steel sides, peach slats, and a gently tilted back.",
+      "source": "platform_bench.scene",
+      "preview": "previews/platform_bench.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "survey_rover",
+      "family": "seed_survey_rover",
+      "category": "mechanical_vehicles",
+      "prompt": "Make a low ochre four-wheel survey rover with blue side batteries and a camera mast above a charcoal deck.",
+      "source": "survey_rover.scene",
+      "preview": "previews/survey_rover.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "dock_lifter",
+      "family": "seed_dock_lifter",
+      "category": "mechanical_vehicles",
+      "prompt": "Build a small orange dock forklift with square tires, a teal roll cage and a pair of steel forks on a lifting carriage.",
+      "source": "dock_lifter.scene",
+      "preview": "previews/dock_lifter.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "yard_crane",
+      "family": "seed_yard_crane",
+      "category": "mechanical_vehicles",
+      "prompt": "Build a small pedestal crane with diagonal red boom, ivory counterweight, dark pulley and a hanging hook.",
+      "source": "yard_crane.scene",
+      "preview": "previews/yard_crane.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "canal_pump",
+      "family": "seed_canal_pump",
+      "category": "mechanical_vehicles",
+      "prompt": "Create a fixed canal pump with a dark base, two stepped turquoise casings, a red valve wheel, and an elbow pipe.",
+      "source": "canal_pump.scene",
+      "preview": "previews/canal_pump.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "harbor_ferry",
+      "family": "seed_harbor_ferry",
+      "category": "mechanical_vehicles",
+      "prompt": "Build a stubby harbor ferry with a dark red hull, cream pilothouse, blue windows and twin short stacks.",
+      "source": "harbor_ferry.scene",
+      "preview": "previews/harbor_ferry.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "snow_crawler",
+      "family": "seed_snow_crawler",
+      "category": "mechanical_vehicles",
+      "prompt": "Build a compact snow crawler with dark continuous tracks, a rust hood, a golden lamp pair, and a hinged pale front plow.",
+      "source": "snow_crawler.scene",
+      "preview": "previews/snow_crawler.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "orchard_gatehouse",
+      "family": "seed_orchard_gatehouse",
+      "category": "structures",
+      "prompt": "Build a compact cream orchard gatehouse with a moss-green roof, front timber braces and an open central passage.",
+      "source": "orchard_gatehouse.scene",
+      "preview": "previews/orchard_gatehouse.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "cliff_lookout",
+      "family": "seed_cliff_lookout",
+      "category": "structures",
+      "prompt": "Build a little blue lookout room on tall dark timber legs, with a wraparound platform, angled access ladder and orange roof.",
+      "source": "cliff_lookout.scene",
+      "preview": "previews/cliff_lookout.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "alpine_greenhouse",
+      "family": "seed_alpine_greenhouse",
+      "category": "structures",
+      "prompt": "Build a squat alpine greenhouse with a wood base, opaque mint window panels and two thin roof slabs meeting along the Z ridge.",
+      "source": "alpine_greenhouse.scene",
+      "preview": "previews/alpine_greenhouse.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "salt_windmill",
+      "family": "seed_salt_windmill",
+      "category": "structures",
+      "prompt": "Build a white salt-marsh windmill tower with a tapered roof and four rust and amber sails radiating from a front rotor.",
+      "source": "salt_windmill.scene",
+      "preview": "previews/salt_windmill.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "ravine_footbridge",
+      "family": "seed_ravine_footbridge",
+      "category": "structures",
+      "prompt": "Build a red timber footbridge with a slightly raised center deck, paired handrails and pale stone footings.",
+      "source": "ravine_footbridge.scene",
+      "preview": "previews/ravine_footbridge.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "spring_pavilion",
+      "family": "seed_spring_pavilion",
+      "category": "structures",
+      "prompt": "Build a tiny outdoor bathing pavilion with cyan water inside a stone basin and a terracotta canopy on two rear pillars.",
+      "source": "spring_pavilion.scene",
+      "preview": "previews/spring_pavilion.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "garden_mole",
+      "family": "seed_garden_mole",
+      "category": "creatures",
+      "prompt": "Build a charcoal garden mole with an apricot snout, tiny dark eyes, broad digging paws and a short tail.",
+      "source": "garden_mole.scene",
+      "preview": "previews/garden_mole.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "pine_pangolin",
+      "family": "seed_pine_pangolin",
+      "category": "creatures",
+      "prompt": "Build a small warm-brown pangolin with overlapping stepped armor plates, a low pointed face and a curled tail.",
+      "source": "pine_pangolin.scene",
+      "preview": "previews/pine_pangolin.png",
+      "provenance": "Original scene authored for this repository",
+      "preview_direction": [
+        -1,
+        0.55,
+        1.4
+      ]
+    },
+    {
+      "id": "reed_frog",
+      "family": "seed_reed_frog",
+      "category": "creatures",
+      "prompt": "Build a squat green frog with a cream throat, bulging warm eyes, folded side legs, and flattened front toes.",
+      "source": "reed_frog.scene",
+      "preview": "previews/reed_frog.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "coastal_orca",
+      "family": "seed_coastal_orca",
+      "category": "creatures",
+      "prompt": "Build a black-blue orca with an ivory belly, recognizable white eye patches, tilted flippers and a two-part tail.",
+      "source": "coastal_orca.scene",
+      "preview": "previews/coastal_orca.png",
+      "provenance": "Original scene authored for this repository",
+      "preview_direction": [
+        1.25,
+        0.14,
+        1.2
+      ]
+    },
+    {
+      "id": "tidal_heron",
+      "family": "seed_tidal_heron",
+      "category": "creatures",
+      "prompt": "Build a two-tone gray heron with a long angled neck, straight orange beak, folded wings, and thin grounded legs.",
+      "source": "tidal_heron.scene",
+      "preview": "previews/tidal_heron.png",
+      "provenance": "Original scene authored for this repository"
+    },
+    {
+      "id": "reef_seahorse",
+      "family": "seed_reef_seahorse",
+      "category": "creatures",
+      "prompt": "Build a bright small seahorse with a tall plated chest, a square coral snout, a back fin and a tightly curled tail.",
+      "source": "reef_seahorse.scene",
+      "preview": "previews/reef_seahorse.png",
+      "provenance": "Original scene authored for this repository"
+    }
+  ]
+}

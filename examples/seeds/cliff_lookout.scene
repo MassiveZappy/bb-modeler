@@ -1,0 +1,23 @@
+scene 0.1
+material beam #494C4C
+material blue #518293
+material peach #C96D4A
+material cream #EDD1A3
+material glass #316275
+group assembly
+cuboid leg_a material=beam center=-2.1,2.3,1.78 size=0.63,4.6,0.63 parent=assembly
+cuboid leg_b material=beam center=2.1,2.3,1.78 size=0.63,4.6,0.63 parent=assembly
+cuboid leg_c material=beam center=-2.1,2.3,-1.78 size=0.63,4.6,0.63 parent=assembly
+cuboid leg_d material=beam center=2.1,2.3,-1.78 size=0.63,4.6,0.63 parent=assembly
+cuboid platform material=cream center=0,4.66,0 size=6.5,0.46,5.8 parent=assembly
+cuboid hut material=blue center=0,6.06,-0.3 size=4.8,2.55,4.2 parent=assembly
+plane glass_front material=glass center=0,6.52,1.81 size=2.45,1.0 parent=assembly
+cuboid roof material=peach center=0,7.67,-0.3 size=5.88,0.52,5.05 parent=assembly
+cuboid roof_trim material=cream center=0,7.34,-0.3 size=5.65,0.23,4.86 parent=assembly
+group ladder pivot=0,0,4.5 rotation_deg=335,0,0 parent=assembly
+cuboid rail_l material=beam center=-0.78,2.35,4.5 size=0.35,4.7,0.38 parent=ladder
+cuboid rail_r material=beam center=0.78,2.35,4.5 size=0.35,4.7,0.38 parent=ladder
+cuboid rung_1 material=cream center=0,0.8,4.5 size=1.6,0.2,0.34 parent=ladder
+cuboid rung_2 material=cream center=0,1.8,4.5 size=1.6,0.2,0.34 parent=ladder
+cuboid rung_3 material=cream center=0,2.8,4.5 size=1.6,0.2,0.34 parent=ladder
+cuboid rung_4 material=cream center=0,3.8,4.5 size=1.6,0.2,0.34 parent=ladder

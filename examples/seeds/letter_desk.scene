@@ -1,0 +1,22 @@
+scene 0.1
+material blue #315B70
+material wood #C58D5A
+material brass #E3AD69
+material dark #233C4A
+group assembly
+cuboid top material=wood center=0,5.8,0 size=8.4,0.58,5 parent=assembly
+cuboid skirt material=blue center=0,5.13,0 size=7.8,0.85,4.55 parent=assembly
+cuboid leg_a material=blue center=-3.5,2.45,1.9 size=0.68,4.9,0.7 parent=assembly
+cuboid leg_b material=blue center=3.5,2.45,1.9 size=0.68,4.9,0.7 parent=assembly
+cuboid leg_c material=blue center=-3.5,2.45,-1.9 size=0.68,4.9,0.7 parent=assembly
+cuboid leg_d material=blue center=3.5,2.45,-1.9 size=0.68,4.9,0.7 parent=assembly
+cuboid shoe_a material=brass center=-3.5,0.22,1.9 size=0.72,0.44,0.74 parent=assembly
+cuboid shoe_b material=brass center=3.5,0.22,1.9 size=0.72,0.44,0.74 parent=assembly
+cuboid shoe_c material=brass center=-3.5,0.22,-1.9 size=0.72,0.44,0.74 parent=assembly
+cuboid shoe_d material=brass center=3.5,0.22,-1.9 size=0.72,0.44,0.74 parent=assembly
+group drawer translation=0,0,0.75 parent=assembly
+cuboid drawer_box material=dark center=0,5.13,1.36 size=3.05,0.5,2.75 parent=drawer
+cuboid face material=wood center=0,5.13,2.73 size=3.1,0.67,0.22 parent=drawer
+cuboid pull_a material=brass center=-0.48,5.13,2.92 size=0.18,0.22,0.28 parent=drawer
+cuboid pull_b material=brass center=0.48,5.13,2.92 size=0.18,0.22,0.28 parent=drawer
+cuboid pull_grip material=brass center=0,5.13,3.04 size=1.05,0.19,0.2 parent=drawer

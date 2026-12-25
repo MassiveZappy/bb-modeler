@@ -1,0 +1,21 @@
+scene 0.1
+material stone #52616B
+material dark #253747
+material red #AD4D49
+material cream #E4D2A8
+material steel #829A9A
+group assembly
+cuboid foundation material=stone center=0,0.6,0 size=5.5,1.2,5.5 parent=assembly
+cuboid stand material=dark center=0,2.25,0 size=1.65,3.3,1.65 parent=assembly
+group slew pivot=0,3.9,0 rotation_deg=0,20,0 parent=assembly
+cuboid deck material=cream center=0,4.35,0 size=3.3,0.9,3.25 parent=slew
+cuboid ballast material=cream center=-2.05,4.55,0 size=1.45,1.35,2.35 parent=slew
+group boom parent=slew pivot=0,4.8,0 rotation_deg=0,0,32
+cuboid boom_main material=red center=3.05,4.8,0 size=6.1,0.65,0.7 parent=boom
+cuboid boom_cover material=red center=2.1,5.21,0 size=3.8,0.36,0.57 parent=boom
+cuboid pulley material=dark center=6.05,4.8,0 size=0.9,0.75,1 parent=boom
+group hoist parent=slew translation=5.13,0,0
+cuboid cable material=steel center=0,5.9,0 size=0.15,3.6,0.15 parent=hoist
+cuboid hook_stem material=dark center=0,3.85,0 size=0.4,0.55,0.38 parent=hoist
+cuboid hook_bend material=dark center=0.2,3.52,0 size=0.73,0.22,0.36 parent=hoist
+cuboid hook_tip material=dark center=0.53,3.73,0 size=0.18,0.38,0.36 parent=hoist

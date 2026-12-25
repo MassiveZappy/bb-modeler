@@ -1,0 +1,20 @@
+scene 0.1
+material rubber #344455
+material rust #B75A47
+material cream #E6C9A1
+material light #F2C967
+material glass #588693
+material steel #839A9B
+group assembly
+cuboid left_track material=rubber center=-2.55,0.85,0 size=1.35,1.7,6.4 parent=assembly
+cuboid right_track material=rubber center=2.55,0.85,0 size=1.35,1.7,6.4 parent=assembly
+cuboid chassis material=rust center=0,1.6,0 size=4.65,1.35,6 parent=assembly
+cuboid cabin material=cream center=0,3.05,-1.14 size=3.3,1.66,2.85 parent=assembly
+plane windshield material=glass center=0,3.32,0.29 size=2.75,0.95 parent=assembly
+cuboid roof material=rust center=0,4.01,-1.14 size=3.68,0.32,3.05 parent=assembly
+cuboid lamp_a material=light center=-1.45,2.08,3.03 size=0.6,0.45,0.28 parent=assembly
+cuboid lamp_b material=light center=1.45,2.08,3.03 size=0.6,0.45,0.28 parent=assembly
+group plow pivot=0,0.88,3.58 rotation_deg=348,0,0 parent=assembly
+cuboid push_bar material=steel center=0,0.92,3.52 size=2.6,0.42,1.25 parent=plow
+cuboid blade material=cream center=0,1.05,4.61 size=6.75,1.35,0.56 parent=plow
+cuboid lip material=steel center=0,0.42,4.65 size=6.8,0.25,0.55 parent=plow

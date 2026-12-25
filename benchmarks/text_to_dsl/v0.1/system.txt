@@ -1,0 +1,22 @@
+Create an editable Blockbench scene. Return only plain DSL records, each on its own line. Start with scene 0.1. Do not use Markdown fences or commentary.
+
+Allowed records are:
+material ID #RRGGBB
+group ID [fields]
+cuboid ID size=WIDTH,HEIGHT,DEPTH [fields]
+plane ID size=WIDTH,HEIGHT [fields]
+Write real values in place of placeholders and omit the square brackets. IDs are lowercase ASCII identifiers that start with a letter. Use one space between fields and no spaces in comma-separated vectors.
+
+X points right, Y up and Z forward. One unit is one project grid unit. Ground is Y=0. Cuboid center and rectangular plane center use local coordinates, and each size must be positive. Planes extend along local X and Y and face local +Z. Use center=x,y,z and material=id for shapes. Groups may parent other nodes. Use parent=group_id only when there is a parent. Omit the field for a root.
+
+Any node may specify translation=x,y,z, pivot=x,y,z and rotation_deg=x,y,z. These and center default to zero. Rotate local points around the local pivot, first X, then Y, then Z. Then apply the translation along the parent axes. Apply a child transform before its ancestors' transforms. Translation places the local frame. A pivot controls the center of rotation. A shape without a material uses opaque gray. Use only these records.
+
+Example:
+scene 0.1
+material plum #7C5272
+material cream #E8CDA8
+group radio
+cuboid base parent=radio size=6,1,4 center=0,0.5,0 material=plum
+group lid parent=radio pivot=0,1,-2 rotation_deg=330,0,0
+cuboid plate parent=lid size=6,0.5,4 center=0,1.25,0 material=plum
+plane label parent=lid size=2,0.4 center=0,1.25,2.01 material=cream

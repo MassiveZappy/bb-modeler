@@ -1,0 +1,22 @@
+scene 0.1
+material gray #6E8595
+material slate #4B6577
+material pale #BCBFB7
+material beak #D79D51
+material feet #A17955
+material eye #263744
+group assembly
+cuboid body material=gray center=0,4.07,-0.5 size=2.4,1.72,3.0 parent=assembly
+cuboid wing_l material=slate center=-0.97,4.14,-0.79 size=0.67,1.18,2.64 parent=assembly
+cuboid wing_r material=slate center=0.97,4.14,-0.79 size=0.67,1.18,2.64 parent=assembly
+cuboid tail material=slate center=0,4.2,-2.26 size=1.36,0.6,1.14 parent=assembly
+cuboid neck_low material=pale center=0,4.88,0.7 size=0.82,1.72,0.87 pivot=0,4.88,0.7 rotation_deg=25,0,0 parent=assembly
+cuboid neck_high material=pale center=0,5.95,0.77 size=0.65,1.58,0.72 pivot=0,5.95,0.77 rotation_deg=335,0,0 parent=assembly
+cuboid head material=gray center=0,6.78,1.2 size=1.05,0.88,1.18 parent=assembly
+cuboid bill material=beak center=0,6.64,2.53 size=0.49,0.37,1.65 parent=assembly
+cuboid eye_l material=eye center=-0.51,6.92,1.53 size=0.14,0.2,0.23 parent=assembly
+cuboid eye_r material=eye center=0.51,6.92,1.53 size=0.14,0.2,0.23 parent=assembly
+cuboid leg_l material=feet center=-0.61,1.95,0 size=0.22,3.57,0.27 parent=assembly
+cuboid leg_r material=feet center=0.61,1.95,-0.32 size=0.22,3.57,0.27 parent=assembly
+cuboid toe_l material=feet center=-0.61,0.12,0.45 size=0.47,0.24,1.38 parent=assembly
+cuboid toe_r material=feet center=0.61,0.12,0.13 size=0.47,0.24,1.38 parent=assembly

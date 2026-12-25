@@ -1,0 +1,19 @@
+scene 0.1
+material fur #455060
+material dark #252C37
+material pale #D99A83
+material paw #A7776B
+material earth #795D52
+group assembly
+cuboid back material=fur center=0,1.52,-0.55 size=3.8,2.1,4.5 parent=assembly
+cuboid shoulder material=fur center=0,1.55,1.17 size=3.18,2,2.14 parent=assembly
+cuboid head material=fur center=0,1.43,2.09 size=2.65,1.72,1.55 parent=assembly
+cuboid snout material=pale center=0,1.03,3.02 size=1.65,0.8,0.61 parent=assembly
+cuboid nose material=dark center=0,1.14,3.43 size=0.68,0.47,0.3 parent=assembly
+cuboid eye_l material=dark center=-0.94,1.87,2.79 size=0.39,0.29,0.24 parent=assembly
+cuboid eye_r material=dark center=0.94,1.87,2.79 size=0.39,0.29,0.24 parent=assembly
+cuboid front_l material=paw center=-1.58,0.28,1.9 size=1.15,0.55,1.36 pivot=-1.58,0.28,1.9 rotation_deg=0,335,0 parent=assembly
+cuboid front_r material=paw center=1.58,0.28,1.9 size=1.15,0.55,1.36 pivot=1.58,0.28,1.9 rotation_deg=0,25,0 parent=assembly
+cuboid rear_l material=earth center=-1.17,0.22,-1.69 size=0.9,0.44,0.95 parent=assembly
+cuboid rear_r material=earth center=1.17,0.22,-1.69 size=0.9,0.44,0.95 parent=assembly
+cuboid tail material=paw center=0,0.8,-3.0 size=0.5,0.45,1.06 pivot=0,0.8,-3 rotation_deg=12,0,0 parent=assembly

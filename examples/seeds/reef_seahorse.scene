@@ -1,0 +1,21 @@
+scene 0.1
+material coral #D68162
+material orange #B45F4F
+material belly #E9BE85
+material fin #639E9A
+material ink #39435E
+group assembly
+cuboid body material=coral center=0,3.5,0 size=1.7,2.35,1.65 parent=assembly
+cuboid breast material=belly center=0,3.46,0.93 size=1.28,1.76,0.6 parent=assembly
+cuboid chest_ridge material=orange center=0,3.31,1.26 size=0.96,0.22,0.13 parent=assembly
+cuboid neck material=coral center=0,4.68,0.09 size=1.23,1.23,1.08 parent=assembly
+cuboid head material=coral center=0,5.47,0.53 size=1.47,1.08,1.62 parent=assembly
+cuboid crown material=orange center=0,6.06,0.05 size=1.16,0.31,0.82 parent=assembly
+cuboid snout material=orange center=0,5.31,1.74 size=0.78,0.49,1.22 parent=assembly
+cuboid eye_l material=ink center=-0.75,5.62,0.72 size=0.18,0.31,0.31 parent=assembly
+cuboid eye_r material=ink center=0.75,5.62,0.72 size=0.18,0.31,0.31 parent=assembly
+plane back_fin material=fin center=0.49,3.58,-1.1 size=1.42,1.26 rotation_deg=0,90,0 pivot=0.49,3.58,-1.1 parent=assembly
+cuboid tail_high material=orange center=0,2.12,-0.41 size=1.05,0.94,1.13 parent=assembly
+cuboid tail_low material=coral center=0,1.24,-0.62 size=0.81,0.85,0.94 parent=assembly
+cuboid tail_bottom material=orange center=0,0.62,-0.03 size=0.62,0.58,1.78 parent=assembly
+cuboid tail_hook material=coral center=0,1.02,0.82 size=0.58,0.97,0.53 parent=assembly

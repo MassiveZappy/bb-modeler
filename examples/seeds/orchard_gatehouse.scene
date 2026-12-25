@@ -1,0 +1,19 @@
+scene 0.1
+material stucco #DAC6A3
+material beam #773F35
+material moss #51745B
+material stone #77948C
+material dark #465C58
+group assembly
+cuboid footing_a material=stone center=-2.48,0.37,0 size=2.65,0.74,4.45 parent=assembly
+cuboid footing_b material=stone center=2.48,0.37,0 size=2.65,0.74,4.45 parent=assembly
+cuboid tower_a material=stucco center=-2.5,2.28,0 size=2.4,3.1,4 parent=assembly
+cuboid tower_b material=stucco center=2.5,2.28,0 size=2.4,3.1,4 parent=assembly
+cuboid lintel material=beam center=0,4.04,0 size=7.7,0.5,3.95 parent=assembly
+cuboid post_a material=beam center=-1.28,2.44,2.06 size=0.42,3.45,0.35 parent=assembly
+cuboid post_b material=beam center=1.28,2.44,2.06 size=0.42,3.45,0.35 parent=assembly
+cuboid roof_a material=moss center=-1.83,4.95,0 size=4.45,0.42,5.2 pivot=-1.83,4.95,0 rotation_deg=0,0,24 parent=assembly
+cuboid roof_b material=moss center=1.83,4.95,0 size=4.45,0.42,5.2 pivot=1.83,4.95,0 rotation_deg=0,0,336 parent=assembly
+cuboid ridge material=dark center=0,5.87,0 size=0.55,0.44,5.24 parent=assembly
+cuboid brace_a material=beam center=-1.76,3.58,2.06 size=1.45,0.31,0.35 pivot=-1.76,3.58,2.06 rotation_deg=0,0,49 parent=assembly
+cuboid brace_b material=beam center=1.76,3.58,2.06 size=1.45,0.31,0.35 pivot=1.76,3.58,2.06 rotation_deg=0,0,311 parent=assembly
