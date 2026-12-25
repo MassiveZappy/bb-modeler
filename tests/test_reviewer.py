@@ -103,3 +103,30 @@ def test_candidate_comparison_renders_previews_without_interpreting_prompt_as_ht
     assert "asset_a" in queue_page(
         candidates, AssetState.PENDING_REVIEW, "props", ("props",), 1
     )
+
+
+def test_blind_pair_page_exposes_previews_and_hides_assignment(tmp_path):
+    from bbgen_reviewer.vision import pair_page, pairs
+
+    folder = tmp_path / "pair-01"
+    for label in ("original", "a", "b"):
+        images = folder / label / "views"
+        images.mkdir(parents=True)
+        (images / "front.png").write_bytes(b"preview")
+    (folder / "comparison.json").write_text(
+        json.dumps(
+            {
+                "prompt": "Build a beetle.",
+                "outcomes": {"a": "Rendered", "b": "Rendered"},
+            }
+        )
+    )
+    (folder / "assignment.json").write_text('{"a":"vision","b":"text"}')
+    page = pair_page(tmp_path, folder.name, "fixture")
+    assert pairs(tmp_path) == [folder]
+    assert "Build a beetle." in page
+    assert all(
+        f"/pair-01/{label}/front.png" in page for label in ("original", "a", "b")
+    )
+    assert "assignment.json" not in page and '"vision"' not in page
+    assert "Save blinded decision" in page

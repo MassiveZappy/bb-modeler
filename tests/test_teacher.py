@@ -80,3 +80,26 @@ def test_http_rate_limit_logs_status_without_the_credential(caplog):
     assert "429" in caplog.text
     assert "fixture-credential" not in caplog.text
     assert "A cube." not in caplog.text
+
+
+def test_teacher_attaches_pngs_only_for_vision_requests():
+    response = (
+        b'{"model":"teacher","choices":[{"message":{"content":"scene 0.1"},'
+        b'"finish_reason":"stop"}]}'
+    )
+    client = client_with(response, response)
+    png = b"\x89PNG\r\n\x1a\nfixture"
+    client.generate("DSL only", "Repair candidate.", images=(png, png, png))
+    client.generate("DSL only", "Repair candidate.")
+    vision, text = [
+        json.loads(request.data)["messages"][-1]["content"]
+        for request, _ in client._opener.requests
+    ]
+    assert vision[0] == {"type": "text", "text": text}
+    assert len(vision) == 4
+    assert all(
+        image["image_url"]["url"].startswith("data:image/png;base64,")
+        for image in vision[1:]
+    )
+    with pytest.raises(ValueError, match="up to three PNG"):
+        client.generate("DSL only", "Repair candidate.", images=(b"invalid",))

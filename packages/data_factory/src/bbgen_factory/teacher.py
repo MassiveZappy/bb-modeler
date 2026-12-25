@@ -1,5 +1,6 @@
 """Bounded OpenAI-compatible teacher requests for text asset generation."""
 
+import base64
 import json
 import logging
 import math
@@ -167,7 +168,13 @@ class TeacherClient:
         )
 
     def generate(
-        self, system: str, user: str, *, max_tokens: int = 2048, temperature: float = 0
+        self,
+        system: str,
+        user: str,
+        *,
+        max_tokens: int = 2048,
+        temperature: float = 0,
+        images: tuple[bytes, ...] = (),
     ) -> TeacherAnswer:
         if (
             type(max_tokens) is not int
@@ -181,6 +188,24 @@ class TeacherClient:
             raise ValueError(
                 "Teacher generation exceeds the configured input or output limits."
             )
+        if (
+            len(images) > 3
+            or sum(map(len, images)) > 1024 * 1024
+            or any(not image.startswith(b"\x89PNG\r\n\x1a\n") for image in images)
+        ):
+            raise ValueError("Provide up to three PNG renders totaling at most 1 MiB.")
+        content = user
+        if images:
+            content = [{"type": "text", "text": user}] + [
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": "data:image/png;base64,"
+                        + base64.b64encode(image).decode("ascii")
+                    },
+                }
+                for image in images
+            ]
         body = {
             "model": self.settings.model,
             "stream": False,
@@ -188,7 +213,7 @@ class TeacherClient:
             "max_tokens": max_tokens,
             "messages": [
                 {"role": "system", "content": system},
-                {"role": "user", "content": user},
+                {"role": "user", "content": content},
             ],
         }
         if self.settings.disable_thinking:
