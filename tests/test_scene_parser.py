@@ -11,6 +11,7 @@ def test_hinge_golden_scene():
     scene = parse_scene((FIXTURES / "hinge.scene").read_text())
     assert [type(node) for node in scene.nodes] == [Cuboid, Group, Plane, Cuboid]
     assert scene.nodes[0].parent == "hinge"
+    assert scene.nodes[0].rotation_deg == (0.0, 90.0, 0.0)
     assert scene.nodes[0].span.line == 3
     assert scene.nodes[2].size == (2.0, 4.0)
     assert scene.to_canonical_json() == (FIXTURES / "hinge.ir.json").read_text()
@@ -44,6 +45,7 @@ def test_canonical_json_normalizes_order_defaults_and_numbers():
     result = parse_scene(first).to_canonical_json()
     assert result == parse_scene(second).to_canonical_json()
     assert json.loads(result)["nodes"][1]["translation"] == [0.0, 0.0, 0.0]
+    assert json.loads(result)["nodes"][1]["rotation_deg"] == [270.0, 0.0, 0.0]
 
 
 @pytest.mark.parametrize(

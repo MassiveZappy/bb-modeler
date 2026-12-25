@@ -93,9 +93,7 @@ def _read_node(record, name):
     values = {}
     spans = {}
     for field in record.children[1:]:
-        key = {"size2_field": "size", "size3_field": "size"}.get(
-            field.data, field.data.removesuffix("_field")
-        )
+        key = field.data.removesuffix("_field")
         if key in values:
             raise SceneError(
                 "duplicate_field", f"Duplicate field {key!r}.", _span(field.meta)
