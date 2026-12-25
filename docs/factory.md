@@ -18,3 +18,20 @@ holders. If a worker starts the GPU task in a child process, pass
 `lease.pass_fds` to the child so the lock remains held until that GPU work
 ends. Run manually scheduled training or inference under the same lock
 when factory GPU workers are active.
+
+## Teacher service
+
+Set `BBGEN_TEACHER_BASE_URL` to the allowed OpenAI-compatible API base
+including `/v1`, and `BBGEN_TEACHER_MODEL` to the exact served model ID.
+Supply `BBGEN_TEACHER_API_KEY` through the process environment if needed.
+Use `TeacherClient.from_env()`, then `probe()` and `generate()`. The
+adapter sends serial requests with a minimum interval, caps inputs and
+response bodies, and distinguishes retryable HTTP or transport failures
+from malformed responses. Credentials, prompt text, and completion
+bodies stay out of adapter logs. The factory controls retry budgets.
+
+The existing teacher passed a model-listing probe and one bounded
+text-to-DSL request with 38 output tokens. The returned scene passed
+structural validation. Vision capability remains unverified. The
+project owner confirmed the teacher terms permit synthetic dataset
+creation and student training. The service exposes a model alias.
