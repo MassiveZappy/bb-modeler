@@ -1,0 +1,5 @@
+material copper #C46A39
+cuboid door parent=hinge center=2,1,0 size=4,2,1 material=copper translation=1,0,0 pivot=0,1,0 rotation_deg=0,90,0
+group hinge translation=10,0,0 pivot=1,0,0 rotation_deg=0,0,90
+plane panel size=2,4 material=copper translation=-3,2,4 rotation_deg=90,0,0
+cuboid sample size=2,4,6 rotation_deg=90,90,0

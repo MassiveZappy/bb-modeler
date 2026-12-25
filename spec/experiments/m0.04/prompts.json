@@ -1,0 +1,98 @@
+[
+  {
+    "id": "syntax_01",
+    "prompt": "Build a low step stool with a 6 by 1 by 4 seat, four square legs, and two contrasting solid colors. All four feet touch Y=0."
+  },
+  {
+    "id": "syntax_02",
+    "prompt": "Make a red mailbox from a grounded post, a box body, and a flag built from two cuboids. Put the flag in a group with a pivot on its lower end."
+  },
+  {
+    "id": "syntax_03",
+    "prompt": "Make a compact wheeled toolbox with two side-by-side axle groups. Use square cuboid wheels and a raised top handle with an opening."
+  },
+  {
+    "id": "syntax_04",
+    "prompt": "Make an A-frame caution sign with two tilted broad panels and a visible front-facing yellow label plane on the front panel. The label follows the panel angle."
+  },
+  {
+    "id": "syntax_05",
+    "prompt": "Create a three-blade desk fan. Put the blades in a rotor group and use identical blade sizes at 120-degree offsets around its front axis."
+  },
+  {
+    "id": "syntax_06",
+    "prompt": "Create a lamp with a rectangular base, an upright stem, and a shade assembly tilted about a hinge at the top of the stem."
+  },
+  {
+    "id": "syntax_07",
+    "prompt": "Model a small forklift with two parallel horizontal forks that extend toward +Z. Both forks belong to a lift group and are the same size."
+  },
+  {
+    "id": "syntax_08",
+    "prompt": "Build a cargo cart with a main frame and an offset drawbar turned 30 degrees about Y. Use groups for the frame and drawbar."
+  },
+  {
+    "id": "syntax_09",
+    "prompt": "Make a small rectangular cabin with a door on the +Z side, a window on the +X side, and a flat roof extending beyond all walls."
+  },
+  {
+    "id": "syntax_10",
+    "prompt": "Make a two-color picnic canopy with four posts and two roof slabs that meet at a ridge along Z. Use opposed rotations about Z."
+  },
+  {
+    "id": "syntax_11",
+    "prompt": "Build a simple bird with a cuboid body, a forward beak, and two thin wing planes. Set the wing angles opposite each other."
+  },
+  {
+    "id": "syntax_12",
+    "prompt": "Create a squat robot with a torso, head, and a pair of separate arm groups. Each arm has a shoulder pivot and a differently colored hand."
+  },
+  {
+    "id": "syntax_13",
+    "prompt": "Build a turtle with a two-layer block shell, four short legs, and a head that points toward +Z. Keep the feet on the same height."
+  },
+  {
+    "id": "syntax_14",
+    "prompt": "Build a toy rowboat from a flat floor, two raised side rails, a rear crosspiece, and two diagonal bow pieces."
+  },
+  {
+    "id": "syntax_15",
+    "prompt": "Build a floor-standing arcade cabinet. Use a display plane tilted back with its supporting panel and a contrasting control console below it."
+  },
+  {
+    "id": "syntax_16",
+    "prompt": "Build a wall clock from a square face and two cuboid hands in separate groups sharing a centered pivot. Set the hands to visibly different angles."
+  },
+  {
+    "id": "syntax_17",
+    "prompt": "Build a swing gate with two stationary posts and a gate assembly rotated 40 degrees around a hinge positioned at one post."
+  },
+  {
+    "id": "syntax_18",
+    "prompt": "Make a stack of three offset drawers with distinct handles. Each drawer and its handle should share a group."
+  },
+  {
+    "id": "syntax_19",
+    "prompt": "Build a directional signpost with three thin sign boards at different heights and orientations. Give each board its own front label plane."
+  },
+  {
+    "id": "syntax_20",
+    "prompt": "Make a simple parcel scale with a ground base, a platform, and a front-facing blue display plane. Use at least one fractional dimension."
+  },
+  {
+    "id": "syntax_21",
+    "prompt": "Build a low portable solar module with a rectangular plane tilted 35 degrees about X on a stand. The front normal should point partly upward."
+  },
+  {
+    "id": "syntax_22",
+    "prompt": "Make a training target with an asymmetric two-color marker layout on the front face, so the left and right sides are visually distinct."
+  },
+  {
+    "id": "syntax_23",
+    "prompt": "Build one isolated 2 by 4 by 6 cuboid centered at the origin, with an X rotation of 90 degrees followed by Y rotation of 90 degrees. Use no custom material."
+  },
+  {
+    "id": "syntax_24",
+    "prompt": "Place an assembly 10 units to the right of the origin and turn it 90 degrees about Z. Put a small cuboid child 2 units along the assembly's local +X."
+  }
+]

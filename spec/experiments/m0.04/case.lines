@@ -1,0 +1,7 @@
+material brass #C49A4B
+material ink #253044
+cuboid base parent=case center=0,1,0 size=10,2,6 material=brass
+group case
+plane label parent=lid center=0,3,3.01 size=4,1 material=ink
+group lid parent=case pivot=0,2,-3 rotation_deg=315,0,0
+cuboid lid_shell parent=lid center=0,3,0 size=10,2,6 material=brass

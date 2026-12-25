@@ -1,0 +1,13 @@
+{
+  "materials": [
+    {"id": "brass", "color": "#C49A4B"},
+    {"id": "ink", "color": "#253044"}
+  ],
+  "nodes": [
+    {"id": "base", "kind": "cuboid", "parent": "case", "center": [0, 1, 0], "size": [10, 2, 6], "material": "brass"},
+    {"id": "case", "kind": "group"},
+    {"id": "label", "kind": "plane", "parent": "lid", "center": [0, 3, 3.01], "size": [4, 1], "material": "ink"},
+    {"id": "lid", "kind": "group", "parent": "case", "pivot": [0, 2, -3], "rotation_deg": [315, 0, 0]},
+    {"id": "lid_shell", "kind": "cuboid", "parent": "lid", "center": [0, 3, 0], "size": [10, 2, 6], "material": "brass"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "materials": [
+    {"id":"copper","color":"#C46A39"}
+  ],
+  "nodes": [
+    {"id":"door","kind":"cuboid","parent":"hinge","center":[2,1,0],"size":[4,2,1],"material":"copper","translation":[1,0,0],"pivot":[0,1,0],"rotation_deg":[0,90,0]},
+    {"id":"hinge","kind":"group","translation":[10,0,0],"pivot":[1,0,0],"rotation_deg":[0,0,90]},
+    {"id":"panel","kind":"plane","size":[2,4],"material":"copper","translation":[-3,2,4],"rotation_deg":[90,0,0]},
+    {"id":"sample","kind":"cuboid","size":[2,4,6],"rotation_deg":[90,90,0]}
+  ]
+}
