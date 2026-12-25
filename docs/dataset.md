@@ -76,3 +76,22 @@ All release checksums passed. The manifest SHA-256 is
 `62bf41e309dc15bcdc37e831cc4bef0acfd1410476ef9b3604aa387a0b2b7c6f`.
 Fifteen authored seeds, three per category, were staged for human review
 to broaden the next release.
+
+## Leo v2
+
+The second frozen release is at
+`~/.local/share/bbgen/m2-smoke-2026-12-25/releases/v2`. After the
+15-candidate review, the builder found 22 approved versions in the combined
+pool and removed five near-preview duplicates. The 17 retained training rows
+include five structures, four furniture, three mechanical or vehicle assets,
+three props or tools, and two creatures. The 20 frozen benchmark cases
+remain separate. All release checksums passed. The manifest SHA-256 is
+`3d156c74ce33b185aca2fd59e87f594f82530ce9e9023dedb78c41661a931f87`.
+
+The reviews cover geometry in the rest pose. Future dataset versions will
+track the requested task separately from the asset category. A creature
+can be a static geometry task or a creature rig task. The field radio
+can be a static geometry task or an articulated-object task. A rigging
+target requires a separate pose review. Keep static and rigged variants of
+the same asset family in the same split. When deduplicating rigging tasks,
+check the hierarchy and posed behavior alongside rest-pose appearance.
