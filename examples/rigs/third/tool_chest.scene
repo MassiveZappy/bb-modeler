@@ -1,0 +1,16 @@
+scene 0.1
+material wood #88694D
+material dark #423A36
+material brass #C6A468
+group assembly
+cuboid floor material=wood center=0,0.25,0 size=5,0.5,3.4 parent=assembly
+cuboid front material=wood center=0,1.1,1.55 size=5,1.2,0.3 parent=assembly
+cuboid back material=wood center=0,1.1,-1.55 size=5,1.2,0.3 parent=assembly
+cuboid side_left material=wood center=-2.35,1.1,0 size=0.3,1.2,2.8 parent=assembly
+cuboid side_right material=wood center=2.35,1.1,0 size=0.3,1.2,2.8 parent=assembly
+cuboid tray material=dark center=0,0.73,0 size=3.95,0.35,2.45 parent=assembly
+group lid_hinge pivot=0,1.72,-1.55 parent=assembly
+cuboid lid material=wood center=0,1.88,0 size=5.08,0.34,3.36 parent=lid_hinge
+cuboid strap_a material=dark center=-1.5,2.08,0 size=0.28,0.12,3.4 parent=lid_hinge
+cuboid strap_b material=dark center=1.5,2.08,0 size=0.28,0.12,3.4 parent=lid_hinge
+cuboid latch material=brass center=0,1.82,1.77 size=0.62,0.28,0.18 parent=lid_hinge

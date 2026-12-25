@@ -1,0 +1,22 @@
+scene 0.1
+material fur #896049
+material chest #CD9E72
+material dark #473A39
+group assembly
+cuboid body material=fur center=0,1.22,0 size=2.3,1.65,4.4 parent=assembly
+cuboid belly material=chest center=0,0.6,0.3 size=1.98,0.7,3.6 parent=assembly
+cuboid foot_a material=dark center=-1.03,0.25,1.05 size=0.7,0.5,1 parent=assembly
+cuboid foot_b material=dark center=1.03,0.25,1.05 size=0.7,0.5,1 parent=assembly
+cuboid foot_c material=dark center=-1.05,0.24,-1.32 size=0.8,0.48,1.1 parent=assembly
+cuboid foot_d material=dark center=1.05,0.24,-1.32 size=0.8,0.48,1.1 parent=assembly
+cuboid tail material=fur center=0,0.9,-2.65 size=1.15,0.6,1.65 parent=assembly
+group neck pivot=0,1.56,1.77 parent=assembly
+cuboid head material=fur center=0,1.77,2.17 size=1.86,1.4,1.48 parent=neck
+cuboid ear_a material=dark center=-0.74,2.46,1.99 size=0.39,0.43,0.44 parent=neck
+cuboid ear_b material=dark center=0.74,2.46,1.99 size=0.39,0.43,0.44 parent=neck
+cuboid muzzle material=chest center=0,1.76,2.91 size=1.07,0.54,0.65 parent=neck
+cuboid nose material=dark center=0,1.93,3.27 size=0.51,0.27,0.27 parent=neck
+cuboid eye_a material=dark center=-0.6,2.06,2.87 size=0.18,0.18,0.12 parent=neck
+cuboid eye_b material=dark center=0.6,2.06,2.87 size=0.18,0.18,0.12 parent=neck
+group jaw pivot=0,1.47,2.55 parent=neck
+cuboid lower_jaw material=chest center=0,1.42,2.86 size=1.01,0.27,0.79 parent=jaw

@@ -19,6 +19,7 @@ def main():
         parser.add_argument(f"--{key}", type=Path, required=True)
     parser.add_argument("--stop-after", type=int)
     parser.add_argument("--resume", type=Path)
+    parser.add_argument("--rig-release", type=Path)
     args = parser.parse_args()
 
     with args.gpu_lock.open("a") as lock:
@@ -55,6 +56,27 @@ def train(args):
     rows = prepare(args.release, args.benchmark, tokenizer, config["max_tokens"])
     manifest = (args.release / "manifest.json").read_bytes()
     entries = json.loads(manifest)["assets"]
+    rig_identity = {}
+    if args.rig_release:
+        rig = args.rig_release
+        rig_benchmark = rig / "benchmark.json"
+        rig_rows = prepare(rig, rig_benchmark, tokenizer, config["max_tokens"])
+        rig_manifest = (rig / "manifest.json").read_bytes()
+        rig_audit = json.loads((rig / "audit.json").read_bytes())
+        benchmark_hash = digest(args.benchmark.read_bytes())
+        if (
+            rig_audit["geometry_manifest_sha256"] != digest(manifest)
+            or rig_audit["static_benchmark_sha256"] != benchmark_hash
+        ):
+            raise ValueError(
+                "The rig release was frozen against different geometry data."
+            )
+        entries.extend(json.loads(rig_manifest)["assets"])
+        rows.extend(rig_rows)
+        rig_identity = {
+            "rig_manifest_sha256": digest(rig_manifest),
+            "rig_benchmark_sha256": digest(rig_benchmark.read_bytes()),
+        }
     validation_families = set(config["validation_families"])
     families = {entry["family"] for entry in entries}
     if not validation_families or not validation_families < families:
@@ -64,8 +86,9 @@ def train(args):
     training, validation = [], []
     for row, entry in zip(rows, entries, strict=True):
         target = validation if entry["family"] in validation_families else training
-        target.append(row)
+        target.append({**row, "task_kind": entry.get("task_kind", "static_asset")})
     identity = {
+        **rig_identity,
         "model": MODEL,
         "revision": REVISION,
         "config": config,
@@ -174,6 +197,7 @@ def train(args):
     for step in range(start + 1, stop + 1):
         optimizer.zero_grad(set_to_none=True)
         tokens, loss_sum = 0, 0.0
+        task_losses = {}
         learning_rate = optimizer.param_groups[0]["lr"]
         started = time.monotonic()
         for index in range((step - 1) * accumulation, step * accumulation):
@@ -188,7 +212,9 @@ def train(args):
             if not torch.isfinite(loss):
                 raise RuntimeError(f"Nonfinite loss at step {step}.")
             (loss / accumulation).backward()
-            loss_sum += loss.item()
+            loss_value = loss.item()
+            loss_sum += loss_value
+            task_losses.setdefault(row["task_kind"], []).append(loss_value)
             tokens += len(row["input_ids"])
         torch.nn.utils.clip_grad_norm_(
             parameters.values(), 1.0, error_if_nonfinite=True
@@ -201,6 +227,10 @@ def train(args):
             "loss": loss_sum / accumulation,
             "learning_rate": learning_rate,
             "tokens": tokens,
+            "tasks": {
+                kind: {"rows": len(losses), "loss": sum(losses) / len(losses)}
+                for kind, losses in task_losses.items()
+            },
             "tokens_per_second": tokens / (time.monotonic() - started),
             "peak_reserved_mib": torch.cuda.max_memory_reserved() / 1024**2,
         }

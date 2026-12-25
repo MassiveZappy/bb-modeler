@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "source_commit": "ed1b4a6",
+  "fixture_manifest_sha256": "838d1cdad2b5f1c4e5170c147355056ac14ac540aacf1cc2b766c73f86aa5167",
+  "reviews": [
+    {
+      "asset_id": "survey_rover",
+      "category": "mechanical_vehicles",
+      "prompt": "Build a compact survey rover with fixed hull and wheels, a mast that turns in yaw, and a nested camera mount that tilts independently. Keep the lens attached to the housing.",
+      "source_sha256": "62eb5a33c85b7cd3b19fff79b38bcb09b0971bb808db103ea1a065d08d34c2e3",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "The mast and camera moved as expected."
+    },
+    {
+      "asset_id": "garden_mole",
+      "category": "creatures",
+      "prompt": "Build a compact garden mole from cuboids. Rig its left foreleg with a shoulder carrying a nested wrist and paw. Keep the body and other paws fixed when posing the foreleg.",
+      "source_sha256": "a49f134e16b6f2d49a283a1d88905a4ef9bd61b8a9482c255a08a2039355ff48",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "The foreleg and paw moved as expected and both joints stayed attached."
+    }
+  ]
+}

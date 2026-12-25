@@ -1,0 +1,23 @@
+{
+  "scenes": [
+    {
+      "name": "tool_chest",
+      "family": "rig_tool_chest",
+      "task_kind": "articulated_object",
+      "camera": [1.2, 1, 1.4],
+      "joints": {
+        "lid_hinge": {"axis": "X", "rest": 0, "pose": -65}
+      }
+    },
+    {
+      "name": "river_otter",
+      "family": "rig_river_otter",
+      "task_kind": "creature_rig",
+      "camera": [1.1, 0.48, 1.4],
+      "joints": {
+        "neck": {"axis": "Y", "rest": 0, "pose": 20},
+        "jaw": {"axis": "X", "rest": 0, "pose": 25}
+      }
+    }
+  ]
+}

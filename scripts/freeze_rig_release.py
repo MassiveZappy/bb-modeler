@@ -24,7 +24,7 @@ def write_json(path, data):
     )
 
 
-def freeze(output, geometry):
+def freeze(output, geometry, review_paths):
     if output.exists() or output.is_symlink():
         raise FileExistsError(output)
     geometry_manifest = geometry.read_bytes()
@@ -37,57 +37,66 @@ def freeze(output, geometry):
     rig_holdout = {row["family"] for row in json.loads(rig_benchmark)["cases"]}
     if rig_holdout & (geometry_families | static_holdout):
         raise ValueError("Rig held-out family overlaps existing data.")
-    fixtures = (ROOT / "manifest.json").read_bytes()
-    approvals = (ROOT / "reviews-v1.json").read_bytes()
-    review_record = json.loads(approvals)
-    if checksum(fixtures) != review_record["fixture_manifest_sha256"]:
-        raise ValueError(
-            "Joint or pose specification differs from the reviewed fixtures."
-        )
     system = SYSTEM.read_bytes()
-    entries, rows = [], []
-    for number, (fixture, review) in enumerate(
-        zip(json.loads(fixtures)["scenes"], review_record["reviews"], strict=True), 1
-    ):
-        name = fixture["name"]
-        source = (ROOT / f"{name}.scene").read_bytes()
-        if (
-            review["asset_id"] != name
-            or review["decision"] != "accept"
-            or checksum(source) != review["source_sha256"]
-            or fixture["family"] in static_holdout | rig_holdout
+    entries, rows, approval_records = [], [], []
+    for review_path in review_paths:
+        source_dir = review_path.parent
+        fixtures = (source_dir / "manifest.json").read_bytes()
+        approvals = review_path.read_bytes()
+        review_record = json.loads(approvals)
+        if checksum(fixtures) != review_record["fixture_manifest_sha256"]:
+            raise ValueError(
+                "Joint or pose specification differs from the reviewed fixtures."
+            )
+        for fixture, review in zip(
+            json.loads(fixtures)["scenes"], review_record["reviews"], strict=True
         ):
-            raise ValueError(f"Unapproved fixture or conflicting family for {name}.")
-        prompt = review["prompt"]
-        rows.append(
-            {
-                "messages": [
-                    {"role": "system", "content": system.decode("utf-8")},
-                    {"role": "user", "content": prompt},
-                    {"role": "assistant", "content": source.decode("utf-8")},
-                ]
-            }
-        )
-        entries.append(
-            {
-                **fixture,
-                "asset_id": name,
-                "category": review["category"],
-                "row": number,
-                "split": "train",
-                "version": 1,
-                "artifact_checksums": {
-                    "prompt.txt": {"sha256": checksum(prompt.encode("utf-8"))},
-                    "model.dsl": {"sha256": checksum(source)},
-                },
-            }
-        )
+            name = fixture["name"]
+            source = (source_dir / f"{name}.scene").read_bytes()
+            if (
+                review["asset_id"] != name
+                or review["decision"] != "accept"
+                or checksum(source) != review["source_sha256"]
+                or fixture["family"] in static_holdout | rig_holdout
+            ):
+                raise ValueError(
+                    f"Unapproved fixture or conflicting family for {name}."
+                )
+            prompt = review["prompt"]
+            rows.append(
+                {
+                    "messages": [
+                        {"role": "system", "content": system.decode("utf-8")},
+                        {"role": "user", "content": prompt},
+                        {"role": "assistant", "content": source.decode("utf-8")},
+                    ]
+                }
+            )
+            entries.append(
+                {
+                    **fixture,
+                    "asset_id": name,
+                    "category": review["category"],
+                    "row": len(entries) + 1,
+                    "split": "train",
+                    "version": 1,
+                    "artifact_checksums": {
+                        "prompt.txt": {"sha256": checksum(prompt.encode("utf-8"))},
+                        "model.dsl": {"sha256": checksum(source)},
+                    },
+                }
+            )
+
+        approval_records.append(review_record)
+    if len({entry["asset_id"] for entry in entries}) != len(entries):
+        raise ValueError("Duplicate rig asset IDs.")
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as directory:
         staging = Path(directory) / "release"
         staging.mkdir()
-        build(staging / "previews")
+        for review_path in review_paths:
+            build(staging / "previews", review_path.parent)
         write_json(
             staging / "manifest.json",
             {
@@ -112,7 +121,10 @@ def freeze(output, geometry):
                 },
             },
         )
-        (staging / "reviews.json").write_bytes(approvals)
+        if len(approval_records) == 1:
+            (staging / "reviews.json").write_bytes(review_paths[0].read_bytes())
+        else:
+            write_json(staging / "reviews.json", approval_records)
         (staging / "benchmark.json").write_bytes(rig_benchmark)
         (staging / "train.jsonl").write_text(
             "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
@@ -131,8 +143,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--geometry-manifest", type=Path, required=True)
+    parser.add_argument("--reviews", type=Path, action="append")
     args = parser.parse_args()
-    freeze(args.output, args.geometry_manifest)
+    freeze(
+        args.output, args.geometry_manifest, args.reviews or [ROOT / "reviews-v1.json"]
+    )
 
 
 if __name__ == "__main__":

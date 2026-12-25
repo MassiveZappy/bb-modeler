@@ -113,5 +113,19 @@ DSL labels. The manifest SHA-256 is
 `8a0dd00162716228094d7213a3c83246b1f4facb872e0cf5f4cf2927b37baccf`.
 
 This release establishes the rig data format and split. Two reviewed rig rows
-are insufficient for a meaningful full rig-training run. The next two
-examples are available for [manual review](../examples/rigs/pending/README.md).
+are insufficient for a meaningful full rig-training run. The next two examples were included in [rigging v2](#leo-rigging-v2).
+
+## Leo rigging v2
+
+Leo froze the four approved rigs at
+`~/.local/share/bbgen/m2-smoke-2026-12-25/releases/rigging-v2`. The release
+adds Survey Rover as an articulated object and Garden Mole as a creature rig.
+The project owner verified the rover's mast and camera and the mole's foreleg
+and paw in Blockbench. The mole's joints stayed visually attached during the
+pose check. The radio and pangolin approvals were carried forward. The release
+contains two articulated-object examples and two creature rigs.
+
+Every release checksum passed. The loader verified all four DSL targets,
+which ranged from 1,052 to 1,302 input tokens. The drawbridge and marsh heron
+families remain held out. The manifest SHA-256 is
+`17d5c405eed87b354f03eac53c1968a5d33ec68bee08b3f005aa3a325f0ddbe4`.

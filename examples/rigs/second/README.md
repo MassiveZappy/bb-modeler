@@ -1,10 +1,10 @@
-# Next rig review
+# Survey Rover and Garden Mole rig review
 
-Build the two pending projects from the repository root.
+Build the two approved projects from the repository root.
 
 ```sh
 uv run --locked python scripts/build_rig_proofs.py \
-  --source-dir examples/rigs/pending --output .local/rig-review-next
+  --source-dir examples/rigs/second --output .local/rig-review-next
 ```
 
 Open each rest project in Blockbench Edit mode. Enter the rotations on the
@@ -24,3 +24,5 @@ should stay still.
 The mole's shoulder should lift the left foreleg and paw together. The wrist
 should move just the paw. The right paw and body should stay still. Check
 that the shoulder and wrist remain visually attached in the tested pose.
+
+The project owner checked both poses in Blockbench and approved both rigs.
