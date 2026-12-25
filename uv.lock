@@ -9,6 +9,7 @@ members = [
     "bbgen-cli",
     "bbgen-compiler",
     "bbgen-dataset",
+    "bbgen-factory",
     "bbgen-renderer",
     "bbgen-validator",
 ]
@@ -22,6 +23,7 @@ dependencies = [
     { name = "bbgen-cli" },
     { name = "bbgen-compiler" },
     { name = "bbgen-dataset" },
+    { name = "bbgen-factory" },
     { name = "bbgen-renderer" },
     { name = "bbgen-validator" },
 ]
@@ -38,6 +40,7 @@ requires-dist = [
     { name = "bbgen-cli", editable = "packages/cli" },
     { name = "bbgen-compiler", editable = "packages/compiler" },
     { name = "bbgen-dataset", editable = "packages/dataset_manager" },
+    { name = "bbgen-factory", editable = "packages/data_factory" },
     { name = "bbgen-renderer", editable = "packages/renderer" },
     { name = "bbgen-validator", editable = "packages/validator" },
 ]
@@ -107,6 +110,11 @@ requires-dist = [
     { name = "bbgen-compiler", editable = "packages/compiler" },
     { name = "pillow", specifier = ">=12,<13" },
 ]
+
+[[package]]
+name = "bbgen-factory"
+version = "0.1.0"
+source = { editable = "packages/data_factory" }
 
 [[package]]
 name = "bbgen-renderer"

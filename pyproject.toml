@@ -2,7 +2,7 @@
 name = "bbgen"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["bbgen-blockbench-bridge", "bbgen-cli", "bbgen-compiler", "bbgen-dataset", "bbgen-renderer", "bbgen-validator"]
+dependencies = ["bbgen-blockbench-bridge", "bbgen-cli", "bbgen-compiler", "bbgen-dataset", "bbgen-factory", "bbgen-renderer", "bbgen-validator"]
 
 [dependency-groups]
 dev = ["pytest", "ruff"]
@@ -16,11 +16,12 @@ bbgen-blockbench-bridge = { workspace = true }
 bbgen-cli = { workspace = true }
 bbgen-compiler = { workspace = true }
 bbgen-dataset = { workspace = true }
+bbgen-factory = { workspace = true }
 bbgen-renderer = { workspace = true }
 bbgen-validator = { workspace = true }
 
 [tool.uv.workspace]
-members = ["packages/blockbench_bridge", "packages/cli", "packages/compiler", "packages/dataset_manager", "packages/renderer", "packages/validator"]
+members = ["packages/blockbench_bridge", "packages/cli", "packages/compiler", "packages/data_factory", "packages/dataset_manager", "packages/renderer", "packages/validator"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
