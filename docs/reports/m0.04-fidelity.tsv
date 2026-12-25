@@ -1,0 +1,18 @@
+prompt_id	encoding	fidelity	note
+syntax_01	lines	pass	Seat, four grounded legs, and contrasting colors.
+syntax_02	lines	pass	Grounded post, body, and hinged two-part flag.
+syntax_05	lines	fail	Rotating already offset blade centers around the default origin misaligns their radial placement and orientation.
+syntax_06	lines	pass	Base, stem, and tilted shade group pivoting at the top of the stem.
+syntax_07	lines	pass	Matching horizontal forward forks share the lift group.
+syntax_08	lines	fail	Drawbar starts at the rear but extends inward through the cart instead of projecting from its attachment.
+syntax_09	lines	pass	Door and window use the requested sides, with a flat overhanging roof.
+syntax_11	lines	pass	Block body and forward bill with two oppositely rotated wing planes.
+syntax_12	lines	pass	Separate shoulder-pivot groups and contrasted hands.
+syntax_13	lines	pass	Two shell tiers, forward head, and four feet at equal height.
+syntax_14	lines	fail	Bow pieces rotate in XY instead of converging in XZ and lose alignment with the hull.
+syntax_15	lines	fail	Screen and console centers stay near the origin of the unrotated frames. Their pivots do not place them at the cabinet front.
+syntax_16	lines	fail	The hands rotate in the face plane at Z=0 and remain embedded in the opaque clock face.
+syntax_17	lines	pass	The 40-degree group pivot coincides with one of two stationary posts.
+syntax_18	lines	fail	The drawer bodies are offset but have 0.5-unit gaps between them, so the upper drawers float.
+syntax_20	lines	pass	Grounded base, supported platform, and blue +Z display with fractional sizes.
+syntax_20	json	pass	Grounded base, supported platform, and blue +Z display with fractional sizes.
