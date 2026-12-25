@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "source_commit": "dbe9cd1",
+  "fixture_manifest_sha256": "b4a64c63ab089115607652ced0daca377ac08de002f4465bf675a62fa8553526",
+  "reviews": [
+    {
+      "asset_id": "field_radio",
+      "category": "props_tools",
+      "prompt": "Create a compact blocky field radio with a green case, amber display, antenna and two orange dials. Put the upper tuning dial and a visible indicator under a group centered on the dial so it turns independently around its front-facing axis. Leave the lower dial and the rest of the radio fixed.",
+      "source_sha256": "94e211d1b4b09807f1fe2aae7522e8415b4d7476378cde1b23576d3e7421549d",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "The radio knob moved as expected."
+    },
+    {
+      "asset_id": "pine_pangolin",
+      "category": "creatures",
+      "prompt": "Create an original stylized Seed Pine Pangolin with brown armor, short paws, a head that turns with both eyes and nose attached, and a three-segment tail. Use a nested tail chain so that turning the base carries all segments and each downstream joint moves its own segment and descendants.",
+      "source_sha256": "58effb10f86d94f212d998dabe9df186d8b4067466edb062d80d0252217d16c0",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "The pangolin’s head and tail moved as expected."
+    }
+  ]
+}

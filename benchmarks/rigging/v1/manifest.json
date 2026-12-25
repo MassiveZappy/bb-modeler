@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "split": "benchmark_validation",
+  "cases": [
+    {
+      "id": "drawbridge_hinge",
+      "family": "rig_holdout_canal_drawbridge",
+      "task_kind": "articulated_object",
+      "prompt": "Build an original miniature timber canal drawbridge with a fixed stone abutment, a single deck that tips upward around a horizontal hinge at the bank and a cross brace attached underneath the moving deck. Rig the deck as a rigid group that starts level and raises by 35 degrees. The stone abutment must remain still.",
+      "checks": ["Hinge lies along the bank-side edge of the deck.", "The deck and brace rise together.", "The stone abutment stays fixed.", "The deck clears the abutment through the tested pose."]
+    },
+    {
+      "id": "marsh_heron_chain",
+      "family": "rig_holdout_marsh_heron",
+      "task_kind": "creature_rig",
+      "prompt": "Build an original stylized marsh heron from cuboids. Rig one wing with a shoulder group and a nested outer-wing group, and make its head turn on a separate group carrying the beak. The shoulder should raise both wing segments, the outer joint should move just the outer segment, and turning the head should leave the wing and legs alone.",
+      "checks": ["The outer wing is a child of the shoulder.", "Moving the shoulder moves both segments.", "Moving the outer joint leaves the inner wing fixed.", "The beak follows head yaw while the body, legs and wing stay still."]
+    }
+  ]
+}

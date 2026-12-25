@@ -48,6 +48,5 @@ geometry.
 
 Asset category stays separate from task kind. Record the reviewed joint groups,
 rest angles and pose checks with rig targets. Keep related static and rigged
-examples under the same family and split. These fixtures are pending manual
-Blockbench verification and are outside the frozen training releases. A
-rig-inclusive release still needs independent held-out families.
+examples under the same family and split. The project owner verified both fixtures in Blockbench. The fixtures and
+independent held-out families are recorded in the [rigging release](../../docs/dataset.md#leo-rigging-v1).

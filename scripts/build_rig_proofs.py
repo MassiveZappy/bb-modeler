@@ -57,14 +57,11 @@ def verify_round_trip(scene, project):
             raise ValueError(f"Round trip changed transforms for {left.node.id}.")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", required=True, type=Path)
-    args = parser.parse_args()
-    args.output.mkdir(parents=True, exist_ok=True)
-    for entry in json.loads((ROOT / "manifest.json").read_text())["scenes"]:
+def build(output, source_dir=ROOT):
+    output.mkdir(parents=True, exist_ok=True)
+    for entry in json.loads((source_dir / "manifest.json").read_text())["scenes"]:
         name = entry["name"]
-        source = parse_scene((ROOT / f"{name}.scene").read_text())
+        source = parse_scene((source_dir / f"{name}.scene").read_text())
         for state in ("rest", "pose"):
             scene = pose_scene(source, entry["joints"], state)
             report = validate_scene(scene, atlas=compile_atlas(scene))
@@ -73,11 +70,19 @@ def main():
             stem = f"{name}-{state}"
             project = export_bbmodel(scene, name=name)
             verify_round_trip(scene, project)
-            (args.output / f"{stem}.bbmodel").write_text(project)
+            (output / f"{stem}.bbmodel").write_text(project)
             image = render(
                 scene, camera=Camera(direction=tuple(entry["camera"])), size=(480, 360)
             )
-            image.image.save(args.output / f"{stem}.png")
+            image.image.save(output / f"{stem}.png")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--source-dir", type=Path, default=ROOT)
+    args = parser.parse_args()
+    build(args.output, args.source_dir)
 
 
 if __name__ == "__main__":

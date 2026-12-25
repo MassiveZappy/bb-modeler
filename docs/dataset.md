@@ -95,3 +95,23 @@ can be a static geometry task or an articulated-object task. A rigging
 target requires a separate pose review. Keep static and rigged variants of
 the same asset family in the same split. When deduplicating rigging tasks,
 check the hierarchy and posed behavior alongside rest-pose appearance.
+
+## Leo rigging v1
+
+Leo froze the two Blockbench-approved rig examples at
+`~/.local/share/bbgen/m2-smoke-2026-12-25/releases/rigging-v1`. The field
+radio is an `articulated_object` and Seed Pine Pangolin is a `creature_rig`.
+Each row includes a rest-pose DSL target and links to the same named asset's
+rest and posed projects and previews. The release includes the owner's
+approval record, joint expectations and the held-out rig benchmark manifest.
+
+The drawbridge and marsh heron evaluation families are independent of these
+two rigs, the geometry v2 release and the existing static benchmark. Keep
+the radio's static v2 row and its rigging row in the same split when combining
+releases. All release checksums passed and both rows tokenized with complete
+DSL labels. The manifest SHA-256 is
+`8a0dd00162716228094d7213a3c83246b1f4facb872e0cf5f4cf2927b37baccf`.
+
+This release establishes the rig data format and split. Two reviewed rig rows
+are insufficient for a meaningful full rig-training run. The next two
+examples are available for [manual review](../examples/rigs/pending/README.md).

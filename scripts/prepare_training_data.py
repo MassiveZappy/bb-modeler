@@ -24,7 +24,11 @@ def encode_row(tokenizer, messages, limit):
     full = tokenizer.apply_chat_template(
         messages, tokenize=False, enable_thinking=False
     )
-    assistant = messages[-1]["content"]
+    # The pinned Qwen template strips outer whitespace from assistant turns.
+    # Frozen artifact checksums still cover the original source bytes.
+    assistant = messages[-1]["content"].strip()
+    if not assistant:
+        raise ValueError("The assistant target is empty.")
     header = full.rindex("<|im_start|>assistant")
     start = full.index(assistant, header)
     end = start + len(assistant)
@@ -44,8 +48,11 @@ def encode_row(tokenizer, messages, limit):
         else -100
         for index, ((left, right), token) in enumerate(zip(offsets, ids, strict=True))
     ]
-    if not any(label != -100 for label in labels[:end_token]):
-        raise ValueError("The assistant target is empty after masking.")
+    supervised = [label for label in labels[:end_token] if label != -100]
+    if tokenizer.decode(supervised, clean_up_tokenization_spaces=False) != assistant:
+        raise ValueError(
+            "The assistant tokens do not preserve the complete DSL target."
+        )
     return {"input_ids": ids[: end_token + 1], "labels": labels[: end_token + 1]}
 
 
