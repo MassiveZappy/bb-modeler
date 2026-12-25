@@ -69,3 +69,26 @@ def test_procedural_plan_uses_the_same_compile_stage_without_a_teacher(tmp_path)
     assert result.state == "succeeded"
     assert result.result["output_tokens"] == 0
     assert store.read_artifact(store.get(plan.id), "model.dsl") == plan.source.encode()
+
+
+def test_conveyor_recipe_requires_continuous_belt_and_slat_contact():
+    from bbgen_factory.generation import _compile_candidate
+
+    planner = PromptPlanner(ROOT)
+    plan = next(p for p in planner.batch(5, 115) if p.family == "factory_belt_transfer")
+    slats = [
+        f"cuboid slat_{i} size=2,0.2,0.25 center=0,1.1,{i - 2}"
+        for i in range(1, plan.complexity + 1)
+    ]
+    source = "\n".join(["scene 0.1", "cuboid belt size=3,1,10 center=0,0.5,0", *slats])
+    report, _ = _compile_candidate(plan.id, source, "stop", plan=plan)
+    assert report["valid"]
+    floating, output = _compile_candidate(
+        plan.id, source.replace("center=0,1.1,", "center=0,1.2,", 1), "stop", plan=plan
+    )
+    assert [issue["code"] for issue in floating["errors"]] == ["slat_belt_contact"]
+    assert output == {}
+    missing, _ = _compile_candidate(
+        plan.id, "scene 0.1\n" + "\n".join(slats), "stop", plan=plan
+    )
+    assert missing["errors"][0]["code"] == "conveyor_parts"

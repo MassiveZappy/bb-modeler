@@ -10,6 +10,7 @@ from bbgen_dataset import AssetConflictError, AssetStore, Provenance, RunVersion
 from bbgen_validator import validate_scene
 
 from .planning import CandidatePlan, PromptPlanner
+from .quality import conveyor_issues
 from .queue import Job, JobLease, JobQueue
 from .teacher import TeacherClient, TeacherRequestError
 
@@ -57,7 +58,7 @@ def _open_record(store, plan, versions):
             return store.get(plan.id)
 
 
-def _compile_candidate(name, content, finish_reason):
+def _compile_candidate(name, content, finish_reason, *, plan=None):
     if finish_reason != "stop":
         return {
             "valid": False,
@@ -83,6 +84,15 @@ def _compile_candidate(name, content, finish_reason):
         }, {}
     atlas = compile_atlas(scene)
     report = validate_scene(scene, atlas=atlas).to_dict()
+    if (
+        plan is not None
+        and plan.mode == "teacher"
+        and plan.family == "factory_belt_transfer"
+        and plan.prompt_revision == "factory-v0.2"
+        and report["valid"]
+    ):
+        report["errors"].extend(conveyor_issues(scene, plan.complexity))
+        report["valid"] = not report["errors"]
     if not report["valid"]:
         return report, {}
     return report, {
@@ -149,12 +159,12 @@ def process_compile(
             if name in record.artifacts:
                 attempt = json.loads(store.read_artifact(record, name))
                 report, outputs = _compile_candidate(
-                    plan.id, attempt["content"], attempt["finish_reason"]
+                    plan.id, attempt["content"], attempt["finish_reason"], plan=plan
                 )
             else:
                 attempt = _request(plan, planner, teacher, previous)
                 report, outputs = _compile_candidate(
-                    plan.id, attempt["content"], attempt["finish_reason"]
+                    plan.id, attempt["content"], attempt["finish_reason"], plan=plan
                 )
                 attempt["diagnostics"] = report["errors"]
                 queue.heartbeat(lease)

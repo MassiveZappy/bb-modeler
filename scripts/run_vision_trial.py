@@ -8,27 +8,13 @@ from pathlib import Path
 
 from bbgen_compiler import parse_scene
 from bbgen_factory.generation import _compile_candidate
-from bbgen_factory.planning import PromptPlanner
+from bbgen_factory.planning import REPAIR_RECIPES, PromptPlanner
 from bbgen_factory.teacher import TeacherClient, TeacherRequestError
 from bbgen_renderer.batch import render_views
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = 9209
 VIEWS = ("front", "right", "three-quarter")
-RECIPES = {
-    "creatures": (
-        "Center the shell on the body and slightly overlap adjacent plates. The lowest shell "
-        "plate should cover nearly all the back. Keep left and right legs in matched pairs, with "
-        "each leg touching the body. Place two forward antennae attached to the head, with tips "
-        "attached to the antennae and eyes attached to the head."
-    ),
-    "mechanical_vehicles": (
-        "Build one continuous dark belt along the whole conveyor, with each cross slat directly "
-        "touching its top surface. Mount a separate motor outside one side rail near the end "
-        "roller. Show a short drive shaft joining the side motor to that roller. Use muted steel "
-        "tones on rails and supports, with accent color confined to small details."
-    ),
-}
 
 
 def write_json(path, value):
@@ -62,13 +48,13 @@ def run(output):
     print(client.probe(), flush=True)
     planner = PromptPlanner(ROOT)
     rng = random.SystemRandom()
-    plans = [p for p in planner.batch(15, SEED) if p.category in RECIPES]
+    plans = [p for p in planner.batch(15, SEED) if p.category in REPAIR_RECIPES]
     left_arms = ["text", "vision"] * 3
     rng.shuffle(left_arms)
     for index, plan in enumerate(plans, 1):
         pair = output / f"pair-{index:02}"
         pair.mkdir()
-        prompt = f"{plan.prompt}\n{RECIPES[plan.category]}"
+        prompt = plan.prompt
         system = planner.teacher_system(plan)
         original = generate(client, system, prompt, pair / "original")
         if original != "Rendered":

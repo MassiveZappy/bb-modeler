@@ -6,8 +6,23 @@ import random
 from dataclasses import dataclass
 from pathlib import Path
 
-PROMPT_REVISION = "factory-v0.1"
+PROMPT_REVISION = "factory-v0.2"
 MAX_BATCH = 100
+
+REPAIR_RECIPES = {
+    "creatures": (
+        "Center the shell on the body and slightly overlap adjacent plates. The lowest shell "
+        "plate should cover nearly all the back. Keep left and right legs in matched pairs, with "
+        "each leg touching the body. Place two forward antennae attached to the head, with tips "
+        "attached to the antennae and eyes attached to the head."
+    ),
+    "mechanical_vehicles": (
+        "Build one continuous dark belt along the whole conveyor, with each cross slat directly "
+        "touching its top surface. Mount a separate motor outside one side rail near the end "
+        "roller. Show a short drive shaft joining the side motor to that roller. Use muted steel "
+        "tones on rails and supports, with accent color confined to small details."
+    ),
+}
 
 PALETTES = {
     "coastal": ("#345C73", "#59A89D", "#D8B275"),
@@ -248,6 +263,14 @@ class PromptPlanner:
                 f"Use an overall reference width of about {width:g} units for the main structure. "
                 f"Use {colors[0]} as the base color, {colors[1]} for trim, and {colors[2]} for accents."
             )
+            if mode == "teacher" and category in REPAIR_RECIPES:
+                prompt += "\n" + REPAIR_RECIPES[category]
+                if family == "belt_transfer":
+                    prompt += (
+                        " Keep the belt and slats horizontal and aligned with the scene axes. "
+                        "Name the belt cuboid belt and the slat cuboids slat_1 through "
+                        f"slat_{count_parts}. Match each slat bottom Y to the belt top Y."
+                    )
             source = None
             if mode == "procedural":
                 records = [

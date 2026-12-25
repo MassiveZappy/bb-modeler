@@ -38,5 +38,5 @@ def test_procedural_variants_validate_and_share_semantic_families():
     assert len({plan.family for plan in batch}) == 5
     assert len({plan.source for plan in batch}) >= 35
     for plan in batch:
-        assert plan.provenance.startswith("procedural:factory-v0.1:")
+        assert plan.provenance.startswith("procedural:factory-v0.2:")
         assert validate_source(plan.source).valid
