@@ -69,3 +69,18 @@ canonical IR, editable project, atlas, and validation report. Failed
 candidates keep their attempts with the terminal diagnostics. The batch
 reports token counts and request time, with dollar cost left unset when
 the service supplies none.
+
+## Render and submit for review
+
+Save the compilation batch JSON and pass it to the preview worker.
+
+```sh
+uv run --locked python -m bbgen_factory.preview --state .local/factory \
+  --compiled-batch .local/compile-results.json --backend cpu
+```
+
+The worker renders six named PNG views, records coverage and render
+metadata, and publishes one complete pending-review version only after
+all files are ready. CPU rendering can proceed while a GPU lease is held.
+Choose the GPU backend only with the optional EGL dependencies installed.
+Optional teacher vision critique remains disabled until verified.

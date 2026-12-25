@@ -119,7 +119,9 @@ dependencies = [
     { name = "bbgen-blockbench-bridge" },
     { name = "bbgen-compiler" },
     { name = "bbgen-dataset" },
+    { name = "bbgen-renderer" },
     { name = "bbgen-validator" },
+    { name = "pillow" },
 ]
 
 [package.metadata]
@@ -127,7 +129,9 @@ requires-dist = [
     { name = "bbgen-blockbench-bridge", editable = "packages/blockbench_bridge" },
     { name = "bbgen-compiler", editable = "packages/compiler" },
     { name = "bbgen-dataset", editable = "packages/dataset_manager" },
+    { name = "bbgen-renderer", editable = "packages/renderer" },
     { name = "bbgen-validator", editable = "packages/validator" },
+    { name = "pillow", specifier = ">=12,<13" },
 ]
 
 [[package]]

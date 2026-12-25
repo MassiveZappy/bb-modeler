@@ -35,7 +35,10 @@ def rasterize(vertices, atlas, size):
         raise RuntimeError(
             "GPU rendering requires the Linux renderer gpu extra."
         ) from error
-    ctx = moderngl.create_standalone_context(require=330, backend="egl")
+    try:
+        ctx = moderngl.create_standalone_context(require=330, backend="egl")
+    except Exception as error:
+        raise RuntimeError("Could not open a standalone EGL context.") from error
     try:
         texture = ctx.texture((atlas.shape[1], atlas.shape[0]), 3, atlas.tobytes())
         texture.filter = moderngl.NEAREST, moderngl.NEAREST

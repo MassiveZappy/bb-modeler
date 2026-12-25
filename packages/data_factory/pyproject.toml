@@ -3,12 +3,13 @@ name = "bbgen-factory"
 version = "0.1.0"
 description = "Durable asset generation jobs for Blockbench AI"
 requires-python = ">=3.12,<3.13"
-dependencies = ["bbgen-blockbench-bridge", "bbgen-compiler", "bbgen-dataset", "bbgen-validator"]
+dependencies = ["bbgen-blockbench-bridge", "bbgen-compiler", "bbgen-dataset", "bbgen-renderer", "bbgen-validator", "pillow>=12,<13"]
 
 [tool.uv.sources]
 bbgen-blockbench-bridge = { workspace = true }
 bbgen-compiler = { workspace = true }
 bbgen-dataset = { workspace = true }
+bbgen-renderer = { workspace = true }
 bbgen-validator = { workspace = true }
 
 [build-system]
