@@ -1,0 +1,21 @@
+scene 0.1
+material ink #34435F
+material deep #243144
+material pale #E6DAB7
+material blue #536B87
+group assembly
+cuboid torso material=ink center=0,1.35,0.2 size=3.65,2.45,6.5 parent=assembly
+cuboid front material=ink center=0,1.27,3.97 size=3.08,1.89,1.6 parent=assembly
+cuboid belly material=pale center=0,0.47,0.65 size=2.9,0.72,5.55 parent=assembly
+cuboid patch_l material=pale center=-1.83,1.64,2.67 size=0.13,0.62,1.23 parent=assembly
+cuboid patch_r material=pale center=1.83,1.64,2.67 size=0.13,0.62,1.23 parent=assembly
+cuboid fin material=deep center=0,3.05,-0.3 size=0.46,2.08,1.71 pivot=0,3.05,-0.3 rotation_deg=345,0,0 parent=assembly
+cuboid flipper_l material=blue center=-2.04,0.72,1.38 size=2.2,0.4,1.45 pivot=-2.04,0.72,1.38 rotation_deg=0,24,340 parent=flipper_left
+cuboid flipper_r material=blue center=2.04,0.72,1.38 size=2.2,0.4,1.45 pivot=2.04,0.72,1.38 rotation_deg=0,336,20 parent=flipper_right
+cuboid tail_stem material=ink center=0,1.28,-3.68 size=1.33,1.06,2.17 parent=tail_root
+cuboid tail_l material=deep center=-1.08,1.19,-4.82 size=2.1,0.46,1.8 pivot=-1.08,1.19,-4.82 rotation_deg=0,333,0 parent=fluke
+cuboid tail_r material=deep center=1.08,1.19,-4.82 size=2.1,0.46,1.8 pivot=1.08,1.19,-4.82 rotation_deg=0,27,0 parent=fluke
+group tail_root pivot=0,1.28,-2.65 parent=assembly
+group fluke pivot=0,1.19,-4.42 parent=tail_root
+group flipper_left pivot=-1.65,0.8,1.38 parent=assembly
+group flipper_right pivot=1.65,0.8,1.38 parent=assembly

@@ -24,4 +24,6 @@ The otter's head turn should carry the ears, eyes, muzzle, nose and lower jaw.
 Opening the jaw should move only the lower jaw. Check that it stays attached
 near its pivot and that the body and feet stay still.
 
-These fixtures are outside the frozen dataset until manual verification.
+The project owner verified both fixtures in Blockbench. The otter approval
+covers head and jaw motion, including the jaw attachment. Both fixtures are
+in [rigging v3](../../../docs/dataset.md#leo-rigging-v3).

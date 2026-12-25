@@ -129,3 +129,23 @@ Every release checksum passed. The loader verified all four DSL targets,
 which ranged from 1,052 to 1,302 input tokens. The drawbridge and marsh heron
 families remain held out. The manifest SHA-256 is
 `17d5c405eed87b354f03eac53c1968a5d33ec68bee08b3f005aa3a325f0ddbe4`.
+
+## Leo rigging v3
+
+Leo froze six approved rigs at
+`~/.local/share/bbgen/m2-smoke-2026-12-25/releases/rigging-v3`.
+Tool Chest adds a rear-hinged lid with attached straps and latch. River Otter
+adds a head joint with a nested lower jaw. The otter approval is scoped to the
+head and jaw, including the attachment at the jaw pivot. Its body, feet and
+tail serve as fixed geometry in this target. The release contains three
+articulated objects and three creature rigs, with the drawbridge and marsh
+heron families still held out.
+
+All release checksums passed. The loader verified all six DSL targets at
+934–1,302 input tokens. The manifest SHA-256 is
+`488e4c84bea8957ce78eea847e5a0268b8a80b18b0aaaf12cd280d633c1c3ac1`.
+
+The next [six-rig review batch](../examples/rigs/fourth/README.md) covers a
+rotor, paired gate hinges, a crank, and three creatures with multiple moving
+groups. These fixtures passed automated validation and pose round-tripping
+and await manual approval before inclusion in a frozen release.

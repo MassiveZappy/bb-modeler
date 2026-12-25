@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "source_commit": "5478644",
+  "fixture_manifest_sha256": "10ef2c19136f8971a4b29b805cd695d6ecc20702e737240e42b23cfc844f9ccd",
+  "reviews": [
+    {
+      "asset_id": "tool_chest",
+      "category": "props_tools",
+      "prompt": "Build a wooden tool chest with an exposed interior tray. Rig the lid around its rear hinge, with both straps and latch attached to the lid. Keep the chest and tray fixed.",
+      "source_sha256": "d0fd567cfcd04a6e2fdf840845765b7a3390ea75b3f17167e434aeb46c3cad21",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "The lid, straps and latch moved as expected.",
+      "reviewed_joints": [
+        "lid_hinge"
+      ]
+    },
+    {
+      "asset_id": "river_otter",
+      "category": "creatures",
+      "prompt": "Build a cuboid river otter with a turning head and a nested lower jaw that opens independently. Both eyes, ears, muzzle and nose should move with the head. Keep the body, feet and tail rigid.",
+      "source_sha256": "1968541fd4da2bfd4b2237b0bd1bef679e723f541fd9c329b97d789c08636e36",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "The head and jaw moved as expected and the jaw stayed attached. Approval covers head and jaw articulation.",
+      "reviewed_joints": [
+        "neck",
+        "jaw"
+      ]
+    }
+  ]
+}

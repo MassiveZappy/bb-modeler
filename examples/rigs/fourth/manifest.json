@@ -1,0 +1,162 @@
+{
+  "scenes": [
+    {
+      "name": "salt_windmill",
+      "family": "seed_salt_windmill",
+      "task_kind": "articulated_object",
+      "camera": [
+        1.1,
+        0.65,
+        1.7
+      ],
+      "joints": {
+        "rotor": {
+          "axis": "Z",
+          "rest": 18,
+          "pose": 58
+        }
+      },
+      "review_check": "The hub and four sails rotate as one. The tower, roof and plinth stay fixed."
+    },
+    {
+      "name": "orchard_gatehouse",
+      "family": "seed_orchard_gatehouse",
+      "task_kind": "articulated_object",
+      "camera": [
+        1.2,
+        0.62,
+        2
+      ],
+      "joints": {
+        "leaf_left": {
+          "axis": "Y",
+          "rest": 0,
+          "pose": -48
+        },
+        "leaf_right": {
+          "axis": "Y",
+          "rest": 0,
+          "pose": 34
+        }
+      },
+      "review_check": "Each gate leaf and strap swings independently from its own post. The tower and roof stay fixed."
+    },
+    {
+      "name": "bench_vise",
+      "family": "seed_bench_vise",
+      "task_kind": "articulated_object",
+      "camera": [
+        1.5,
+        0.7,
+        1.25
+      ],
+      "joints": {
+        "crank": {
+          "axis": "X",
+          "rest": 0,
+          "pose": 65
+        }
+      },
+      "review_check": "The screw, handle and end knobs rotate around the screw axis. Both jaws stay fixed in this crank-only proof."
+    },
+    {
+      "name": "coastal_orca",
+      "family": "seed_coastal_orca",
+      "task_kind": "creature_rig",
+      "camera": [
+        -1.7,
+        0.8,
+        -0.55
+      ],
+      "joints": {
+        "tail_root": {
+          "axis": "X",
+          "rest": 0,
+          "pose": 18
+        },
+        "fluke": {
+          "axis": "X",
+          "rest": 0,
+          "pose": -25
+        },
+        "flipper_left": {
+          "axis": "Z",
+          "rest": 0,
+          "pose": -18
+        },
+        "flipper_right": {
+          "axis": "Z",
+          "rest": 0,
+          "pose": 18
+        }
+      },
+      "review_check": "The tail root carries the stem and fluke. The fluke bends independently and both flippers move at their roots. The torso stays fixed."
+    },
+    {
+      "name": "reef_seahorse",
+      "family": "seed_reef_seahorse",
+      "task_kind": "creature_rig",
+      "camera": [
+        1.7,
+        0.5,
+        -0.4
+      ],
+      "joints": {
+        "tail_base": {
+          "axis": "X",
+          "rest": 0,
+          "pose": 12
+        },
+        "tail_curl": {
+          "axis": "X",
+          "rest": 0,
+          "pose": -20
+        },
+        "tail_tip": {
+          "axis": "X",
+          "rest": 0,
+          "pose": 18
+        },
+        "dorsal_fin": {
+          "axis": "Y",
+          "rest": 0,
+          "pose": 32
+        }
+      },
+      "review_check": "Each tail joint carries its descendants and the fin pivots independently. Check each tail junction stays attached."
+    },
+    {
+      "name": "reed_frog",
+      "family": "seed_reed_frog",
+      "task_kind": "creature_rig",
+      "camera": [
+        -1.3,
+        0.75,
+        1.6
+      ],
+      "joints": {
+        "hip_l": {
+          "axis": "X",
+          "rest": 0,
+          "pose": -12
+        },
+        "ankle_l": {
+          "axis": "X",
+          "rest": 0,
+          "pose": 18
+        },
+        "hip_r": {
+          "axis": "X",
+          "rest": 0,
+          "pose": -8
+        },
+        "ankle_r": {
+          "axis": "X",
+          "rest": 0,
+          "pose": 12
+        }
+      },
+      "review_check": "Each hip lifts its own thigh and carries the lower leg. Each ankle moves the shin and toes together. Check leg attachment and the stationary torso."
+    }
+  ]
+}
