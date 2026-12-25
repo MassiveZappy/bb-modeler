@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source_commit": "276d0b1",
+  "fixture_manifest_sha256": "479c39b73c69c6cd202158dc1679eb4a45b12ce55f2b42c7bda525d4f3fb60cc",
+  "reviews": [
+    {
+      "asset_id": "tea_kettle",
+      "category": "props_tools",
+      "prompt": "Make the kettle lid and knob lift around a rear hinge. The kettle body, handle and spout stay fixed.",
+      "source_sha256": "f093a44c6b1c3ac8d1103a3b5afd99d4eed823df0dbd11116c72c2258b8e3619",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench visual and motion verification",
+      "model_quality": "pass",
+      "motion": "pass",
+      "reviewed_joints": [
+        "lid_hinge"
+      ],
+      "summary": "The model looked good and the hinge moved as expected. Approved as a simple rigid-motion example; the owner flagged the hinge design as a weak example of a real hinge."
+    },
+    {
+      "asset_id": "harbor_ferry",
+      "category": "mechanical_vehicles",
+      "prompt": "Make the ferry wheelhouse roof and both attached stacks lift to give access to the cabin. The hull, deck, cabin and windows stay fixed.",
+      "source_sha256": "17b65b1ddb93c94ac185dd1a9e87e2c040b5e5d75c295cd9927af44627bb347e",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench visual and motion verification",
+      "model_quality": "pass",
+      "motion": "pass",
+      "reviewed_joints": [
+        "wheelhouse_hinge"
+      ],
+      "summary": "The model looked good and the hinge moved as expected. Approved as a simple rigid-motion example; the owner flagged the hinge design as a weak example of a real hinge."
+    }
+  ]
+}

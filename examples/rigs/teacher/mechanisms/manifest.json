@@ -1,0 +1,208 @@
+{
+  "scenes": [
+    {
+      "name": "drafting_lamp",
+      "family": "rig_drafting_lamp",
+      "task_kind": "articulated_object",
+      "source_seed": "../rigs/teacher/mechanisms/drafting_lamp.scene",
+      "prompt": "Rig a drafting lamp with three visible pin joints so its reach and light direction can be adjusted independently.",
+      "camera": [
+        0.65,
+        0.52,
+        1.6
+      ],
+      "joints": {
+        "shoulder": {
+          "axis": "Z",
+          "rest": 0,
+          "pose": 24
+        },
+        "elbow": {
+          "axis": "Z",
+          "rest": 0,
+          "pose": -34
+        },
+        "shade_tilt": {
+          "axis": "Z",
+          "rest": 0,
+          "pose": -23
+        }
+      },
+      "moves": {
+        "shoulder": [
+          "diffuser",
+          "elbow_collar",
+          "elbow_pin",
+          "head_pin",
+          "lower_link",
+          "lower_stripe",
+          "shade_collar",
+          "shade_end",
+          "shade_side_l",
+          "shade_side_r",
+          "shade_top",
+          "upper_link",
+          "upper_stripe"
+        ],
+        "elbow": [
+          "diffuser",
+          "head_pin",
+          "shade_collar",
+          "shade_end",
+          "shade_side_l",
+          "shade_side_r",
+          "shade_top",
+          "upper_link",
+          "upper_stripe"
+        ],
+        "shade_tilt": [
+          "diffuser",
+          "shade_collar",
+          "shade_end",
+          "shade_side_l",
+          "shade_side_r",
+          "shade_top"
+        ]
+      },
+      "parents": {
+        "shoulder": "assembly",
+        "elbow": "shoulder",
+        "shade_tilt": "elbow",
+        "lower_link": "shoulder",
+        "lower_stripe": "shoulder",
+        "elbow_pin": "shoulder",
+        "elbow_collar": "shoulder",
+        "upper_link": "elbow",
+        "upper_stripe": "elbow",
+        "head_pin": "elbow",
+        "shade_collar": "shade_tilt",
+        "shade_top": "shade_tilt",
+        "shade_end": "shade_tilt",
+        "shade_side_l": "shade_tilt",
+        "shade_side_r": "shade_tilt",
+        "diffuser": "shade_tilt"
+      },
+      "fixed": [
+        "foot",
+        "base",
+        "yoke_l",
+        "yoke_r",
+        "shoulder_pin"
+      ],
+      "contacts": [
+        [
+          "lower_link",
+          "shoulder_pin"
+        ],
+        [
+          "lower_link",
+          "elbow_pin"
+        ],
+        [
+          "upper_link",
+          "elbow_pin"
+        ],
+        [
+          "upper_link",
+          "head_pin"
+        ],
+        [
+          "shade_collar",
+          "head_pin"
+        ]
+      ],
+      "generation_guidance": "Add exactly these groups in the common source coordinate frame: group shoulder parent=assembly pivot=0,1.13,0. group elbow parent=shoulder pivot=1.66,3.3,0. group shade_tilt parent=elbow pivot=3.64,4.24,0. Change parent= only for the listed moving nodes. Preserve the source rest geometry.",
+      "review_check": "The three hinge pins stay connected through the pose. The elbow moves the upper arm and head. The head tilt redirects the diffuser without moving the arm."
+    },
+    {
+      "name": "dial_caliper",
+      "family": "rig_dial_caliper",
+      "task_kind": "articulated_object",
+      "source_seed": "../rigs/teacher/mechanisms/dial_caliper.scene",
+      "prompt": "Rig a dial caliper whose moving jaw slides along the fixed measuring beam and whose indicator can turn on the dial.",
+      "camera": [
+        0.6,
+        0.7,
+        1.8
+      ],
+      "joints": {
+        "slider": {
+          "axis": "X",
+          "rest": 0,
+          "pose": -2.2,
+          "channel": "translation"
+        },
+        "needle": {
+          "axis": "Z",
+          "rest": 0,
+          "pose": 67
+        }
+      },
+      "moves": {
+        "slider": [
+          "cursor_bottom",
+          "cursor_face",
+          "cursor_top",
+          "dial_axle",
+          "dial_face",
+          "dial_pointer",
+          "dial_rim",
+          "dial_tick_bottom",
+          "dial_tick_left",
+          "dial_tick_right",
+          "dial_tick_top",
+          "moving_inner_tip",
+          "moving_jaw_tip",
+          "moving_pillar"
+        ],
+        "needle": [
+          "dial_pointer"
+        ]
+      },
+      "parents": {
+        "slider": "assembly",
+        "needle": "slider",
+        "cursor_top": "slider",
+        "cursor_bottom": "slider",
+        "cursor_face": "slider",
+        "moving_pillar": "slider",
+        "moving_jaw_tip": "slider",
+        "moving_inner_tip": "slider",
+        "dial_rim": "slider",
+        "dial_face": "slider",
+        "dial_axle": "slider",
+        "dial_tick_top": "slider",
+        "dial_tick_left": "slider",
+        "dial_tick_right": "slider",
+        "dial_tick_bottom": "slider",
+        "dial_pointer": "needle"
+      },
+      "fixed": [
+        "beam",
+        "beam_strip",
+        "fixed_pillar",
+        "fixed_jaw_tip",
+        "fixed_inner_tip",
+        "end_stop",
+        "scale_05"
+      ],
+      "contacts": [
+        [
+          "cursor_bottom",
+          "beam"
+        ],
+        [
+          "moving_pillar",
+          "moving_jaw_tip"
+        ],
+        [
+          "dial_pointer",
+          "dial_axle"
+        ]
+      ],
+      "generation_guidance": "Add exactly these groups in the common source coordinate frame: group slider parent=assembly pivot=0,0,0. group needle parent=slider pivot=0.95,1.42,0.8. Change parent= only for the listed moving nodes. Preserve the source rest geometry.",
+      "review_check": "The moving jaw and dial travel with the slider. The scale and fixed jaw stay in place. The needle turns on its axle independently. The controls do not mechanically drive one another.",
+      "edit_only": true
+    }
+  ]
+}

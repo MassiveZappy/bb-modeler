@@ -1,0 +1,28 @@
+scene 0.1
+material enamel #628680
+material edge #415754
+material steel #A7AD9E
+material brass #BE935B
+material dark #303B39
+material glow #FFE3A7
+group assembly
+cuboid foot material=dark center=0,0.13,0 size=3.4,0.26,2.75 parent=assembly
+cuboid base material=enamel center=0,0.36,0 size=3.2,0.25,2.55 parent=assembly
+cuboid trim material=steel center=0,0.51,0 size=2.72,0.09,2.1 parent=assembly
+cuboid switch material=brass center=-0.9,0.63,0.62 size=0.22,0.15,0.3 parent=assembly
+cuboid yoke_l material=enamel center=0,0.86,-0.37 size=0.9,0.69,0.23 parent=assembly
+cuboid yoke_r material=enamel center=0,0.86,0.37 size=0.9,0.69,0.23 parent=assembly
+cuboid shoulder_pin material=brass center=0,1.13,0 size=0.34,0.34,1.08 parent=assembly
+cuboid lower_link material=enamel center=0.83,2.215,0 size=0.51,2.69,0.42 parent=assembly pivot=0.83,2.215,0 rotation_deg=0,0,323
+cuboid lower_stripe material=edge center=0.86,2.24,0.23 size=0.17,2.15,0.06 parent=assembly pivot=0.86,2.24,0.23 rotation_deg=0,0,323
+cuboid elbow_pin material=brass center=1.66,3.3,0 size=0.42,0.42,0.84 parent=assembly
+cuboid elbow_collar material=edge center=1.66,3.3,0 size=0.61,0.58,0.65 parent=assembly
+cuboid upper_link material=enamel center=2.65,3.77,0 size=0.46,2.2,0.38 parent=assembly pivot=2.65,3.77,0 rotation_deg=0,0,295
+cuboid upper_stripe material=edge center=2.65,3.77,0.21 size=0.14,1.78,0.06 parent=assembly pivot=2.65,3.77,0.21 rotation_deg=0,0,295
+cuboid head_pin material=brass center=3.64,4.24,0 size=0.32,0.32,0.63 parent=assembly
+cuboid shade_collar material=edge center=3.79,4.24,0 size=0.42,0.43,0.61 parent=assembly
+cuboid shade_top material=enamel center=4.46,4.31,0 size=1.41,0.2,1.64 parent=assembly
+cuboid shade_end material=edge center=5.14,4.15,0 size=0.17,0.36,1.63 parent=assembly
+cuboid shade_side_l material=enamel center=4.43,4.15,-0.74 size=1.42,0.36,0.16 parent=assembly
+cuboid shade_side_r material=enamel center=4.43,4.15,0.74 size=1.42,0.36,0.16 parent=assembly
+cuboid diffuser material=glow center=4.52,4.045,0 size=1.15,0.11,1.26 parent=assembly

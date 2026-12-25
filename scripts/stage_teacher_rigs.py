@@ -99,8 +99,15 @@ def preflight(case, record):
     if "source_seed" in case:
         check_rest_preserved(parse_scene(source_seed(case)), scene)
     check_motion(scene, case)
-    for state in ("rest", "pose"):
-        tested = pose_scene(scene, case["joints"], state)
+    for fraction in (0, 0.25, 0.5, 0.75, 1):
+        controls = {
+            name: {
+                **joint,
+                "pose": joint["rest"] + fraction * (joint["pose"] - joint["rest"]),
+            }
+            for name, joint in case["joints"].items()
+        }
+        tested = pose_scene(scene, controls, "pose")
         bounds = {item.node.id: item.bounds() for item in compile_transforms(tested)}
         for left, right in case.get("contacts", []):
             if not bounds.get(left) or not bounds.get(right):
@@ -111,7 +118,7 @@ def preflight(case, record):
                 for a0, a1, b0, b1 in zip(a_min, a_max, b_min, b_max, strict=True)
             ):
                 raise ValueError(
-                    f"{left} and {right} visibly separate in the {state} pose."
+                    f"{left} and {right} have a gap at {fraction:.0%} of the combined pose."
                 )
 
 
@@ -134,8 +141,36 @@ def save_candidate(output, case, record):
     case["provenance"] = {
         "kind": "teacher_generated",
         "model": record["model"],
-        "method": "rig_existing_dsl" if "source_seed" in case else "text_to_dsl",
+        "method": record.get(
+            "method", "rig_existing_dsl" if "source_seed" in case else "text_to_dsl"
+        ),
     }
+
+
+def apply_rig_edits(case, content):
+    groups, parents = [], {}
+    for line in content.strip().splitlines():
+        fields = line.split()
+        if len(fields) in (3, 4) and fields[0] == "group":
+            groups.append(line)
+        elif len(fields) == 3 and fields[0] == "parent" and fields[1] not in parents:
+            parents[fields[1]] = fields[2]
+        else:
+            raise ValueError("Use only new group records or parent CHILD GROUP edits.")
+    source = source_seed(case)
+    scene = parse_scene(source)
+    existing = {node.id: node for node in scene.nodes}
+    if set(parents) - existing.keys():
+        raise ValueError("Parent edits must name existing source nodes.")
+    lines = []
+    for line in source.splitlines():
+        fields = line.split()
+        if len(fields) > 1 and fields[1] in parents and fields[0] != "material":
+            fields = [field for field in fields if not field.startswith("parent=")]
+            fields.append(f"parent={parents[fields[1]]}")
+            line = " ".join(fields)
+        lines.append(line)
+    return "\n".join([*lines, *groups]) + "\n"
 
 
 def generate(client, case, system, output):
@@ -157,6 +192,14 @@ def generate(client, case, system, output):
             + source_seed(case)
         )
     request = prompt
+    if case.get("edit_only"):
+        system = (
+            "Edit the provided Blockbench scene. Output only new DSL group records and "
+            "parent CHILD GROUP lines for existing shapes. No fences, full scene, or prose."
+            " Set nested group parents in their group records."
+        )
+        prompt += "\nReturn only group records and parent CHILD GROUP edits."
+        request = prompt
     attempts = []
     for _ in range(2):
         answer = client.generate(system, request, max_tokens=1800)
@@ -164,6 +207,10 @@ def generate(client, case, system, output):
         record["request"] = request
         attempts.append(record)
         try:
+            if case.get("edit_only") and record["finish_reason"] == "stop":
+                record["edits"] = record["content"]
+                record["content"] = apply_rig_edits(case, record["edits"])
+                record["method"] = "rig_edit_records"
             preflight(case, record)
         except ValueError as error:
             record["error"] = str(error)

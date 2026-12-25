@@ -1,0 +1,89 @@
+{
+  "scenes": [
+    {
+      "name": "tea_kettle",
+      "family": "seed_tea_kettle",
+      "task_kind": "articulated_object",
+      "source_seed": "../rigs/teacher/geometry/tea_kettle.scene",
+      "prompt": "Make the kettle lid and knob lift around a rear hinge. The kettle body, handle and spout stay fixed.",
+      "camera": [
+        1.35,
+        0.9,
+        1.25
+      ],
+      "joints": {
+        "lid_hinge": {
+          "axis": "X",
+          "rest": 0,
+          "pose": -48
+        }
+      },
+      "moves": {
+        "lid_hinge": [
+          "lid",
+          "knob"
+        ]
+      },
+      "parents": {
+        "lid": "lid_hinge",
+        "knob": "lid_hinge"
+      },
+      "fixed": [
+        "pot",
+        "foot",
+        "spout",
+        "handle_back"
+      ],
+      "generation_guidance": "Add group lid_hinge parent=assembly pivot=0,3.85,-1.65 without translation or rest rotation. Change only the parent= fields of the listed moving parts. Preserve every other DSL record, dimension, color, primitive ID, and rest pose.",
+      "review_check": "Make the kettle lid and knob lift around a rear hinge. The kettle body, handle and spout stay fixed. Check the exposed interior and whether the raised part appears attached at the hinge.",
+      "provenance": {
+        "kind": "teacher_generated",
+        "model": "Qwen4-35B-A3B-oQ6e-mtp",
+        "method": "rig_existing_dsl"
+      }
+    },
+    {
+      "name": "harbor_ferry",
+      "family": "seed_harbor_ferry",
+      "task_kind": "articulated_object",
+      "source_seed": "../rigs/teacher/geometry/harbor_ferry.scene",
+      "prompt": "Make the ferry wheelhouse roof and both attached stacks lift to give access to the cabin. The hull, deck, cabin and windows stay fixed.",
+      "camera": [
+        1.3,
+        0.75,
+        1.55
+      ],
+      "joints": {
+        "wheelhouse_hinge": {
+          "axis": "X",
+          "rest": 0,
+          "pose": -35
+        }
+      },
+      "moves": {
+        "wheelhouse_hinge": [
+          "pilothouse",
+          "stacks_a",
+          "stacks_b"
+        ]
+      },
+      "parents": {
+        "pilothouse": "wheelhouse_hinge",
+        "stacks_a": "wheelhouse_hinge",
+        "stacks_b": "wheelhouse_hinge"
+      },
+      "fixed": [
+        "hull",
+        "deck",
+        "cabin"
+      ],
+      "generation_guidance": "Add group wheelhouse_hinge parent=assembly pivot=0,4.2,-3.14 without translation or rest rotation. Change only the parent= fields of the listed moving parts. Preserve every other DSL record, dimension, color, primitive ID, and rest pose.",
+      "review_check": "Make the ferry wheelhouse roof and both attached stacks lift to give access to the cabin. The hull, deck, cabin and windows stay fixed. Check the exposed interior and whether the raised part appears attached at the hinge.",
+      "provenance": {
+        "kind": "teacher_generated",
+        "model": "Qwen4-35B-A3B-oQ6e-mtp",
+        "method": "rig_existing_dsl"
+      }
+    }
+  ]
+}

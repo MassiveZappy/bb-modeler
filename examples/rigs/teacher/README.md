@@ -16,7 +16,7 @@ uv run --locked python scripts/stage_teacher_rigs.py --output .local/rig-teacher
 The script preserves teacher responses and request settings. It checks
 the DSL, required direct parents, individual joint motion, stationary
 geometry, and named contacts where specified. Contact checks compare
-bounding boxes in the rest and combined pose. That can detect separated
+bounding boxes at five samples from rest to the combined pose. That can detect separated
 parts and does not establish that two pieces touch exactly. Compilable
 candidates are exported and rendered for visual inspection. Only a
 saved human approval qualifies a candidate for a release.

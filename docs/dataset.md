@@ -184,3 +184,18 @@ All release checksums passed. All sixteen DSL targets tokenized at
 934–1,510 input tokens. The drawbridge and marsh heron remain held out.
 The manifest SHA-256 is
 `27aa3516b6f8af4508d1d2c47d13bf808a29f28881c59b720b849ac92ad5ec68`.
+
+## Leo rigging v6
+
+Leo froze 18 examples at
+`~/.local/share/bbgen/m2-smoke-2026-12-25/releases/rigging-v6`.
+The Tea Kettle and Harbor Ferry are the first teacher-rigged examples in
+this dataset. Codex authored their source geometry, and the teacher added
+the joint hierarchy. The owner passed each model's appearance and tested
+motion while flagging both as weak examples of real hinge design. They are
+included as simple rigid-motion examples. The four rejected end-to-end
+teacher models remain outside training.
+
+All checksums passed and all 18 DSL targets tokenized at 934–1,510 input
+tokens. The manifest SHA-256 is
+`b381914762634ed003b89d811c1055f9576edf9e879a491f117ad4b82046347b`.

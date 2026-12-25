@@ -1,0 +1,46 @@
+scene 0.1
+material steel #B4C0BA
+material dark #3D4C50
+material pale #ECE4C7
+material mark #2F403F
+material copper #B6654C
+group assembly
+cuboid beam material=steel center=0.1,1.24,0 size=8.8,0.48,0.42 parent=assembly
+cuboid beam_strip material=dark center=0.7,1.24,0.22 size=7.25,0.3,0.05 parent=assembly
+cuboid end_stop material=dark center=4.38,1.24,0 size=0.23,0.66,0.66 parent=assembly
+cuboid fixed_pillar material=steel center=-4.05,1.1,0 size=0.49,1.55,0.53 parent=assembly
+cuboid fixed_jaw_tip material=steel center=-3.71,0.38,0 size=1.06,0.24,0.42 parent=assembly
+cuboid fixed_inner_tip material=steel center=-3.96,1.77,0 size=0.36,0.31,0.38 parent=assembly
+cuboid cursor_top material=dark center=0.7,1.62,0 size=1.65,0.37,0.73 parent=assembly
+cuboid cursor_bottom material=dark center=0.7,0.96,0 size=1.65,0.25,0.73 parent=assembly
+cuboid cursor_face material=steel center=0.7,1.3,0.39 size=1.65,0.72,0.17 parent=assembly
+cuboid moving_pillar material=steel center=0.16,0.91,0 size=0.48,1.24,0.55 parent=assembly
+cuboid moving_jaw_tip material=steel center=-0.19,0.38,0 size=1.06,0.24,0.42 parent=assembly
+cuboid moving_inner_tip material=steel center=0.16,1.77,0 size=0.37,0.34,0.38 parent=assembly
+cuboid dial_rim material=dark center=0.95,1.42,0.57 size=1.13,1.13,0.23 parent=assembly
+cuboid dial_face material=pale center=0.95,1.42,0.71 size=0.96,0.96,0.08 parent=assembly
+cuboid dial_axle material=copper center=0.95,1.42,0.79 size=0.14,0.14,0.11 parent=assembly
+cuboid dial_pointer material=copper center=0.95,1.64,0.8 size=0.075,0.43,0.095 parent=assembly
+cuboid dial_tick_top material=mark center=0.95,1.81,0.77 size=0.06,0.11,0.035 parent=assembly
+cuboid dial_tick_left material=mark center=0.55,1.42,0.77 size=0.11,0.06,0.035 parent=assembly
+cuboid dial_tick_right material=mark center=1.35,1.42,0.77 size=0.11,0.06,0.035 parent=assembly
+cuboid dial_tick_bottom material=mark center=0.95,1.03,0.77 size=0.06,0.11,0.035 parent=assembly
+cuboid scale_00 material=pale center=-3.250,1.28,0.26 size=0.045,0.19,0.03 parent=assembly
+cuboid scale_01 material=pale center=-2.855,1.28,0.26 size=0.045,0.105,0.03 parent=assembly
+cuboid scale_02 material=pale center=-2.460,1.28,0.26 size=0.045,0.105,0.03 parent=assembly
+cuboid scale_03 material=pale center=-2.065,1.28,0.26 size=0.045,0.105,0.03 parent=assembly
+cuboid scale_04 material=pale center=-1.670,1.28,0.26 size=0.045,0.105,0.03 parent=assembly
+cuboid scale_05 material=pale center=-1.275,1.28,0.26 size=0.045,0.19,0.03 parent=assembly
+cuboid scale_06 material=pale center=-0.880,1.28,0.26 size=0.045,0.105,0.03 parent=assembly
+cuboid scale_07 material=pale center=-0.485,1.28,0.26 size=0.045,0.105,0.03 parent=assembly
+cuboid scale_08 material=pale center=-0.090,1.28,0.26 size=0.045,0.105,0.03 parent=assembly
+cuboid scale_09 material=pale center=0.305,1.28,0.26 size=0.045,0.105,0.03 parent=assembly
+cuboid scale_10 material=pale center=0.700,1.28,0.26 size=0.045,0.19,0.03 parent=assembly
+cuboid scale_11 material=pale center=1.095,1.28,0.26 size=0.045,0.105,0.03 parent=assembly
+cuboid scale_12 material=pale center=1.490,1.28,0.26 size=0.045,0.105,0.03 parent=assembly
+cuboid scale_13 material=pale center=1.885,1.28,0.26 size=0.045,0.105,0.03 parent=assembly
+cuboid scale_14 material=pale center=2.280,1.28,0.26 size=0.045,0.105,0.03 parent=assembly
+cuboid scale_15 material=pale center=2.675,1.28,0.26 size=0.045,0.19,0.03 parent=assembly
+cuboid scale_16 material=pale center=3.070,1.28,0.26 size=0.045,0.105,0.03 parent=assembly
+cuboid scale_17 material=pale center=3.465,1.28,0.26 size=0.045,0.105,0.03 parent=assembly
+cuboid scale_18 material=pale center=3.860,1.28,0.26 size=0.045,0.105,0.03 parent=assembly

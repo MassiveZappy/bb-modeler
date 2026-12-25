@@ -1,0 +1,26 @@
+scene 0.1
+material mint #4A9B89
+material deep #287867
+material cream #F1DCA9
+material brass #B58748
+material handle #283C43
+group assembly
+cuboid foot material=deep center=0,0.4,0 size=5.7,0.8,4.9 parent=assembly
+cuboid pot material=mint center=0,1.65,0 size=6,1.98,5 parent=assembly
+cuboid wall_l material=mint center=-2.39,3.07,0 size=1.22,0.86,5 parent=assembly
+cuboid wall_r material=mint center=2.39,3.07,0 size=1.22,0.86,5 parent=assembly
+cuboid wall_front material=mint center=0,3.07,2.14 size=3.56,0.86,0.72 parent=assembly
+cuboid wall_back material=mint center=0,3.07,-2.14 size=3.56,0.86,0.72 parent=assembly
+cuboid rim_l material=deep center=-2.13,3.57,0 size=0.94,0.56,4.15 parent=assembly
+cuboid rim_r material=deep center=2.13,3.57,0 size=0.94,0.56,4.15 parent=assembly
+cuboid rim_front material=deep center=0,3.57,1.84 size=3.32,0.56,0.47 parent=assembly
+cuboid rim_back material=deep center=0,3.57,-1.84 size=3.32,0.56,0.47 parent=assembly
+cuboid inner_basin material=deep center=0,2.65,0 size=3.56,0.08,3.56 parent=assembly
+group lid_hinge parent=assembly pivot=0,3.85,-1.65
+cuboid lid material=cream center=0,4.05,0 size=3.8,0.45,3.5 parent=lid_hinge
+cuboid knob material=brass center=0,4.55,0 size=1,0.55,0.85 parent=lid_hinge
+cuboid spout_base material=brass center=2.9,2.2,0 size=1.3,1.4,1.25 parent=assembly
+cuboid spout material=brass center=4.2,2.75,0 size=2.55,0.85,0.85 pivot=4.2,2.75,0 rotation_deg=0,0,27 parent=assembly
+cuboid handle_low material=handle center=-3.4,1.35,0 size=1.15,0.55,0.68 parent=assembly
+cuboid handle_back material=handle center=-4.2,2.4,0 size=0.66,2.54,0.68 parent=assembly
+cuboid handle_high material=handle center=-3.4,3.65,0 size=1.15,0.55,0.68 parent=assembly
