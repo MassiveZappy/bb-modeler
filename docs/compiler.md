@@ -48,3 +48,20 @@ DEV verification used Blockbench 5.2.4 with two generated projects
   used `checker_colors={"coral": "yellow"}`. The South view showed the
   blue cube and the nested label with coral at top left and bottom
   right. The plane was culled from the initial rear viewpoint.
+
+## Blockbench import
+
+`bbgen_blockbench_bridge.import_bbmodel(project_text)` returns validated
+DSL v0.1 text for Generic Model 5.0 projects with rigid groups, cuboids,
+and single-face local XY quads. Project node names must be unique DSL IDs.
+All renderable faces use one embedded PNG atlas with pixel-aligned UVs.
+The importer reconstructs the v0.1 palette from opaque uniform face
+regions. Cuboids require the same color on all six faces.
+
+The round-trip contract preserves node IDs, hierarchy, shape dimensions,
+world geometry, world pivots, and solid colors. The importer rebases each
+node at the saved pivot and assigns palette IDs by color. The output DSL
+can therefore use different local centers, translations, and material
+IDs while preserving the editable scene. Unsupported data, including
+arbitrary meshes and nonuniform textures, raises
+`BlockbenchImportError`.
