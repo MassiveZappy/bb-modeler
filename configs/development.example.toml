@@ -1,0 +1,7 @@
+# Paths are relative to the checkout root. Keep generated state under .local/.
+# This example is a convention for future tools. There is no config loader yet.
+[paths]
+artifacts = ".local/artifacts"
+datasets = ".local/datasets"
+checkpoints = ".local/checkpoints"
+logs = ".local/logs"

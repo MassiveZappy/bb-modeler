@@ -1,0 +1,30 @@
+# Python
+/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+/configs/*.local.toml
+
+# Runtime data and model artifacts
+/.local/
+/data/
+/datasets/
+/checkpoints/
+/artifacts/
+/logs/
+*.gguf
+*.safetensors
+
+# OS files
+.DS_Store
