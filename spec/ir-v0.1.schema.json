@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blockbench AI canonical scene IR v0.1",
+  "type": "object",
+  "required": [
+    "version",
+    "materials",
+    "nodes"
+  ],
+  "properties": {
+    "version": {
+      "const": "0.1"
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/material"
+      },
+      "maxItems": 512
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/group"
+          },
+          {
+            "$ref": "#/$defs/plane"
+          },
+          {
+            "$ref": "#/$defs/cuboid"
+          }
+        ]
+      },
+      "maxItems": 4096
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}(?![\\s\\S])"
+    },
+    "nullableId": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "vector3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -1000000,
+        "maximum": 1000000
+      }
+    },
+    "rotation3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "exclusiveMaximum": 360
+      }
+    },
+    "size2": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": 1e-06,
+        "maximum": 1000000
+      }
+    },
+    "size3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 1e-06,
+        "maximum": 1000000
+      }
+    },
+    "material": {
+      "type": "object",
+      "required": [
+        "id",
+        "color"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-F]{6}$",
+          "minLength": 7,
+          "maxLength": 7
+        }
+      },
+      "additionalProperties": false
+    },
+    "group": {
+      "type": "object",
+      "required": [
+        "kind",
+        "id",
+        "parent",
+        "translation",
+        "pivot",
+        "rotation_deg"
+      ],
+      "properties": {
+        "kind": {
+          "const": "group"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "parent": {
+          "$ref": "#/$defs/nullableId"
+        },
+        "translation": {
+          "$ref": "#/$defs/vector3"
+        },
+        "pivot": {
+          "$ref": "#/$defs/vector3"
+        },
+        "rotation_deg": {
+          "$ref": "#/$defs/rotation3"
+        }
+      },
+      "additionalProperties": false
+    },
+    "plane": {
+      "type": "object",
+      "required": [
+        "kind",
+        "id",
+        "parent",
+        "translation",
+        "pivot",
+        "rotation_deg",
+        "center",
+        "size",
+        "material"
+      ],
+      "properties": {
+        "kind": {
+          "const": "plane"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "parent": {
+          "$ref": "#/$defs/nullableId"
+        },
+        "translation": {
+          "$ref": "#/$defs/vector3"
+        },
+        "pivot": {
+          "$ref": "#/$defs/vector3"
+        },
+        "rotation_deg": {
+          "$ref": "#/$defs/rotation3"
+        },
+        "center": {
+          "$ref": "#/$defs/vector3"
+        },
+        "size": {
+          "$ref": "#/$defs/size2"
+        },
+        "material": {
+          "$ref": "#/$defs/nullableId"
+        }
+      },
+      "additionalProperties": false
+    },
+    "cuboid": {
+      "type": "object",
+      "required": [
+        "kind",
+        "id",
+        "parent",
+        "translation",
+        "pivot",
+        "rotation_deg",
+        "center",
+        "size",
+        "material"
+      ],
+      "properties": {
+        "kind": {
+          "const": "cuboid"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "parent": {
+          "$ref": "#/$defs/nullableId"
+        },
+        "translation": {
+          "$ref": "#/$defs/vector3"
+        },
+        "pivot": {
+          "$ref": "#/$defs/vector3"
+        },
+        "rotation_deg": {
+          "$ref": "#/$defs/rotation3"
+        },
+        "center": {
+          "$ref": "#/$defs/vector3"
+        },
+        "size": {
+          "$ref": "#/$defs/size3"
+        },
+        "material": {
+          "$ref": "#/$defs/nullableId"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

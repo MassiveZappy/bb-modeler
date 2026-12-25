@@ -1,0 +1,29 @@
+// v0.1 line records. Grammar accepts a final record with or without a newline.
+start: _NL* header (_NL record?)*
+
+header: _WS? "scene" _WS VERSION _WS?
+?record: _WS? (material | group | cuboid | plane)
+material: "material" _WS ID _WS COLOR _WS?
+group: "group" _WS ID (_WS transform_field)* _WS?
+cuboid: "cuboid" _WS ID (_WS cuboid_field)* _WS?
+plane: "plane" _WS ID (_WS plane_field)* _WS?
+?cuboid_field: transform_field | material_field | center_field | size3_field
+?plane_field: transform_field | material_field | center_field | size2_field
+?transform_field: parent_field | translation_field | pivot_field | rotation_field
+parent_field: "parent=" ID
+material_field: "material=" ID
+translation_field: "translation=" vector3
+pivot_field: "pivot=" vector3
+rotation_field: "rotation_deg=" vector3
+center_field: "center=" vector3
+size3_field: "size=" vector3
+size2_field: "size=" vector2
+vector3: NUMBER "," NUMBER "," NUMBER
+vector2: NUMBER "," NUMBER
+
+VERSION: "0.1"
+ID: /[a-z][a-z0-9_]{0,63}/
+COLOR: /#[0-9a-fA-F]{6}/
+NUMBER: /-?(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?/
+_WS: /[ \t]+/
+_NL: /[ \t]*\r?\n/
