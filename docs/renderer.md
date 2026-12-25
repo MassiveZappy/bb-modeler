@@ -37,3 +37,25 @@ to 1% of pixels and a depth difference below 0.00005 on matching
 foreground pixels. DEV also runs the CPU-only orientation, occlusion,
 nearest-sampling, and perspective checks.
 [ModernGL context documentation](https://moderngl.readthedocs.io/en/stable/topics/context.html)
+
+## Batch render and diagnostics
+
+Pass one or more DSL files. The process writes a folder per unique input
+stem, with front, back, right, left, top, and three-quarter PNGs and
+`metadata.json`. Each image has a transparent background. Use
+`--untextured` for neutral material, `--silhouette` for an additional
+binary alpha mask, `--depth` for 16-bit normalized window depth, or
+`--perspective` for perspective views. Depth value 65535 marks the far
+plane and background. Per-view metadata identifies the camera and renderer.
+
+```sh
+uv run --locked python -m bbgen_renderer \
+  --output .local/renders --size 192 --silhouette --depth \
+  tests/fixtures/dsl-v0.1/hinge.scene tests/fixtures/dsl-v0.1/atlas-checker.scene
+```
+
+The CLI reports each source in JSON on stdout. It keeps processing after
+an input fails and returns a nonzero exit code for partial failure. A
+source is published only after every view succeeds. Use a new output
+directory to rerender a batch with the same filenames. The CLI accepts
+up to 100 input paths and square sizes from 1 to 1,024.
