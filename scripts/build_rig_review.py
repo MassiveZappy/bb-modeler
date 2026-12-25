@@ -47,10 +47,11 @@ figure {margin: 0;} img {display: block; width: 100%; background: #e4ebee;}
 a {color: #154d78;} figcaption {padding: 8px 0;}
 </style></head><body>
 <h1>Blockbench rig review</h1>
-<p>Open each rest project in Edit mode. Select the named groups in the Outliner
-and apply the listed rotations or moves. Compare the result with the posed
-reference. Report pass or fail by asset and name any joint that detaches,
-clips, or carries the wrong part.</p>
+<p>Check the rest model first. Report visual quality and motion separately.
+For visual quality, check the silhouette, proportions, and required parts.
+Then open the rest project in Edit mode, select the named groups in the
+Outliner, and apply the listed rotations or moves. Name any joint that
+detaches, clips, or carries the wrong part.</p>
 """
         + "\n".join(cards)
         + "\n</body></html>\n"

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "reviews": [
+    {
+      "asset_id": "orrery",
+      "family": "teacher_rig_orrery",
+      "source_sha256": "c161cd364a2916b42ed4dae7d690fc26560adc588586276befd8063ce1008fdb",
+      "reviewer": "project owner",
+      "method": "manual Blockbench review",
+      "motion": "pass",
+      "model_quality": "fail",
+      "release_decision": "reject",
+      "reason": "The rig moves as expected. The model quality is below the project owner\u2019s acceptance bar."
+    },
+    {
+      "asset_id": "sliding_shutter",
+      "family": "teacher_rig_sliding_shutter",
+      "source_sha256": "e6f84b4cde0db8ff6c8ed3c43ffe270090b821d02c50293618cfc417ca3e9dd6",
+      "reviewer": "project owner",
+      "method": "manual Blockbench review",
+      "motion": "pass",
+      "model_quality": "fail",
+      "release_decision": "reject",
+      "reason": "The rig moves as expected. The model quality is below the project owner\u2019s acceptance bar."
+    },
+    {
+      "asset_id": "sand_gecko",
+      "family": "teacher_rig_sand_gecko",
+      "source_sha256": "4daf0c0e7d8524e64d35cacc097bbeb79cba5e24becf701faa5262da9964c260",
+      "reviewer": "project owner",
+      "method": "manual Blockbench review",
+      "motion": "pass",
+      "model_quality": "fail",
+      "release_decision": "reject",
+      "reason": "The rig moves as expected. The model quality is below the project owner\u2019s acceptance bar."
+    },
+    {
+      "asset_id": "sunfish",
+      "family": "teacher_rig_sunfish",
+      "source_sha256": "7bf20d2767898412d054c38e66f2bb60d26bbb18dbce65464cd4c3c45b125b73",
+      "reviewer": "project owner",
+      "method": "manual Blockbench review",
+      "motion": "pass",
+      "model_quality": "fail",
+      "release_decision": "reject",
+      "reason": "The rig moves as expected. The model quality is below the project owner\u2019s acceptance bar."
+    }
+  ]
+}

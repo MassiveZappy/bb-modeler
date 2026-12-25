@@ -3,6 +3,7 @@
 import argparse
 import json
 from dataclasses import asdict
+from math import isclose
 from pathlib import Path
 
 from bbgen_compiler import Cuboid, Group, parse_scene
@@ -52,6 +53,42 @@ def check_motion(scene, case):
                 raise ValueError(f"Incorrect response of {part} to posing {name}.")
 
 
+def check_rest_preserved(source, scene):
+    before = {
+        item.node.id: item
+        for item in compile_transforms(source)
+        if item.world_corners()
+    }
+    after = {
+        item.node.id: item for item in compile_transforms(scene) if item.world_corners()
+    }
+    source_palette = {entry.id: entry.color for entry in source.materials}
+    target_palette = {entry.id: entry.color for entry in scene.materials}
+    if source_palette != target_palette or before.keys() != after.keys():
+        raise ValueError(
+            "The rig must preserve the source palette and every primitive ID."
+        )
+    for name, original in before.items():
+        edited = after[name]
+        if (
+            original.node.kind != edited.node.kind
+            or original.node.material != edited.node.material
+            or original.node.size != edited.node.size
+            or any(
+                not isclose(a, b, abs_tol=1e-7)
+                for left, right in zip(
+                    original.world_corners(), edited.world_corners(), strict=True
+                )
+                for a, b in zip(left, right, strict=True)
+            )
+        ):
+            raise ValueError(f"The rig changes source geometry or material for {name}.")
+
+
+def source_seed(case):
+    return (ROOT / "examples/seeds" / case["source_seed"]).read_text()
+
+
 def preflight(case, record):
     if record["finish_reason"] != "stop":
         raise ValueError("Return a shorter complete scene within the token budget.")
@@ -59,6 +96,8 @@ def preflight(case, record):
     report = validate_scene(scene)
     if not report.valid:
         raise ValueError("; ".join(issue.message for issue in report.errors))
+    if "source_seed" in case:
+        check_rest_preserved(parse_scene(source_seed(case)), scene)
     check_motion(scene, case)
     for state in ("rest", "pose"):
         tested = pose_scene(scene, case["joints"], state)
@@ -95,7 +134,7 @@ def save_candidate(output, case, record):
     case["provenance"] = {
         "kind": "teacher_generated",
         "model": record["model"],
-        "method": "text_to_dsl",
+        "method": "rig_existing_dsl" if "source_seed" in case else "text_to_dsl",
     }
 
 
@@ -112,6 +151,11 @@ def generate(client, case, system, output):
         + "\n"
         + case.get("generation_guidance", "")
     )
+    if "source_seed" in case:
+        prompt += (
+            "\nUser-supplied base scene. Preserve its exact rest geometry:\n"
+            + source_seed(case)
+        )
     request = prompt
     attempts = []
     for _ in range(2):
@@ -140,13 +184,16 @@ def main():
     parser.add_argument(
         "--case", action="append", help="Restrict the trial to named cases"
     )
+    parser.add_argument(
+        "--manifest", type=Path, default=ROOT / "examples/rigs/teacher/manifest.json"
+    )
     args = parser.parse_args()
     client = None
     if args.replay is None:
         client = TeacherClient.from_env(socket_timeout=120)
         client.probe()
     system = (ROOT / "benchmarks/text_to_dsl/v0.1/system.txt").read_text()
-    manifest = json.loads((ROOT / "examples/rigs/teacher/manifest.json").read_text())
+    manifest = json.loads(args.manifest.read_text())
     args.output.mkdir(parents=True, exist_ok=False)
     accepted = []
     for case in manifest["scenes"]:

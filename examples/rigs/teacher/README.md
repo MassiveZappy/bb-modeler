@@ -25,3 +25,15 @@ An archived trial can be replayed without model calls by adding
 `--replay /path/to/archive`. Use repeated `--case` flags to select
 scenes by name. The generated `review.html` lists the joint values and
 links to the editable rest and posed Blockbench projects.
+
+## Quality review
+
+Judge rest-pose geometry first. Check the silhouette, proportions, required
+parts and recognizability before opening the posed project. For a release,
+record visual and motion decisions independently. Both must pass.
+
+To test the teacher as a rigger on existing geometry, pass
+`--manifest examples/rigs/teacher/geometry-first.json`. The preflight
+compares primitive IDs, dimensions, materials and world-space corners
+against the seed. It then checks that the requested groups and motions
+work. This tests the rigging step separately from geometry generation.
