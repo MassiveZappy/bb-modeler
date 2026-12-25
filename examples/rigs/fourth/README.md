@@ -1,4 +1,4 @@
-# Six-rig review batch
+# Six reviewed rigs
 
 Generate the review sheet, including editable rest and posed Blockbench projects.
 
@@ -14,4 +14,9 @@ movable groups. Keep every rig with its original static seed family. The frog
 family was used for internal validation in the earlier mixed smoke. Any future
 split must assign both frog variants together.
 
-All six fixtures are pending Blockbench verification.
+The project owner approved the tested motions for all six. Their feedback
+led to two geometry changes before freezing the release. The seahorse now
+has a centered solid dorsal fin, with its pivot on the centerline. The frog
+has two fixed front legs and feet alongside its reviewed hind-leg rig. Both
+corrections passed automated validation and pose round-tripping. See the
+[rigging v4 release record](../../../docs/dataset.md#leo-rigging-v4).

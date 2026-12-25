@@ -149,3 +149,23 @@ The next [six-rig review batch](../examples/rigs/fourth/README.md) covers a
 rotor, paired gate hinges, a crank, and three creatures with multiple moving
 groups. These fixtures passed automated validation and pose round-tripping
 and await manual approval before inclusion in a frozen release.
+
+## Leo rigging v4
+
+Leo froze twelve rig examples at
+`~/.local/share/bbgen/m2-smoke-2026-12-25/releases/rigging-v4`. The
+fourth review adds Salt Windmill, Orchard Gatehouse, Bench Vise, Coastal Orca,
+Reef Seahorse and Reed Frog. The project owner confirmed all six motions in
+Blockbench. The dataset now contains six articulated objects and six creature
+rigs. The drawbridge and marsh heron families remain held out.
+
+The seahorse's one-sided quad was replaced with a thin, centered cuboid,
+and its hinge was moved to the centerline. The frog gained two fixed front
+legs and feet while preserving its tested hind-leg joints. The approvals
+identify the original reviewed source hashes and describe the subsequent
+geometry corrections. The corrected files passed automated pose,
+export/import and geometry checks.
+
+All release checksums passed. All twelve DSL targets tokenized without
+truncation at 934–1,510 input tokens. The manifest SHA-256 is
+`c31668408940c71db1c7077992841ebb43c0a7343f4bef157e1898f956c02934`.

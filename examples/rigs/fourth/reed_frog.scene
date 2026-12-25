@@ -24,3 +24,7 @@ cuboid shin_l material=green center=-1.46,0.44,1.22 size=0.55,0.46,1.61 parent=a
 group hip_r pivot=1.65,1.03,-0.74 parent=assembly
 group ankle_r pivot=1.53,0.55,0.85 parent=hip_r
 cuboid shin_r material=green center=1.46,0.44,1.22 size=0.55,0.46,1.61 parent=ankle_r
+cuboid front_leg_l material=green center=-1.55,0.59,1.65 size=0.53,0.92,0.58 parent=assembly
+cuboid front_foot_l material=moss center=-1.73,0.15,1.91 size=0.49,0.3,0.78 parent=assembly
+cuboid front_leg_r material=green center=1.55,0.59,1.65 size=0.53,0.92,0.58 parent=assembly
+cuboid front_foot_r material=moss center=1.73,0.15,1.91 size=0.49,0.3,0.78 parent=assembly

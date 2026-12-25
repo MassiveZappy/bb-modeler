@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "source_commit": "2ccec1c",
+  "fixture_manifest_sha256": "bb27ac0fa2dcf031fb3625b35432ea64f0cad1f2655282978ee383f8c59c95f6",
+  "reviews": [
+    {
+      "asset_id": "salt_windmill",
+      "category": "structures",
+      "prompt": "Build a slate-roofed stone windmill with a rigid front rotor. The hub and four sails must turn together around the front-facing axle, with the tower, roof and plinth fixed.",
+      "source_sha256": "175364f3ae4de4af3673d61a70372d2ff8a555803a0ff37131e465651d62362a",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "All requested rig motions behaved as expected.",
+      "reviewed_joints": [
+        "rotor"
+      ]
+    },
+    {
+      "asset_id": "orchard_gatehouse",
+      "category": "structures",
+      "prompt": "Build a roofed orchard gatehouse with two independent hinged leaves. Put a strap on each leaf and place their pivots on opposite gate posts. Keep the roof, towers and posts fixed.",
+      "source_sha256": "acecf35b7dfc71c486d78489265081acecd066fbd34e0861c7b745f8e85dd56e",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "All requested rig motions behaved as expected.",
+      "reviewed_joints": [
+        "leaf_left",
+        "leaf_right"
+      ]
+    },
+    {
+      "asset_id": "bench_vise",
+      "category": "props_tools",
+      "prompt": "Build a red bench vise with a crank that turns around the screw axis. Attach the screw, handle and end knobs to the crank group and leave both jaws still.",
+      "source_sha256": "2910302fb6026adfcf55e1529b681562b086c5b2b2a1b7219fc4a209084bef18",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "All requested rig motions behaved as expected.",
+      "reviewed_joints": [
+        "crank"
+      ]
+    },
+    {
+      "asset_id": "coastal_orca",
+      "category": "creatures",
+      "prompt": "Build a blocky coastal orca with independent left and right flipper joints and a tail root carrying a nested fluke joint. Keep the torso fixed.",
+      "source_sha256": "58e15e4068e8029548356a63fb152d5e087b10da5c0d97c7935b451385ef760f",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "All requested rig motions behaved as expected.",
+      "reviewed_joints": [
+        "tail_root",
+        "fluke",
+        "flipper_left",
+        "flipper_right"
+      ]
+    },
+    {
+      "asset_id": "reef_seahorse",
+      "category": "creatures",
+      "prompt": "Build a reef seahorse with a three-joint curling tail and an independently turning dorsal fin. Center the fin and use a thin cuboid so it is visible from both sides.",
+      "source_sha256": "02090d69182717b369b2babf087c1038ca63b559665f0e7701b8a642c7001af2",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "All requested rig motions behaved as expected.",
+      "reviewed_joints": [
+        "tail_base",
+        "tail_curl",
+        "tail_tip",
+        "dorsal_fin"
+      ],
+      "reviewed_source_sha256": "2e3004606b28693f8e45bfe31da5f23e2d791ba38b5c47f4a22f5ea1dcd6e0a1",
+      "post_review_correction": "Centered the dorsal fin and replaced its plane with a thin cuboid. The fin hinge was moved to the centerline; tail joints are unchanged.",
+      "correction_verification": "automated export/import and pose checks"
+    },
+    {
+      "asset_id": "reed_frog",
+      "category": "creatures",
+      "prompt": "Build a four-legged reed frog with fixed front legs and two individually poseable hind legs. Use separate hip and nested ankle groups on both sides.",
+      "source_sha256": "f92a3f8f3896d07c570f70621cd6d824276a9e12cdf166998f2770567ab6290c",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench manipulation",
+      "summary": "All requested rig motions behaved as expected.",
+      "reviewed_joints": [
+        "hip_l",
+        "ankle_l",
+        "hip_r",
+        "ankle_r"
+      ],
+      "reviewed_source_sha256": "0b399d19dbd407c2b7bcbdcce6586f741ef0df27d1300f4dbc9e45520be2a018",
+      "post_review_correction": "Added both front legs and feet as fixed geometry. The reviewed hind-leg rig is unchanged.",
+      "correction_verification": "automated export/import and pose checks"
+    }
+  ]
+}

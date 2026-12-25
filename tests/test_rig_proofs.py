@@ -5,14 +5,15 @@ import pytest
 from bbgen_blockbench_bridge import export_bbmodel
 from bbgen_compiler import parse_scene
 from bbgen_compiler.geometry import compile_transforms
+from bbgen_compiler.scene import Cuboid
 
 from scripts.build_rig_proofs import ROOT, pose_scene, verify_round_trip
 
 
-def load(name):
-    manifest = json.loads((ROOT / "manifest.json").read_text())
+def load(name, directory=ROOT):
+    manifest = json.loads((directory / "manifest.json").read_text())
     entry = next(entry for entry in manifest["scenes"] if entry["name"] == name)
-    rest = parse_scene((ROOT / f"{name}.scene").read_text())
+    rest = parse_scene((directory / f"{name}.scene").read_text())
     posed = pose_scene(rest, entry["joints"], "pose")
     for scene in (rest, posed):
         verify_round_trip(scene, export_bbmodel(scene, name=name))
@@ -61,3 +62,28 @@ def test_pangolin_tail_propagates_each_joint_and_leaves_body_fixed():
     )
     for part in ("belly", "armor_back", "paw_a", "paw_b", "paw_c", "paw_d"):
         assert posed[part].transform == rest[part].transform
+
+
+def test_seahorse_fin_is_solid_and_centered_on_its_joint():
+    rest, posed = load("reef_seahorse", ROOT / "fourth")
+    fin = rest["back_fin"]
+    assert isinstance(fin.node, Cuboid)
+    low, high = fin.bounds()
+    assert low[0] == pytest.approx(-high[0])
+    assert low[0] < high[0]
+    assert rest["dorsal_fin"].world_pivot == pytest.approx((0, 3.58, -0.76))
+    assert posed["dorsal_fin"].world_pivot == rest["dorsal_fin"].world_pivot
+    assert center(posed["back_fin"]) == pytest.approx(
+        yaw(center(fin), rest["dorsal_fin"].world_pivot, 32)
+    )
+
+
+def test_frog_front_legs_stay_fixed_when_the_hind_legs_pose():
+    rest, posed = load("reed_frog", ROOT / "fourth")
+    for side in ("l", "r"):
+        for part in (f"front_leg_{side}", f"front_foot_{side}"):
+            assert rest[part].node.parent == "assembly"
+            assert rest[part].world_corners() == posed[part].world_corners()
+        assert (
+            rest[f"toe_{side}"].world_corners() != posed[f"toe_{side}"].world_corners()
+        )
