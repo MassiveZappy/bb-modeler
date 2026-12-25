@@ -1,0 +1,16 @@
+[project]
+name = "bbgen-renderer"
+version = "0.1.0"
+description = "Offscreen rendering for Blockbench AI"
+requires-python = ">=3.12,<3.13"
+dependencies = ["bbgen-compiler", "numpy>=2,<3", "pillow>=12,<13"]
+
+[project.optional-dependencies]
+gpu = ["moderngl>=5.12,<6; sys_platform == 'linux'"]
+
+[tool.uv.sources]
+bbgen-compiler = { workspace = true }
+
+[build-system]
+requires = ["uv_build==0.14.0"]
+build-backend = "uv_build"
