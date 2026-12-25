@@ -119,6 +119,7 @@ class AssetStore:
             closing(sqlite3.connect(self.database, timeout=10)) as connection,
             connection,
         ):
+            connection.execute("PRAGMA foreign_keys = ON")
             yield connection
 
     def _blob_path(self, digest):

@@ -97,6 +97,16 @@ requires-dist = [
 name = "bbgen-dataset"
 version = "0.1.0"
 source = { editable = "packages/dataset_manager" }
+dependencies = [
+    { name = "bbgen-compiler" },
+    { name = "pillow" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "bbgen-compiler", editable = "packages/compiler" },
+    { name = "pillow", specifier = ">=12,<13" },
+]
 
 [[package]]
 name = "bbgen-renderer"

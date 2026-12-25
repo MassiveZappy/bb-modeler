@@ -19,3 +19,22 @@ the transaction succeeds. An interrupted update can leave unreferenced
 blobs. Back up the database and blob tree together from a consistent
 snapshot. Reads check the stored length and digest, and stale revisions
 cannot publish over a newer update.
+
+## Split isolation and duplicate checks
+
+`DatasetIndex(store)` indexes accepted versions. Call
+`reserve_family(family, split)` to preassign related or held-out families.
+`register(asset_id, version, split)` records the assignment and returns
+same-split duplicate flags. It rejects a conflicting family assignment
+and exact or near matches from another split in the same transaction.
+
+The index compares canonical DSL scene hashes and hashes of decoded preview
+pixels. It also computes a 64-bit grayscale difference hash. The visual
+heuristic flags a Hamming distance of at most five. It uses the standard
+three-quarter preview when present and falls back to the front or first
+available PNG. Review near-match flags before choosing a release set.
+Use the same preview camera and framing for comparable inputs.
+
+`export_manifest(split, category=...)` returns the latest indexed
+version for each asset with provenance, artifact digests, and fingerprints
+in stable ID order. Release curation and freezing happen after review.
