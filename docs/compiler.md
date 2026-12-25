@@ -25,3 +25,26 @@ checker from two declared colors. The top-left interior texel uses
 the base color. Atlas ordering and packing depend on the used material
 IDs, with the default color first when present. Reordering declarations
 does not change the output.
+
+## Blockbench export
+
+`bbgen_blockbench_bridge.export_bbmodel(scene, name="hinge")` returns
+Blockbench 5.0 project JSON as text. Save it with a `.bbmodel` extension
+and open it as a Generic Model. The atlas is embedded as PNG. Pass
+`checker_colors` to forward the compiler's optional checker mapping.
+Keep the project name and node IDs stable across exports to retain
+element UUIDs.
+
+The bridge writes nested groups and cubes with their absolute rest-frame
+origins, preserving each local rotation and pivot. A DSL plane becomes
+one editable four-vertex, single-face quad in the Generic Model format.
+
+DEV verification used Blockbench 5.2.4 with two generated projects
+
+- [Hinge](../tests/fixtures/dsl-v0.1/hinge.scene) opened with the door
+  under the hinge group, the sample and panel at the root, and the
+  embedded copper and neutral atlas.
+- [Checker fixture](../tests/fixtures/dsl-v0.1/atlas-checker.scene)
+  used `checker_colors={"coral": "yellow"}`. The South view showed the
+  blue cube and the nested label with coral at top left and bottom
+  right. The plane was culled from the initial rear viewpoint.

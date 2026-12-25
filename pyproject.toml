@@ -2,7 +2,7 @@
 name = "bbgen"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["bbgen-compiler"]
+dependencies = ["bbgen-blockbench-bridge", "bbgen-compiler"]
 
 [dependency-groups]
 dev = ["pytest", "ruff"]
@@ -12,10 +12,11 @@ package = false
 required-version = "==0.14.0"
 
 [tool.uv.sources]
+bbgen-blockbench-bridge = { workspace = true }
 bbgen-compiler = { workspace = true }
 
 [tool.uv.workspace]
-members = ["packages/compiler"]
+members = ["packages/blockbench_bridge", "packages/compiler"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

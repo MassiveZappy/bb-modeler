@@ -1,0 +1,8 @@
+scene 0.1
+material blue #297BC2
+material yellow #EFBD26
+material coral #D75048
+group test_frame pivot=0,0,0 rotation_deg=0,15,0
+cuboid body parent=test_frame center=0,3,0 size=6,6,4 material=blue
+group label_arm parent=test_frame translation=6,0,0 rotation_deg=0,335,0
+plane label parent=label_arm center=0,3,2 size=5,5 material=coral
