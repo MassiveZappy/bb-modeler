@@ -1,0 +1,16 @@
+scene 0.1
+material dark #36434B
+material case #719097
+material steel #B6B7A8
+material glass #244850
+material lime #C5CC74
+group assembly
+cuboid base material=dark center=0,0.15,0 size=3.0,0.3,2.25 parent=assembly
+cuboid base_trim material=steel center=0,0.32,0 size=2.74,0.09,2.01 parent=assembly
+cuboid riser material=case center=0,1.02,-0.18 size=0.5,1.36,0.52 parent=assembly
+cuboid swivel_pin material=steel center=0,1.7,-0.18 size=0.4,0.27,0.41 parent=assembly
+cuboid cradle material=dark center=0,1.91,-0.18 size=0.72,0.39,0.6 parent=assembly
+cuboid hinge_pin material=steel center=0,2.07,0.03 size=0.98,0.24,0.24 parent=assembly
+cuboid bezel material=case center=0,2.79,0.16 size=3.35,1.63,0.37 parent=assembly
+cuboid glass material=glass center=0,2.87,0.365 size=3.02,1.28,0.1 parent=assembly
+cuboid status_light material=lime center=1.43,2.13,0.37 size=0.14,0.09,0.09 parent=assembly

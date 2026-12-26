@@ -80,3 +80,26 @@ cuboids using world axis-aligned bounds. These checks are conservative
 for rotated shapes. The default ground is Y=0. Use `ValidationPolicy`
 to allow specified floating IDs or overlap pairs. Disconnected parts
 and overlaps remain valid scenes.
+
+## Geometry-preserving rig edits
+
+Start with a valid v0.1 rest scene. To add controls, use a file with new group
+records and one reparent record per affected source node.
+
+```text
+group lid_hinge parent=assembly pivot=0,2,-1
+parent lid_panel lid_hinge
+parent lid_handle lid_hinge
+```
+
+Apply the edit list and build an editable project.
+
+```sh
+uv run --locked bbgen rig-edits source.scene joint-edits.txt -o rigged.scene
+uv run --locked bbgen build rigged.scene --output .local/rigged-build
+```
+
+The edit command accepts new groups with pivots and parents. It validates the
+resulting hierarchy and rejects edits that move any source primitive in the
+rest pose. It keeps the inputs intact and creates a new output file. Separate
+pose checks are needed to establish attachment and clearance through a motion.

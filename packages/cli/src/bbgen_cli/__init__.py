@@ -13,6 +13,7 @@ from bbgen_compiler import SceneError, parse_scene
 from bbgen_compiler.geometry import compile_transforms
 from bbgen_compiler.materials import compile_atlas
 from bbgen_compiler.parser import SOURCE_LIMIT
+from bbgen_compiler.rig_edits import apply_rig_records
 from bbgen_renderer.batch import render_batch, render_views
 from bbgen_validator import validate_scene, validate_source
 
@@ -127,6 +128,10 @@ def main():
         subparser = commands.add_parser(command, help=help_text)
         subparser.add_argument("source", type=Path)
         subparser.add_argument("-o", "--output", type=Path)
+    rig = commands.add_parser("rig-edits", help="Apply geometry-preserving rig records")
+    rig.add_argument("source", type=Path)
+    rig.add_argument("edits", type=Path)
+    rig.add_argument("-o", "--output", type=Path)
     batch = commands.add_parser(
         "render", help="Render standard views for a batch of DSL files"
     )
@@ -149,6 +154,11 @@ def main():
             return 0
 
         text = _read(args.source, SOURCE_LIMIT)
+        if args.command == "rig-edits":
+            result = apply_rig_records(text, _read(args.edits, SOURCE_LIMIT))
+            _require_valid(parse_scene(result))
+            _write(args.output, result)
+            return 0
         if args.command == "validate":
             report = validate_source(text).to_dict()
             _write(args.output, _json(report))

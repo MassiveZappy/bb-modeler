@@ -1,0 +1,26 @@
+scene 0.1
+material sand #AA805B
+material shade #866348
+material pale #E0BD8F
+material inner #B3857E
+material eye #353739
+group assembly
+cuboid torso material=sand center=0,0.95,-0.25 size=1.63,1.17,2.45 parent=assembly
+cuboid chest material=pale center=0,1.07,0.78 size=1.05,1.07,0.72 parent=assembly
+cuboid neck material=shade center=0,1.65,0.78 size=0.99,0.62,0.78 parent=assembly
+cuboid head material=sand center=0,1.98,1.0 size=1.26,0.75,1.11 parent=assembly
+cuboid muzzle material=pale center=0,1.84,1.54 size=0.83,0.44,0.41 parent=assembly
+cuboid nose material=eye center=0,1.94,1.75 size=0.24,0.15,0.15 parent=assembly
+cuboid eye_l material=eye center=-0.63,2.08,1.23 size=0.17,0.21,0.23 parent=assembly
+cuboid eye_r material=eye center=0.63,2.08,1.23 size=0.17,0.21,0.23 parent=assembly
+cuboid ear_l material=sand center=-0.36,3.03,0.89 size=0.37,1.54,0.37 parent=assembly
+cuboid inner_l material=inner center=-0.36,3.1,1.079 size=0.2,1.16,0.052 parent=assembly
+cuboid ear_r material=sand center=0.36,3.03,0.89 size=0.37,1.54,0.37 parent=assembly
+cuboid inner_r material=inner center=0.36,3.1,1.079 size=0.2,1.16,0.052 parent=assembly
+cuboid forepaw_l material=sand center=-0.45,0.27,0.99 size=0.36,0.54,0.61 parent=assembly
+cuboid forepaw_r material=sand center=0.45,0.27,0.99 size=0.36,0.54,0.61 parent=assembly
+cuboid haunch_l material=shade center=-0.69,0.62,-0.86 size=0.66,0.97,0.99 parent=assembly
+cuboid haunch_r material=shade center=0.69,0.62,-0.86 size=0.66,0.97,0.99 parent=assembly
+cuboid hindpaw_l material=pale center=-0.75,0.2,-0.48 size=0.51,0.4,0.82 parent=assembly
+cuboid hindpaw_r material=pale center=0.75,0.2,-0.48 size=0.51,0.4,0.82 parent=assembly
+cuboid tail material=pale center=0,0.94,-1.58 size=0.52,0.51,0.48 parent=assembly

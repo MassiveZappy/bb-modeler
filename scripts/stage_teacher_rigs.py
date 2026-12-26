@@ -8,12 +8,25 @@ from pathlib import Path
 
 from bbgen_compiler import Cuboid, Group, parse_scene
 from bbgen_compiler.geometry import compile_transforms
+from bbgen_compiler.rig_edits import apply_rig_records
 from bbgen_factory.teacher import TeacherClient
 from bbgen_validator import validate_scene
 from build_rig_proofs import build, pose_scene
 from build_rig_review import review_sheet
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+EDIT_SYSTEM = (
+    "Output only new group records and reparent edits, one per line. "
+    "Example edit records for an unrelated example:\n"
+    "group lid_hinge parent=assembly pivot=0,2,-1\n"
+    "parent lid_panel lid_hinge\n"
+    "The second line is exactly three words: parent, the existing node ID, and its new group ID. "
+    "Use the group records' parent= field for nested groups. "
+    "Group records support parent= and pivot= fields only in this task. "
+    "Do not emit an axis= field, fences, a scene header, or material and shape records."
+)
 
 
 def check_motion(scene, case):
@@ -147,30 +160,25 @@ def save_candidate(output, case, record):
     }
 
 
-def apply_rig_edits(case, content):
-    groups, parents = [], {}
-    for line in content.strip().splitlines():
-        fields = line.split()
-        if len(fields) in (3, 4) and fields[0] == "group":
-            groups.append(line)
-        elif len(fields) == 3 and fields[0] == "parent" and fields[1] not in parents:
-            parents[fields[1]] = fields[2]
-        else:
-            raise ValueError("Use only new group records or parent CHILD GROUP edits.")
-    source = source_seed(case)
-    scene = parse_scene(source)
-    existing = {node.id: node for node in scene.nodes}
-    if set(parents) - existing.keys():
-        raise ValueError("Parent edits must name existing source nodes.")
-    lines = []
-    for line in source.splitlines():
-        fields = line.split()
-        if len(fields) > 1 and fields[1] in parents and fields[0] != "material":
-            fields = [field for field in fields if not field.startswith("parent=")]
-            fields.append(f"parent={parents[fields[1]]}")
-            line = " ".join(fields)
-        lines.append(line)
-    return "\n".join([*lines, *groups]) + "\n"
+def apply_rig_edits(case, content, *, source=None):
+    return apply_rig_records(source_seed(case) if source is None else source, content)
+
+
+EDIT_SUFFIX = "\nReturn the group records and the three-word reparent edits shown in the system example."
+
+
+def motion_brief(case, *, source=None):
+    prompt = (
+        case["prompt"]
+        + "\nUse these joint IDs in the requested order: "
+        + ", ".join(case["joints"])
+        + ". Infer which parts belong to each joint and locate the pivots from the geometry."
+        + "\nPreserve the geometry and use the same source coordinate frame."
+        + "\nUser-supplied base scene. Preserve its exact rest geometry:\n"
+        + (source_seed(case) if source is None else source)
+        + EDIT_SUFFIX
+    )
+    return EDIT_SYSTEM, prompt
 
 
 def generate(client, case, system, output, *, motion_brief_only=False):
@@ -191,32 +199,17 @@ def generate(client, case, system, output, *, motion_brief_only=False):
             raise ValueError(
                 "Motion-brief trials require a source and rig edit records."
             )
-        prompt = (
-            case["prompt"]
-            + "\nUse these joint IDs in the requested order: "
-            + ", ".join(case["joints"])
-            + ". Infer which parts belong to each joint and locate the pivots from the geometry."
-            + "\nPreserve the geometry and use the same source coordinate frame."
-        )
-    if "source_seed" in case:
-        prompt += (
-            "\nUser-supplied base scene. Preserve its exact rest geometry:\n"
-            + source_seed(case)
-        )
+        system, prompt = motion_brief(case)
+    else:
+        if "source_seed" in case:
+            prompt += (
+                "\nUser-supplied base scene. Preserve its exact rest geometry:\n"
+                + source_seed(case)
+            )
+        if case.get("edit_only"):
+            system = EDIT_SYSTEM
+            prompt += EDIT_SUFFIX
     request = prompt
-    if case.get("edit_only"):
-        system = (
-            "Output only new group records and reparent edits, one per line. "
-            "Example edit records for an unrelated example:\n"
-            "group lid_hinge parent=assembly pivot=0,2,-1\n"
-            "parent lid_panel lid_hinge\n"
-            "The second line is exactly three words: parent, the existing node ID, and its new group ID. "
-            "Use the group records' parent= field for nested groups. "
-            "Group records support parent= and pivot= fields only in this task. "
-            "Do not emit an axis= field, fences, a scene header, or material and shape records."
-        )
-        prompt += "\nReturn the group records and the three-word reparent edits shown in the system example."
-        request = prompt
     attempts = []
     for _ in range(2):
         answer = client.generate(system, request, max_tokens=1800)

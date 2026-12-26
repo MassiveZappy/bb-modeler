@@ -1,0 +1,20 @@
+scene 0.1
+material wood #8C5B41
+material light #B57E50
+material iron #445153
+material cloth #78918E
+material brass #C09B66
+group assembly
+cuboid leg_fl material=wood center=-0.98,0.67,0.88 size=0.28,1.34,0.3 parent=assembly
+cuboid leg_fr material=wood center=0.98,0.67,0.88 size=0.28,1.34,0.3 parent=assembly
+cuboid leg_bl material=wood center=-0.98,0.74,-0.87 size=0.28,1.48,0.3 parent=assembly
+cuboid leg_br material=wood center=0.98,0.74,-0.87 size=0.28,1.48,0.3 parent=assembly
+cuboid crossbar material=light center=0,0.6,-0.87 size=1.96,0.22,0.23 parent=assembly
+cuboid brace_l material=wood center=-0.98,0.76,0 size=0.22,0.2,1.92 parent=assembly
+cuboid brace_r material=wood center=0.98,0.76,0 size=0.22,0.2,1.92 parent=assembly
+cuboid pin material=brass center=0,1.52,-0.87 size=2.4,0.14,0.16 parent=assembly
+cuboid bracket_l material=iron center=-1.12,1.43,-0.87 size=0.2,0.32,0.35 parent=assembly
+cuboid bracket_r material=iron center=1.12,1.43,-0.87 size=0.2,0.32,0.35 parent=assembly
+cuboid seat material=light center=0,1.52,0.05 size=1.99,0.2,1.95 parent=assembly
+cuboid cushion material=cloth center=0,1.7,0.09 size=1.87,0.24,1.77 parent=assembly
+cuboid handle material=iron center=0,1.38,0.77 size=0.68,0.13,0.23 parent=assembly

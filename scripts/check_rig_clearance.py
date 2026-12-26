@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -29,52 +30,68 @@ def box_axis_gap(left, right):
     return float(max(gaps))
 
 
-def check(scene, case):
+def check(scene, case, *, grid=False):
     samples = {}
     rest = {
         item.node.id: item.world_corners()
         for item in compile_transforms(scene)
         if item.world_corners()
     }
-    channels = {name: {name: joint} for name, joint in case["joints"].items()}
-    if len(channels) > 1:
-        channels["combined"] = case["joints"]
-    for channel, joints in channels.items():
-        for fraction in (0, 0.25, 0.5, 0.75, 1):
-            controls = {
-                name: {
-                    **joint,
-                    "pose": joint["rest"] + fraction * (joint["pose"] - joint["rest"]),
-                }
-                for name, joint in joints.items()
+    joints = case["joints"]
+    fractions = (0, 0.25, 0.5, 0.75, 1)
+    samples_by_pose = {tuple(0 for _ in joints): "rest"}
+    for index, name in enumerate(joints):
+        for fraction in fractions[1:]:
+            vector = tuple(fraction if index == i else 0 for i in range(len(joints)))
+            samples_by_pose[vector] = (
+                name if fraction == 1 else f"{name} {fraction:.0%}"
+            )
+    if grid and len(joints) > 3:
+        raise ValueError("A regular clearance grid supports at most three joints.")
+    combinations = (
+        product(fractions, repeat=len(joints))
+        if grid
+        else ((fraction,) * len(joints) for fraction in fractions)
+    )
+    for vector in combinations:
+        samples_by_pose.setdefault(
+            vector, "combined " + "/".join(f"{value:.0%}" for value in vector)
+        )
+    for vector, channel in samples_by_pose.items():
+        controls = {
+            name: {
+                **joint,
+                "pose": joint["rest"] + part * (joint["pose"] - joint["rest"]),
             }
-            posed = pose_scene(scene, controls, "pose")
-            nodes = {item.node.id: item for item in compile_transforms(posed)}
-            if fraction == 1 and channel in case.get("moves", {}):
-                actual = {
-                    name
-                    for name, points in rest.items()
-                    if not np.allclose(
-                        points, nodes[name].world_corners(), rtol=0, atol=1e-7
-                    )
-                }
-                expected = set(case["moves"][channel])
-                if actual != expected:
+            for (name, joint), part in zip(joints.items(), vector, strict=True)
+        }
+        posed = pose_scene(scene, controls, "pose")
+        nodes = {item.node.id: item for item in compile_transforms(posed)}
+        if channel in case.get("moves", {}):
+            actual = {
+                name
+                for name, points in rest.items()
+                if not np.allclose(
+                    points, nodes[name].world_corners(), rtol=0, atol=1e-7
+                )
+            }
+            expected = set(case["moves"][channel])
+            if actual != expected:
+                raise ValueError(
+                    f"{case['name']} {channel}: missing motion {sorted(expected - actual)}; "
+                    f"unexpected motion {sorted(actual - expected)}."
+                )
+        for key, tolerance in (("contacts", 0.05), ("clearance", 0.01)):
+            for first, second in case.get(key, []):
+                gap = box_axis_gap(nodes[first], nodes[second])
+                if (key == "contacts" and gap > tolerance) or (
+                    key == "clearance" and gap < -tolerance
+                ):
                     raise ValueError(
-                        f"{case['name']} {channel}: missing motion {sorted(expected - actual)}; "
-                        f"unexpected motion {sorted(actual - expected)}."
+                        f"{case['name']} {channel}: "
+                        f"{first}/{second} violates {key} (axis gap {gap:.3f})."
                     )
-            for key, tolerance in (("contacts", 0.05), ("clearance", 0.01)):
-                for first, second in case.get(key, []):
-                    gap = box_axis_gap(nodes[first], nodes[second])
-                    if (key == "contacts" and gap > tolerance) or (
-                        key == "clearance" and gap < -tolerance
-                    ):
-                        raise ValueError(
-                            f"{case['name']} {channel} at {fraction:.0%}: "
-                            f"{first}/{second} violates {key} (axis gap {gap:.3f})."
-                        )
-                    samples.setdefault(key, []).append(gap)
+                samples.setdefault(key, []).append(gap)
     return {
         key: {
             "checks": len(values),
@@ -89,11 +106,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--scenes", type=Path, required=True)
+    parser.add_argument(
+        "--grid",
+        action="store_true",
+        help="Check all combinations of sampled joint settings.",
+    )
     args = parser.parse_args()
     results = {}
     for case in json.loads(args.manifest.read_text())["scenes"]:
         scene = parse_scene((args.scenes / f"{case['name']}.scene").read_text())
-        results[case["name"]] = check(scene, case)
+        results[case["name"]] = check(scene, case, grid=args.grid)
     print(json.dumps(results, indent=2))
 
 

@@ -1,0 +1,17 @@
+scene 0.1
+material iron #45545A
+material enamel #6D9290
+material wood #A5754E
+material paper #E7D7AC
+material brass #BA9761
+group assembly
+cuboid foot_l material=iron center=-1.42,0.18,0 size=0.64,0.36,4.8 parent=assembly
+cuboid foot_r material=iron center=1.42,0.18,0 size=0.64,0.36,4.8 parent=assembly
+cuboid backplate material=enamel center=0,1.38,-1.95 size=3.5,2.04,0.42 parent=assembly
+cuboid housing material=enamel center=0,2.48,-1.25 size=3.43,0.48,1.86 parent=assembly
+cuboid guide_l material=iron center=-1.1,0.78,0.48 size=0.22,0.24,4.3 parent=assembly
+cuboid guide_r material=iron center=1.1,0.78,0.48 size=0.22,0.24,4.3 parent=assembly
+cuboid tray material=wood center=0,0.94,0 size=2.36,0.18,2.3 parent=assembly
+cuboid paper_stack material=paper center=0,1.062,-0.06 size=1.88,0.085,1.72 parent=assembly
+cuboid pull material=brass center=0,0.94,1.23 size=0.54,0.17,0.28 parent=assembly
+cuboid end_stop material=brass center=0,0.67,2.56 size=2.6,0.15,0.12 parent=assembly

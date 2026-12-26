@@ -1,0 +1,315 @@
+{
+  "scenes": [
+    {
+      "name": "letterpress_feed",
+      "family": "dev_geometry_letterpress_feed",
+      "task_kind": "articulated_object",
+      "source_seed": "../rigs/teacher/development/expanded/letterpress_feed.scene",
+      "prompt": "Rig the letterpress feed so the feed tray with paper and pull slides forward on the two stationary guide runners. The stationary end stop, housing, feet, and guide runners do not move.",
+      "camera": [
+        1.25,
+        0.75,
+        1.6
+      ],
+      "joints": {
+        "feed_slide": {
+          "axis": "Z",
+          "rest": 0,
+          "pose": 1.22,
+          "channel": "translation"
+        }
+      },
+      "parents": {
+        "tray": "feed_slide",
+        "paper_stack": "feed_slide",
+        "pull": "feed_slide"
+      },
+      "moves": {
+        "feed_slide": [
+          "tray",
+          "paper_stack",
+          "pull"
+        ]
+      },
+      "fixed": [
+        "foot_l",
+        "foot_r",
+        "backplate",
+        "housing",
+        "guide_l",
+        "guide_r",
+        "end_stop"
+      ],
+      "contacts": [
+        [
+          "tray",
+          "guide_l"
+        ],
+        [
+          "tray",
+          "guide_r"
+        ],
+        [
+          "pull",
+          "tray"
+        ]
+      ],
+      "clearance": [
+        [
+          "tray",
+          "backplate"
+        ],
+        [
+          "tray",
+          "housing"
+        ]
+      ],
+      "edit_only": true,
+      "generation_guidance": "group feed_slide parent=assembly pivot=0,0.94,0",
+      "review_check": "Rig the letterpress feed so the feed tray with paper and pull slides forward on the two stationary guide runners. The stationary end stop, housing, feet, and guide runners do not move."
+    },
+    {
+      "name": "studio_monitor",
+      "family": "dev_geometry_studio_monitor",
+      "task_kind": "articulated_object",
+      "source_seed": "../rigs/teacher/development/expanded/studio_monitor.scene",
+      "prompt": "Rig the studio monitor so the screen head swivels horizontally above a stationary riser, and the screen tilts independently around the hinge pin. The bezel, glass and status light travel together.",
+      "camera": [
+        1.35,
+        0.6,
+        1.7
+      ],
+      "joints": {
+        "monitor_swivel": {
+          "axis": "Y",
+          "rest": 0,
+          "pose": 32
+        },
+        "screen_tilt": {
+          "axis": "X",
+          "rest": 0,
+          "pose": -18
+        }
+      },
+      "parents": {
+        "screen_tilt": "monitor_swivel",
+        "cradle": "monitor_swivel",
+        "hinge_pin": "monitor_swivel",
+        "bezel": "screen_tilt",
+        "glass": "screen_tilt",
+        "status_light": "screen_tilt"
+      },
+      "moves": {
+        "monitor_swivel": [
+          "cradle",
+          "hinge_pin",
+          "bezel",
+          "glass",
+          "status_light"
+        ],
+        "screen_tilt": [
+          "bezel",
+          "glass",
+          "status_light"
+        ]
+      },
+      "fixed": [
+        "base",
+        "base_trim",
+        "riser",
+        "swivel_pin"
+      ],
+      "contacts": [
+        [
+          "cradle",
+          "swivel_pin"
+        ],
+        [
+          "bezel",
+          "hinge_pin"
+        ]
+      ],
+      "clearance": [
+        [
+          "bezel",
+          "base"
+        ],
+        [
+          "bezel",
+          "riser"
+        ]
+      ],
+      "edit_only": true,
+      "generation_guidance": "group monitor_swivel parent=assembly pivot=0,1.7,-0.18 group screen_tilt parent=monitor_swivel pivot=0,2.07,0.03",
+      "review_check": "Rig the studio monitor so the screen head swivels horizontally above a stationary riser, and the screen tilts independently around the hinge pin. The bezel, glass and status light travel together."
+    },
+    {
+      "name": "desert_hare",
+      "family": "dev_geometry_desert_hare",
+      "task_kind": "creature_rig",
+      "source_seed": "../rigs/teacher/development/expanded/desert_hare.scene",
+      "prompt": "Rig the desert hare head so it can turn on the neck. Both ears follow the head and each ear tilts independently from its visible root. The torso, paws and tail remain still.",
+      "camera": [
+        1.45,
+        0.55,
+        1.7
+      ],
+      "joints": {
+        "head_yaw": {
+          "axis": "Y",
+          "rest": 0,
+          "pose": 24
+        },
+        "ear_l_tip": {
+          "axis": "Z",
+          "rest": 0,
+          "pose": 22
+        },
+        "ear_r_tip": {
+          "axis": "Z",
+          "rest": 0,
+          "pose": -20
+        }
+      },
+      "parents": {
+        "ear_l_tip": "head_yaw",
+        "ear_r_tip": "head_yaw",
+        "head": "head_yaw",
+        "muzzle": "head_yaw",
+        "nose": "head_yaw",
+        "eye_l": "head_yaw",
+        "eye_r": "head_yaw",
+        "ear_l": "ear_l_tip",
+        "inner_l": "ear_l_tip",
+        "ear_r": "ear_r_tip",
+        "inner_r": "ear_r_tip"
+      },
+      "moves": {
+        "head_yaw": [
+          "head",
+          "muzzle",
+          "nose",
+          "eye_l",
+          "eye_r",
+          "ear_l",
+          "inner_l",
+          "ear_r",
+          "inner_r"
+        ],
+        "ear_l_tip": [
+          "ear_l",
+          "inner_l"
+        ],
+        "ear_r_tip": [
+          "ear_r",
+          "inner_r"
+        ]
+      },
+      "fixed": [
+        "torso",
+        "chest",
+        "neck",
+        "forepaw_l",
+        "forepaw_r",
+        "haunch_l",
+        "haunch_r",
+        "hindpaw_l",
+        "hindpaw_r",
+        "tail"
+      ],
+      "contacts": [
+        [
+          "head",
+          "neck"
+        ],
+        [
+          "ear_l",
+          "head"
+        ],
+        [
+          "ear_r",
+          "head"
+        ]
+      ],
+      "clearance": [
+        [
+          "ear_l",
+          "ear_r"
+        ]
+      ],
+      "edit_only": true,
+      "generation_guidance": "group head_yaw parent=assembly pivot=0,1.7,0.8 group ear_l_tip parent=head_yaw pivot=-0.36,2.31,0.89 group ear_r_tip parent=head_yaw pivot=0.36,2.31,0.89",
+      "review_check": "Rig the desert hare head so it can turn on the neck. Both ears follow the head and each ear tilts independently from its visible root. The torso, paws and tail remain still."
+    },
+    {
+      "name": "folding_stool",
+      "family": "dev_geometry_folding_stool",
+      "task_kind": "articulated_object",
+      "source_seed": "../rigs/teacher/development/expanded/folding_stool.scene",
+      "prompt": "Rig the stool seat to tip up on its visible rear pin. The seat, cushion and underside handle move as one. The rear hinge pin, brackets, cross rails and legs remain fixed.",
+      "camera": [
+        1.45,
+        0.8,
+        1.8
+      ],
+      "joints": {
+        "seat_hinge": {
+          "axis": "X",
+          "rest": 0,
+          "pose": -60
+        }
+      },
+      "parents": {
+        "seat": "seat_hinge",
+        "cushion": "seat_hinge",
+        "handle": "seat_hinge"
+      },
+      "moves": {
+        "seat_hinge": [
+          "seat",
+          "cushion",
+          "handle"
+        ]
+      },
+      "fixed": [
+        "leg_fl",
+        "leg_fr",
+        "leg_bl",
+        "leg_br",
+        "crossbar",
+        "brace_l",
+        "brace_r",
+        "pin",
+        "bracket_l",
+        "bracket_r"
+      ],
+      "contacts": [
+        [
+          "seat",
+          "pin"
+        ],
+        [
+          "seat",
+          "cushion"
+        ],
+        [
+          "seat",
+          "handle"
+        ]
+      ],
+      "clearance": [
+        [
+          "seat",
+          "leg_fl"
+        ],
+        [
+          "seat",
+          "leg_fr"
+        ]
+      ],
+      "edit_only": true,
+      "generation_guidance": "group seat_hinge parent=assembly pivot=0,1.52,-0.87",
+      "review_check": "Rig the stool seat to tip up on its visible rear pin. The seat, cushion and underside handle move as one. The rear hinge pin, brackets, cross rails and legs remain fixed."
+    }
+  ]
+}
