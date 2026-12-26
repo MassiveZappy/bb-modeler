@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "id": "dev_pedal_press",
+      "family": "dev_rig_pedal_press",
+      "task_kind": "articulated_object",
+      "prompt": "Build a small floor-mounted foot press. Rig a pedal with a grip and a short lever attached at a horizontal pivot pin. The base, pin mount and press frame stay fixed. Use one group for the pedal assembly.",
+      "checks": [
+        "Pedal grip and lever are children of the same movable group.",
+        "Pivot is at the pin. The housing, mount and base remain fixed."
+      ]
+    },
+    {
+      "id": "dev_river_newt",
+      "family": "dev_rig_river_newt",
+      "task_kind": "creature_rig",
+      "prompt": "Build a blocky river newt with a recognizable head, body, four legs and a two-part tail. The tail base carries its own segment and a nested tail tip joint. Keep the head, legs and body fixed.",
+      "checks": [
+        "Tail tip group is a child of tail base group.",
+        "Tail base carries both solid segments. Tip motion does not move the base segment.",
+        "All four legs stay attached and fixed."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+Create an editable Blockbench scene. Return only plain DSL records, each on its own line. Start with scene 0.1. Do not use Markdown fences or commentary.
+
+Allowed records are:
+material ID #RRGGBB
+group ID [fields]
+cuboid ID size=WIDTH,HEIGHT,DEPTH [fields]
+plane ID size=WIDTH,HEIGHT [fields]
+Write real values in place of placeholders and omit the square brackets. IDs are lowercase ASCII identifiers that start with a letter. Use one space between fields and no spaces in comma-separated vectors.
+
+X points right, Y up and Z forward. One unit is one project grid unit. Ground is Y=0. Cuboid center and rectangular plane center use local coordinates, and each size must be positive. Planes extend along local X and Y and face local +Z. Use center=x,y,z and material=id for shapes. Groups may parent other nodes. Use parent=group_id only when there is a parent. Omit the field for a root.
+
+Any node may specify translation=x,y,z, pivot=x,y,z and rotation_deg=x,y,z. These and center default to zero. Rotate local points around the local pivot, first X, then Y, then Z. Then apply the translation along the parent axes. Apply a child transform before its ancestors' transforms. Translation places the local frame. A pivot controls the center of rotation. A shape without a material uses opaque gray. Use only these records.
+
+
+Use a single hierarchy. Declare the root, then the joint groups in parent-before-child order. IDs are globally unique among groups, cuboids and planes. A group ID names a transform. Use a different ID for the visible cuboid it carries. Every parent= must reference a declared group. A model already in its rest pose needs one copy of each visible part. Attach that copy to the joint on its declaration. Unchanged geometry belongs directly under the root. Use center values in the parent coordinate frame. A nonzero pivot alone does not relocate children.
+
+Example of a fixed base, a first joint carrying one visible part, and a nested joint carrying a different part:
+scene 0.1
+material dark #273C42
+material gold #B17A45
+group assembly
+group lift_joint parent=assembly pivot=0,1,0
+group tip_joint parent=lift_joint pivot=0,2,1
+cuboid base parent=assembly center=0,0.5,0 size=3,1,3 material=dark
+cuboid first_link parent=lift_joint center=0,1.5,0.5 size=1,1.1,1.2 material=gold
+cuboid tip_link parent=tip_joint center=0,2,1.5 size=0.6,0.6,1.1 material=dark
