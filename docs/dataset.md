@@ -199,3 +199,19 @@ teacher models remain outside training.
 All checksums passed and all 18 DSL targets tokenized at 934–1,510 input
 tokens. The manifest SHA-256 is
 `b381914762634ed003b89d811c1055f9576edf9e879a491f117ad4b82046347b`.
+
+## Leo rigging v7
+
+Leo froze 20 approved examples at
+`~/.local/share/bbgen/m2-smoke-2026-12-25/releases/rigging-v7`. The
+drafting lamp and dial caliper passed visual and motion review in
+Blockbench. Codex authored their source models and the teacher
+implemented the supplied rig specifications. The release has twelve
+articulated objects and eight creature rigs.
+
+All checksums passed. All twenty targets tokenized at 934–2,363 input
+tokens. The manifest SHA-256 is
+`1be2bd4e47d028147a46bdd6d80ea541f4836b6ec84f64dad3ea335dd25e4a91`.
+The new [rigging capability gate](../benchmarks/rigging/v2/README.md)
+ends routine fixture reviews and defines when the next blind review
+is warranted.

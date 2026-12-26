@@ -185,11 +185,17 @@ def train(args):
         random.setstate(state["python_rng"])
 
     def forward(row):
-        return model(
-            input_ids=torch.tensor([row["input_ids"]], device="cuda"),
-            labels=torch.tensor([row["labels"]], device="cuda"),
+        inputs = torch.tensor([row["input_ids"]], device="cuda")
+        labels = torch.tensor(row["labels"][1:], device="cuda")
+        predictors = (labels != -100).nonzero(as_tuple=True)[0]
+        # Logits at position i predict label i+1. The pinned Qwen model
+        # can project just the selected positions into its vocabulary.
+        logits = model(
+            input_ids=inputs,
+            logits_to_keep=predictors,
             use_cache=False,
-        ).loss
+        ).logits[0]
+        return torch.nn.functional.cross_entropy(logits.float(), labels[predictors])
 
     # Cycle through independently seeded epoch shuffles. Sample order is a
     # function of the absolute microbatch index and survives restart.

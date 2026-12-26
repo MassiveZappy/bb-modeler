@@ -173,7 +173,7 @@ def apply_rig_edits(case, content):
     return "\n".join([*lines, *groups]) + "\n"
 
 
-def generate(client, case, system, output):
+def generate(client, case, system, output, *, motion_brief_only=False):
     requirements = {key: case[key] for key in ("joints", "parents", "fixed", "moves")}
     prompt = (
         case["prompt"]
@@ -186,6 +186,18 @@ def generate(client, case, system, output):
         + "\n"
         + case.get("generation_guidance", "")
     )
+    if motion_brief_only:
+        if "source_seed" not in case or not case.get("edit_only"):
+            raise ValueError(
+                "Motion-brief trials require a source and rig edit records."
+            )
+        prompt = (
+            case["prompt"]
+            + "\nUse these joint IDs in the requested order: "
+            + ", ".join(case["joints"])
+            + ". Infer which parts belong to each joint and locate the pivots from the geometry."
+            + "\nPreserve the geometry and use the same source coordinate frame."
+        )
     if "source_seed" in case:
         prompt += (
             "\nUser-supplied base scene. Preserve its exact rest geometry:\n"
@@ -194,11 +206,16 @@ def generate(client, case, system, output):
     request = prompt
     if case.get("edit_only"):
         system = (
-            "Edit the provided Blockbench scene. Output only new DSL group records and "
-            "parent CHILD GROUP lines for existing shapes. No fences, full scene, or prose."
-            " Set nested group parents in their group records."
+            "Output only new group records and reparent edits, one per line. "
+            "Example edit records for an unrelated example:\n"
+            "group lid_hinge parent=assembly pivot=0,2,-1\n"
+            "parent lid_panel lid_hinge\n"
+            "The second line is exactly three words: parent, the existing node ID, and its new group ID. "
+            "Use the group records' parent= field for nested groups. "
+            "Group records support parent= and pivot= fields only in this task. "
+            "Do not emit an axis= field, fences, a scene header, or material and shape records."
         )
-        prompt += "\nReturn only group records and parent CHILD GROUP edits."
+        prompt += "\nReturn the group records and the three-word reparent edits shown in the system example."
         request = prompt
     attempts = []
     for _ in range(2):
@@ -227,6 +244,7 @@ def generate(client, case, system, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--motion-brief-only", action="store_true")
     parser.add_argument("--replay", type=Path, help="Recheck an archived teacher trial")
     parser.add_argument(
         "--case", action="append", help="Restrict the trial to named cases"
@@ -241,6 +259,17 @@ def main():
         client.probe()
     system = (ROOT / "benchmarks/text_to_dsl/v0.1/system.txt").read_text()
     manifest = json.loads(args.manifest.read_text())
+    holdout = json.loads((ROOT / "benchmarks/rigging/v2/manifest.json").read_text())[
+        "cases"
+    ]
+    held_families = {case["family"] for case in holdout}
+    held_prompts = {" ".join(case["prompt"].casefold().split()) for case in holdout}
+    if any(
+        case["family"] in held_families
+        or " ".join(case["prompt"].casefold().split()) in held_prompts
+        for case in manifest["scenes"]
+    ):
+        raise ValueError("A release-gate case appeared in a teacher training trial.")
     args.output.mkdir(parents=True, exist_ok=False)
     accepted = []
     for case in manifest["scenes"]:
@@ -249,7 +278,13 @@ def main():
         if args.replay:
             passed = replay(args.output, args.replay, case)
         else:
-            passed = generate(client, case, system, args.output)
+            passed = generate(
+                client,
+                case,
+                system,
+                args.output,
+                motion_brief_only=args.motion_brief_only,
+            )
         print(
             case["name"],
             "preflight passed" if passed else "preflight failed",

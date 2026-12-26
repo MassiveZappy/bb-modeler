@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "source_commit": "b4addac",
+  "fixture_manifest_sha256": "a73fe99e87e797925d823ae3458c6c89f3e6cd9152a996093fa00ab8d24503ff",
+  "reviews": [
+    {
+      "asset_id": "drafting_lamp",
+      "category": "props_tools",
+      "prompt": "Rig a drafting lamp with three visible pin joints so its reach and light direction can be adjusted independently.",
+      "source_sha256": "3788b77d1acac09443a324e18305897a418def46443e0494aa66c740109e3549",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench visual and motion verification",
+      "model_quality": "pass",
+      "motion": "pass",
+      "reviewed_joints": [
+        "shoulder",
+        "elbow",
+        "shade_tilt"
+      ],
+      "summary": "The model looked good and the tested motion felt believable."
+    },
+    {
+      "asset_id": "dial_caliper",
+      "category": "props_tools",
+      "prompt": "Rig a dial caliper whose moving jaw slides along the fixed measuring beam and whose indicator can turn on the dial.",
+      "source_sha256": "05a93386e12f7fa96d3a4dacefcb4037672f73dd7a84f93de9513b79f47f3166",
+      "decision": "accept",
+      "reviewer": "project owner",
+      "method": "manual Blockbench visual and motion verification",
+      "model_quality": "pass",
+      "motion": "pass",
+      "reviewed_joints": [
+        "slider",
+        "needle"
+      ],
+      "summary": "The model looked good and the tested motion felt believable."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "seed": 29,
+  "steps": 1,
+  "gradient_accumulation": 1,
+  "checkpoint_every": 1,
+  "max_tokens": 4096,
+  "rank": 8,
+  "alpha": 16,
+  "target_modules": ".*language_model.*\\.(q_proj|v_proj)",
+  "learning_rate": 5e-05,
+  "weight_decay": 0.01,
+  "validation_families": [
+    "seed_reading_chair"
+  ]
+}

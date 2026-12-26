@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "split": "benchmark_validation",
+  "selection": "Predeclared rig release gate; run after selecting the checkpoint on development data.",
+  "cases": [
+    {
+      "id": "mail_sorter",
+      "family": "rig_gate_mail_sorter",
+      "task_kind": "articulated_object",
+      "prompt": "Build a compact mail sorter with a fixed frame and a pivoting diverter flap. The flap and its small lever must rotate together around a pin across the chute.",
+      "checks": [
+        "Rotate the flap 30 degrees. The lever follows; the frame and chute remain still; the pin stays in the mounting brackets."
+      ]
+    },
+    {
+      "id": "seed_dispenser",
+      "family": "rig_gate_seed_dispenser",
+      "task_kind": "articulated_object",
+      "prompt": "Build a tabletop seed dispenser with a transparent-looking hopper represented by a pale frame, a sliding metering tray, and a handle fixed to the tray.",
+      "checks": [
+        "Slide the tray 1.5 grid units. The handle follows; the hopper and guides stay still; the tray remains in its guides."
+      ]
+    },
+    {
+      "id": "solar_tracker",
+      "family": "rig_gate_solar_tracker",
+      "task_kind": "articulated_object",
+      "prompt": "Build a ground-mounted solar tracker with a rotating pedestal and a child panel tilt joint. The protective box stays on the base.",
+      "checks": [
+        "Yaw the pedestal and tilt the panel by 25 degrees each. Yaw carries the panel; tilt changes only the panel; the base and protective box stay fixed."
+      ]
+    },
+    {
+      "id": "sampling_drum",
+      "family": "rig_gate_sampling_drum",
+      "task_kind": "articulated_object",
+      "prompt": "Build a countertop sample carousel with a rotating tray and a nested access hatch on one compartment. Its outer housing stays fixed.",
+      "checks": [
+        "Rotate the tray by 45 degrees and open the hatch by 35 degrees. The hatch follows the tray; hatch movement affects only the hatch."
+      ]
+    },
+    {
+      "id": "workbench_cubby",
+      "family": "rig_gate_workbench_cubby",
+      "task_kind": "articulated_object",
+      "prompt": "Build a low workshop cubby with a recessed compartment and an outward-swinging side door. Show the hinge along the door edge and attach a pull to the door.",
+      "checks": [
+        "Swing the door 50 degrees. The pull moves with the door, the hinge stays attached, and the opening is clear."
+      ]
+    },
+    {
+      "id": "rock_lizard",
+      "family": "rig_gate_rock_lizard",
+      "task_kind": "creature_rig",
+      "prompt": "Build a stylized rock lizard with four legs and a two-segment tail. Rig the tail base and tip as nested joints so the tip can curl without moving the torso.",
+      "checks": [
+        "Rotate each tail joint by 20 degrees. Base motion carries both segments; tip motion carries only the tip; all four legs remain fixed."
+      ]
+    },
+    {
+      "id": "forest_tapir",
+      "family": "rig_gate_forest_tapir",
+      "task_kind": "creature_rig",
+      "prompt": "Build a blocky forest tapir with four legs and a mobile short muzzle. Rig the head and a nested muzzle tip. Keep the body and legs fixed.",
+      "checks": [
+        "Turn the head by 20 degrees and lift the muzzle tip by 15 degrees. The head carries its tip; tip motion leaves the eyes and head still."
+      ]
+    },
+    {
+      "id": "pond_turtle",
+      "family": "rig_gate_pond_turtle",
+      "task_kind": "creature_rig",
+      "prompt": "Build a pond turtle with a low shell, four feet and a head on a visible neck. Give the head a yaw joint and both front feet independent tipping joints.",
+      "checks": [
+        "Turn the head 20 degrees and tip each front foot 15 degrees. Shell and back feet stay fixed; each front joint carries its own foot."
+      ]
+    },
+    {
+      "id": "desert_beetle",
+      "family": "rig_gate_desert_beetle",
+      "task_kind": "creature_rig",
+      "prompt": "Build a desert beetle with six legs and two protective wing covers. Each cover opens independently along the middle of the carapace.",
+      "checks": [
+        "Open each cover at least 25 degrees. The opposite cover, torso, and legs stay still. The hinges follow the carapace midline."
+      ]
+    },
+    {
+      "id": "river_trout",
+      "family": "rig_gate_river_trout",
+      "task_kind": "creature_rig",
+      "prompt": "Build a blocky river trout with two independently pivoting solid pectoral fins and a rigid tail. Keep visible fin roots at the sides of the body.",
+      "checks": [
+        "Sweep each fin 25 degrees. The other fin, body and tail stay fixed; both fins remain visible from either side."
+      ]
+    }
+  ]
+}

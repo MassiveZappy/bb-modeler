@@ -12,6 +12,7 @@ REPO = ROOT.parents[1]
 SYSTEM = REPO / "benchmarks/text_to_dsl/v0.1/system.txt"
 STATIC_BENCHMARK = SYSTEM.with_name("manifest.json")
 RIG_BENCHMARK = REPO / "benchmarks/rigging/v1/manifest.json"
+RIG_GATE = REPO / "benchmarks/rigging/v2/manifest.json"
 
 
 def checksum(data):
@@ -35,6 +36,12 @@ def freeze(output, geometry, review_paths):
     static_holdout = {row["family"] for row in json.loads(static_benchmark)["cases"]}
     rig_benchmark = RIG_BENCHMARK.read_bytes()
     rig_holdout = {row["family"] for row in json.loads(rig_benchmark)["cases"]}
+    gate = RIG_GATE.read_bytes()
+    gate_cases = json.loads(gate)["cases"]
+    gate_families = {row["family"] for row in gate_cases}
+    gate_prompts = {" ".join(row["prompt"].casefold().split()) for row in gate_cases}
+    if gate_families & (geometry_families | static_holdout | rig_holdout):
+        raise ValueError("Release-gate families overlap existing data.")
     if rig_holdout & (geometry_families | static_holdout):
         raise ValueError("Rig held-out family overlaps existing data.")
     system = SYSTEM.read_bytes()
@@ -57,7 +64,8 @@ def freeze(output, geometry, review_paths):
                 review["asset_id"] != name
                 or review["decision"] != "accept"
                 or checksum(source) != review["source_sha256"]
-                or fixture["family"] in static_holdout | rig_holdout
+                or fixture["family"] in static_holdout | rig_holdout | gate_families
+                or " ".join(review["prompt"].casefold().split()) in gate_prompts
             ):
                 raise ValueError(
                     f"Unapproved fixture or conflicting family for {name}."
@@ -114,7 +122,8 @@ def freeze(output, geometry, review_paths):
                 "benchmark_sha256": checksum(rig_benchmark),
                 "static_benchmark_sha256": checksum(static_benchmark),
                 "geometry_manifest_sha256": checksum(geometry_manifest),
-                "held_out_families": sorted(rig_holdout),
+                "held_out_families": sorted(rig_holdout | gate_families),
+                "rig_gate_sha256": checksum(gate),
                 "task_counts": {
                     kind: sum(row["task_kind"] == kind for row in entries)
                     for kind in sorted({row["task_kind"] for row in entries})
@@ -126,6 +135,7 @@ def freeze(output, geometry, review_paths):
         else:
             write_json(staging / "reviews.json", approval_records)
         (staging / "benchmark.json").write_bytes(rig_benchmark)
+        (staging / "release-gate.json").write_bytes(gate)
         (staging / "train.jsonl").write_text(
             "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
             encoding="utf-8",
