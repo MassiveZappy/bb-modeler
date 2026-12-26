@@ -1,0 +1,26 @@
+scene 0.1
+material moss #677451
+material slate #485443
+material ochre #B97C47
+material amber #E0B36D
+material eye #252F2D
+group assembly
+cuboid body material=moss center=0,0.83,0 size=1.94,0.81,3.1 parent=assembly
+cuboid back material=slate center=0,1.24,-0.09 size=1.31,0.17,2.69 parent=assembly
+cuboid belly material=ochre center=0,0.48,0.16 size=1.63,0.2,2.65 parent=assembly
+cuboid neck material=moss center=0,0.87,1.46 size=1.18,0.62,0.75 parent=assembly
+cuboid head material=moss center=0,0.91,1.94 size=1.57,0.67,1.02 parent=assembly
+cuboid snout material=ochre center=0,0.79,2.43 size=1.24,0.35,0.44 parent=assembly
+cuboid eye_l material=eye center=-0.68,1.21,2.19 size=0.22,0.2,0.2 parent=assembly
+cuboid eye_r material=eye center=0.68,1.21,2.19 size=0.22,0.2,0.2 parent=assembly
+cuboid foreleg_l material=moss center=-1.08,0.48,0.91 size=0.83,0.49,0.42 parent=assembly
+cuboid foreleg_r material=moss center=1.08,0.48,0.91 size=0.83,0.49,0.42 parent=assembly
+cuboid hindleg_l material=moss center=-1.1,0.46,-0.98 size=0.91,0.54,0.56 parent=assembly
+cuboid hindleg_r material=moss center=1.1,0.46,-0.98 size=0.91,0.54,0.56 parent=assembly
+cuboid foot_fl material=ochre center=-1.31,0.21,1.06 size=0.45,0.42,0.69 parent=assembly
+cuboid foot_fr material=ochre center=1.31,0.21,1.06 size=0.45,0.42,0.69 parent=assembly
+cuboid foot_hl material=ochre center=-1.36,0.21,-0.87 size=0.49,0.42,0.72 parent=assembly
+cuboid foot_hr material=ochre center=1.36,0.21,-0.87 size=0.49,0.42,0.72 parent=assembly
+cuboid tail_base material=slate center=0,0.72,-2.15 size=0.86,0.69,1.74 parent=assembly
+cuboid tail_tip material=moss center=0,0.69,-3.49 size=0.48,0.47,1.24 parent=assembly
+cuboid tip_mark material=amber center=0,0.93,-3.65 size=0.31,0.08,0.54 parent=assembly

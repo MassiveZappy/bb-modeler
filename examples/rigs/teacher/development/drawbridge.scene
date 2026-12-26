@@ -1,0 +1,22 @@
+scene 0.1
+material stone #687878
+material coping #A1A99C
+material timber #875D43
+material plank #B9895D
+material iron #38434B
+material brass #B89355
+group assembly
+cuboid abutment material=stone center=0,0.82,-1.28 size=4.35,1.64,2.45 parent=assembly
+cuboid cap material=coping center=0,1.72,-1.27 size=4.52,0.2,2.46 parent=assembly
+cuboid course material=coping center=0,0.54,-0.06 size=4.24,0.11,0.17 parent=assembly
+cuboid jamb_l material=iron center=-1.74,1.96,-0.12 size=0.36,0.36,0.4 parent=assembly
+cuboid jamb_r material=iron center=1.74,1.96,-0.12 size=0.36,0.36,0.4 parent=assembly
+cuboid axle material=brass center=0,2.12,0.04 size=3.8,0.2,0.24 parent=assembly
+cuboid deck material=timber center=0,2.12,2.26 size=3.1,0.3,4.44 parent=assembly
+cuboid cross_brace material=iron center=0,1.91,3.25 size=3.18,0.16,0.33 parent=assembly
+cuboid rail_l material=timber center=-1.51,2.34,2.32 size=0.14,0.24,4.19 parent=assembly
+cuboid rail_r material=timber center=1.51,2.34,2.32 size=0.14,0.24,4.19 parent=assembly
+cuboid deck_slats_a material=plank center=0,2.29,0.65 size=2.86,0.05,0.83 parent=assembly
+cuboid deck_slats_b material=plank center=0,2.29,1.72 size=2.86,0.05,0.97 parent=assembly
+cuboid deck_slats_c material=plank center=0,2.29,2.84 size=2.86,0.05,0.97 parent=assembly
+cuboid deck_slats_d material=plank center=0,2.29,3.94 size=2.86,0.05,0.91 parent=assembly
